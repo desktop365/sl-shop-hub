@@ -1,6 +1,6 @@
 # Routen und SEO (surface.love)
 
-Fassung 2, Stand 28.11.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163) und R13 (8183, E-254). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
+Fassung 2, Stand 28.11.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254) und die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
 Fassung 1 vom 25.11.2026, W3 (8097), abgeglichen gegen Shop-`main` `0786e2e`, den Zweig `s17-warenkorb` und `https://surface.love/sitemap.xml` (26 Adressen) am 25.11.2026.
 
 ## 0. Geltung
@@ -29,7 +29,7 @@ Jede öffentliche Adresse trägt die Sprache als erstes Segment. Aktiv ist nur `
 | `/de` | Startseite | ja | selbst | ja | |
 | `/de/geraete` | Geräteübersicht, Reiter mit `?reihe=` | ja | selbst, ohne Parameter | ja | |
 | `/de/geraete/{reihe}`, also `/de/geraete/surface-pro` und `/de/geraete/surface-laptop` | Reihenseite (E-217) | ja | selbst | ja | `key` in `reihen` von `modelle.json`, Texte aus `content/de/reihen/{reihe}.json` |
-| `/de/geraete/surface-laptop-ultra` | Reihenseite, geplant (E-254). Werte im Abschnitt „Reihenseite Surface Laptop Ultra“ unten | nach SL SEO | nach SL SEO | nach SL SEO | wie oben, Reihenschlüssel `surface-laptop-ultra` |
+| `/de/geraete/surface-laptop-ultra` | Reihenseite, geplant (E-254). Werte im Abschnitt „Reihenseite Surface Laptop Ultra“ unten | ja | selbst | ja | wie oben, Reihenschlüssel `surface-laptop-ultra` |
 | `/de/geraete/{modell}` | Modellseite | ja | selbst | ja | `key` in `modelle.json` |
 | `/de/geraete/{modell}/konfigurieren` | Zusammenstellung | nein, follow | keine | nein | wie Modellseite |
 | `/de/geraete/vergleich` mit `?m=` | Vergleich | nein, follow | keine | nein | |
@@ -51,20 +51,25 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 
 **Reihe und Modell teilen sich das Segment `/de/geraete/`.** Ein Reihenschlüssel ist nie zugleich ein Modellschlüssel. Ein neuer Modellschlüssel in `modelle.json` darf keinem Reihenschlüssel gleichen, und umgekehrt (MODELLE.md, Abschnitt Reihen). Die 12- und 13-Zoll-Modelle gehören zu `surface-pro` und `surface-laptop`. Surface Laptop Ultra hat seit E-254 eine eigene Reihe `surface-laptop-ultra` und steht zusätzlich als Gruppe auf der Seite `surface-laptop` (MODELLE.md, Zuordnung). Reihenschlüssel `surface-laptop-ultra` und Modellschlüssel `surface-laptop-ultra-1-nvidia` sind verschieden, die Regel oben ist erfüllt.
 
-**Reihenseite Surface Laptop Ultra (E-254).** Adresse `/de/geraete/surface-laptop-ultra`, endgültig. Die Modellseite `/de/geraete/surface-laptop-ultra-1-nvidia` bleibt unverändert. Reihen- und Modellseite dürfen sich in der Suche nicht gegenseitig Konkurrenz machen. Die Werte legt SL SEO an 8132 vor dem Bau fest (E-223, E-254, Punkt 5), Claude Hub trägt sie danach hier ein. Bis dahin gilt für den Bau nichts aus den leeren Feldern.
+**Reihenseite Surface Laptop Ultra (E-254).** Adresse `/de/geraete/surface-laptop-ultra`, endgültig. Die Modellseite `/de/geraete/surface-laptop-ultra-1-nvidia` bleibt mit ihrer Adresse bestehen, Titel und Beschreibung ändern sich nach der Tabelle unten. Reihen- und Modellseite dürfen sich in der Suche nicht gegenseitig Konkurrenz machen. Die Werte hat SL SEO an 8132 festgelegt (E-223, E-254, Punkt 5, SL SEO 16182565 an 8132 und 16182566 an 8183), die Begründung steht dort.
 
 | Feld | Wert | Quelle |
 |---|---|---|
-| Titel (`meta.titel` in `content/de/reihen/surface-laptop-ultra.json`) | offen | SL SEO, 8132 |
-| H1 (`hero.h1`) | offen | SL SEO, 8132 |
-| Beschreibung (`meta.beschreibung`) | offen | SL SEO, 8132 |
-| Index und Kanonik der Reihenseite | offen | SL SEO, 8132 |
-| Sitemap | offen | SL SEO, 8132 |
-| Titel, H1 und Kanonik der Modellseite `surface-laptop-ultra-1-nvidia`, falls sie sich ändern | offen | SL SEO, 8132 |
-| Brotkrume der Modellseite: über `surface-laptop` oder `surface-laptop-ultra` | offen | SL SEO, 8132 |
-| Weiterleitungen nach Abschnitt 8, deren Muster `surface-laptop…` auch den Ultra trifft (`/de/konfigurator/{reihe-generation}`, alter Gerätename `surface_laptop…`) | offen, bis dahin unverändert auf `/de/geraete/surface-laptop` | SL SEO, 8132 |
+| Titel (`meta.titel` in `content/de/reihen/surface-laptop-ultra.json`) | „Surface Laptop Ultra as a Service für Unternehmen“ | SL SEO, 16182566 |
+| H1 (`hero.h1`) | „Surface Laptop Ultra as a Service“ | SL SEO, 16182566 |
+| Beschreibung (`meta.beschreibung`) | 120 bis 155 Zeichen, nach dem Muster aus Abschnitt 9, sagt, wofür das Gerät da ist. Wortlaut CC-Marketing (R15) | SL SEO, 16182566 |
+| Index und Kanonik der Reihenseite | Index ja, Kanonik auf sich selbst | SL SEO, 16182566 |
+| Sitemap | ja, sobald die Seite live ist | SL SEO, 16182566 |
+| Titel der Modellseite `surface-laptop-ultra-1-nvidia` | ändert sich: „Surface Laptop Ultra konfigurieren, as a Service“. Einzige Ausnahme vom Muster „{Modellname} as a Service“, weil Reihe und Modell denselben Namen tragen | SL SEO, 16182566 |
+| Beschreibung der Modellseite | ändert sich: Ausführungen, Arbeitsspeicher, SSD und Rate je Ausführung nach vorn. Die Rate nur als Inhalt der Seite, ohne Betrag (Abschnitt 9). Wortlaut CC-Marketing (R15) | SL SEO, 16182566, Master 16182606 |
+| H1 und Kanonik der Modellseite | unverändert, Kanonik auf sich selbst. Keine Kanonik von einer der beiden Seiten auf die andere | SL SEO, 16182566 |
+| Brotkrume der Modellseite | über `surface-laptop-ultra`, sobald die Reihenseite live ist, bis dahin wie heute | SL SEO, 16182566 |
+| Weiterleitungen mit Muster `surface-laptop…` | unverändert auf `/de/geraete/surface-laptop` | SL SEO, 16182566 |
 
-Bis die Werte stehen, gelten die Muster aus Abschnitt 9 für Reihenseiten. Live geht die Seite erst mit allen drei Reihenseiten und den Kacheln (E-239, E-254).
+- **Abgrenzung:** Die Reihenseite bedient die Suche nach dem Gerät als Angebot („Surface Laptop Ultra as a Service“, für Unternehmen). Die Modellseite bedient die Auswahl: Ausführungen, technische Daten, Konfigurator.
+- **Livegang:** Der neue Titel und die neue Beschreibung der Modellseite gehen im selben Lauf live wie die Reihenseite. Vorher ändert sich die Modellseite nicht. Die Reihenseite geht live, sobald R14 und R15 gemergt und released sind (MODELLE.md, Abschnitt „Reihe Surface Laptop Ultra“).
+- **Kachel und Verweis:** Die dritte Kachel und der Verweis aus der Gruppe Ultra zeigen erst auf die Reihenseite, wenn sie live ist (Regel 4.5). Der Linktext nennt „Surface Laptop Ultra“. Die Kacheln stehen erst mit allen drei Reihenseiten (E-239, E-254).
+- **Strukturierte Daten:** wie die anderen Reihenseiten, CollectionPage mit ItemList (ein Eintrag), BreadcrumbList, VideoObject nur für Hero und Rampenlicht. Kein Product und kein FAQPage auf der Reihenseite.
 
 **Zielseite „Device as a Service“ (E-228, E-234).** Sie liegt unter `/de/device-as-a-service`. Die Adresse ist endgültig und wird nach der Veröffentlichung nicht umbenannt. Eine indexierte Seite mit Kanonik auf sich selbst und Eintrag in der Sitemap. Sie nennt „Surface as a Service“ deutlich, im Titel oder in der H1 und im Text, und wirbt mit Monatsraten, nie mit Kaufpreisen. Bis die Seite live ist, leitet `surface-service.com` nicht weiter. Offen sind der Wortlaut (Auftrag an CC-Marketing beim Bau) und das Aussehen (nach E-233 mit dem Gesamtentwurf v2), nicht die Adresse.
 
@@ -123,6 +128,7 @@ Fertig gestellt am 27.11.2026 nach dem Vertragstext von CC-SEO (SEO05, 8138). Gr
 - **Altpfade** des alten Shops haben die Form `/{kultur}/{markt}/…`, etwa `/de-de/deutschland/…` oder `/en-gb/united-kingdom/…`. Die Regeln gelten für jede Kultur und jeden Markt und unter `surface.love` wie unter `www.surface.love`.
 - **410** steht nur bei den benannten Altmustern in der Tabelle, mit Grund in der Zeile. Jede andere unbekannte Adresse bleibt 404.
 - Eine pauschale Weiterleitung ist in der Spalte „Art“ markiert.
+- **Bildroute für Vorschaubilder:** `/og/…` ist keine Seitenadresse und fällt nicht unter diese Liste. Eine veraltete Kennung leitet dort mit 302 und kurzer Zwischenspeicherung auf das aktuelle Bild, ohne Karte antwortet sie mit 404 (SEO15, 8177).
 
 | Quelle | Ziel | Code | Art | Ort |
 |---|---|---|---|---|
@@ -193,6 +199,7 @@ Die Liste ist damit fertig. Die Zeilen der Fassung 1 mit „seit“ stehen in de
   - Kein Wort für eine Vertragsart in Titel, H1 und Beschreibung. Auch kein Ersatz: nicht „mieten“, „Miete“, „Abo“, „Finanzierung“, „Ratenkauf“. Erlaubt sind „as a Service“, „Monatsrate“, „monatlich“, „Laufzeit“, „Rate“.
   - Länge wie oben, dieselbe für alle Seiten.
   - Beispiel Reihenseite Surface Laptop (SL SEO 16181272): Titel „Surface Laptop as a Service für Unternehmen“, H1 „Surface Laptop as a Service“.
+  - **Einzige Ausnahme bei der Modellseite:** `surface-laptop-ultra-1-nvidia` heißt „Surface Laptop Ultra konfigurieren, as a Service“, weil Reihe und Modell denselben Namen tragen (Abschnitt 2, „Reihenseite Surface Laptop Ultra“).
 
 | Seitentyp | Titel aus | Beschreibung aus |
 |---|---|---|
@@ -211,6 +218,7 @@ Die Liste ist damit fertig. Die Zeilen der Fassung 1 mit „seit“ stehen in de
 - Lizenzen bleiben ohne Preis. Managed Workplace trägt die eigene Rate aus `bausteine.json`.
 - Titel und Beschreibung der Modellseite sagen, dass es um as a Service zur Monatsrate geht (E-240, Muster oben). Die Rate selbst steht dort nicht (siehe oben).
 - Die Reihenseiten tragen keinen Product-Block, E-230 gilt nur für die Modellseiten (bestätigt von SL SEO an 8152). Sie tragen CollectionPage, ItemList und BreadcrumbList wie im Vertragstext SEO05, dazu VideoObject nur für Hero und Rampenlicht (E-238, SL SEO 16177205, IMAGES.md, Nachtrag Reihenseiten, Punkt 5). Die Filme der Kapitel, der KI und der Sicherheit bekommen keines.
+- **`uploadDate` im VideoObject** trägt Datum, Uhrzeit und Zeitzone, etwa `2026-11-28T10:00:00+01:00`, nie nur das Datum (SL SEO 16182566 an 8183).
 
 ## 10. Search Console
 - **Property:** `surface.love` als Domain-Property. Zugang hat Sascha.

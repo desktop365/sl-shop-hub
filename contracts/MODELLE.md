@@ -167,9 +167,16 @@ aus derselben gepflegten Tabelle wie die Modelle.
 - **Auf der Seite Surface Laptop bleibt die Gruppe Ultra** mit dem Modell
   und bekommt einen Verweis auf die neue Reihenseite, siehe Texte,
   `modellwahl.verweise`.
-- **Live** geht die Seite erst, wenn alle drei Reihenseiten fertig sind,
-  zusammen mit den Kacheln (E-239, E-254). Bis dahin leitet die Adresse nach
-  der Regel oben mit 301 auf `/de/geraete`, weil ihre Texte fehlen.
+- **Live** geht die Reihenseite, sobald R14 (Daten) und R15 (Texte)
+  gemergt und released sind, wie die Seite Surface Laptop, die mit einem
+  gelisteten Modell und ihren Texten live ging (E-255, E-256, SL Shop
+  Master V3 16182491 an 8183). Die Kacheln der Geräteübersicht kommen erst
+  mit allen drei Reihenseiten (E-239, E-254). Neuer Titel und neue
+  Beschreibung der Modellseite `surface-laptop-ultra-1-nvidia` gehen im
+  selben Lauf live wie die Reihenseite, vorher ändert sich die Modellseite
+  nicht (ROUTEN-UND-SEO.md, Abschnitt „Reihenseite Surface Laptop Ultra“).
+  Bis dahin leitet die Adresse nach der Regel oben mit 301 auf
+  `/de/geraete`, weil ihre Texte fehlen.
 
 ### Modellwahl, Etikett und Vergleich der Reihenseite (E-244)
 - **Überschriften:** H2 aus `modellwahl.h2` der Texte. Mit Gruppen trägt
@@ -234,7 +241,7 @@ ROUTEN-UND-SEO.md, Abschnitt 9.
 | `modellwahl` | optional, „Modellwahl kurz“ (Konzept P2, Abschnitt 4, Nr. 2). `h2`, `satz` optional. Die Modellkarten kommen aus `aktuell` in `reihen` und aus `products.json`, nicht aus dem Text, die Gruppen aus `gruppen` in `reihen` |
 | `modellwahl.lizenzkarte` | optional, Kartenart „Lizenz“ (E-244), eine Karte, die keine Modellkarte ist. `seite` ist der `slug` einer Seite aus `seiten` in `bausteine.json` (BAUSTEINE.md, Produktseiten), nie ein Pfad. Der Shop bildet daraus die Adresse nach ROUTEN-UND-SEO.md, Abschnitt 2. Fehlt die Seite in `seiten` oder ist `bausteine.json` nicht lesbar, entfällt die Karte, sie zeigt nie auf eine 404. `titel` ist die H4 und trägt den Link, der sich über die ganze Karte spannt. `knopf` führt zum selben Ziel, es bleibt bei zwei Links mit sichtbarem Text. `etikett`, `zeile` und `satz` sind optional. Keine Rate, kein Knopf „Konfigurieren“, keine Zahl im Text. Mit Gruppen steht die Karte als letzte in der letzten Gruppe, ohne Gruppen nach der letzten Modellkarte. Medium in IMAGES.md, Nachtrag Reihenseiten |
 | `modellwahl.verweise` | optional, Verweis einer Gruppe auf eine eigene Reihenseite (E-254). Heute genau einer: auf der Seite `surface-laptop` die Gruppe Ultra auf `surface-laptop-ultra`. `gruppe` ist ein `key` aus `gruppen` dieser Reihe, `reihe` ein `key` aus `reihen`, nie ein Pfad. Der Shop bildet daraus `/de/geraete/{reihe}`. **Platz:** am Ende der Gruppe, nach ihren Modellkarten und vor einer Lizenzkarte, falls die Gruppe sie trägt. Ein Textlink mit sichtbarem `text`, kein Knopf, keine eigene Überschrift, keine Rate. Unter 768 Breite steht er unter der letzten Karte der Gruppe. **Wortlaut** schreibt CC-Marketing (R15, 8185), SL SEO prüft ihn. Fehlt die Gruppe, wird die Reihenseite nicht ausgeliefert oder leitet sie weiter, entfällt der Verweis (ROUTEN-UND-SEO.md, Regel 4.5). Ob der Platz am Bild so bleibt, entscheidet Claude Design mit Sascha (E-226) |
-| `kapitel` | 4 bis 6 Einträge in der Reihenfolge der Anzeige. `id` ist ein kurzer Schlüssel aus Kleinbuchstaben und Bindestrich, eindeutig in der Datei, und verbindet das Kapitel mit seinen Medien (IMAGES.md, Nachtrag Reihenseiten). Die ids sind Sprungziele und je Reihe fest (E-244): `surface-pro` `leistung`, `display`, `zwei-in-eins`, `kamera`, `akku`, `surface-laptop` `leistung`, `display`, `tastatur`, `kamera`, `akku`. Für `surface-laptop-ultra` (E-254) sind sie noch nicht festgelegt, sie kommen mit R15 über diesen Kontrakt, bevor CC-Bilder die Medien der Kapitel liefert (R16). Ändern nur über diesen Kontrakt. `kennzahl` und `kennzahl_zeile` sind optional und stehen nur zusammen. `link` ist optional, mit `text` und `ziel`: ein Pfad im Shop ohne Host, etwa eine Story, der nicht weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5). Fehlt eines der beiden Felder, steht kein Link |
+| `kapitel` | 4 bis 6 Einträge in der Reihenfolge der Anzeige. `id` ist ein kurzer Schlüssel aus Kleinbuchstaben und Bindestrich, eindeutig in der Datei, und verbindet das Kapitel mit seinen Medien (IMAGES.md, Nachtrag Reihenseiten). Die ids sind Sprungziele und je Reihe fest (E-244): `surface-pro` `leistung`, `display`, `zwei-in-eins`, `kamera`, `akku`, `surface-laptop` `leistung`, `display`, `tastatur`, `kamera`, `akku`, `surface-laptop-ultra` (E-254) `leistung`, `arbeitsspeicher`, `display`, `anschluesse`, `akku` (Vorschlag CC-Marketing 16182577 an 8185, übernommen vom SL Shop Master V3 16182606 an 8183). Beim Ultra bewusst ohne `kamera` und `tastatur`, Sicherheit und KI haben eigene Abschnitte. CC-Bilder liefert die Medien der Kapitel mit diesen ids (R16). Ändern nur über diesen Kontrakt. `kennzahl` und `kennzahl_zeile` sind optional und stehen nur zusammen. `link` ist optional, mit `text` und `ziel`: ein Pfad im Shop ohne Host, etwa eine Story, der nicht weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5). Fehlt eines der beiden Felder, steht kein Link |
 | `sicherheit`, `ki`, `service` | je `h2` und Karten mit `id`, `titel`, `satz`. `ziel` ist optional, ein interner Pfad ohne Host, der nicht weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5) |
 | `rampenlicht` | `h2` und `satz`. Das Modell kommt aus `rampenlicht` in `reihen` |
 | `tabelle` | nur `h2`. Die Zeilen kommen aus den Daten (`modelle.json`, `specs.json`). Eine Zeile entfällt, wenn kein Modell der Tabelle den Wert hat (E-244, Abschnitt Reihen) |

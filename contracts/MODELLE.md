@@ -167,9 +167,16 @@ aus derselben gepflegten Tabelle wie die Modelle.
 - **Auf der Seite Surface Laptop bleibt die Gruppe Ultra** mit dem Modell
   und bekommt einen Verweis auf die neue Reihenseite, siehe Texte,
   `modellwahl.verweise`.
-- **Live** geht die Seite erst, wenn alle drei Reihenseiten fertig sind,
-  zusammen mit den Kacheln (E-239, E-254). Bis dahin leitet die Adresse nach
-  der Regel oben mit 301 auf `/de/geraete`, weil ihre Texte fehlen.
+- **Live** geht die Reihenseite, sobald R14 (Daten) und R15 (Texte)
+  gemergt und released sind, wie die Seite Surface Laptop, die mit einem
+  gelisteten Modell und ihren Texten live ging (E-255, E-256, SL Shop
+  Master V3 16182491 an 8183). Die Kacheln der Geräteübersicht kommen erst
+  mit allen drei Reihenseiten (E-239, E-254). Neuer Titel und neue
+  Beschreibung der Modellseite `surface-laptop-ultra-1-nvidia` gehen im
+  selben Lauf live wie die Reihenseite, vorher ändert sich die Modellseite
+  nicht (ROUTEN-UND-SEO.md, Abschnitt „Reihenseite Surface Laptop Ultra“).
+  Bis dahin leitet die Adresse nach der Regel oben mit 301 auf
+  `/de/geraete`, weil ihre Texte fehlen.
 
 ### Modellwahl, Etikett und Vergleich der Reihenseite (E-244)
 - **Überschriften:** H2 aus `modellwahl.h2` der Texte. Mit Gruppen trägt

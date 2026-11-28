@@ -61,7 +61,7 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 | Index und Kanonik der Reihenseite | Index ja, Kanonik auf sich selbst | SL SEO, 16182566 |
 | Sitemap | ja, sobald die Seite live ist | SL SEO, 16182566 |
 | Titel der Modellseite `surface-laptop-ultra-1-nvidia` | ändert sich: „Surface Laptop Ultra konfigurieren, as a Service“. Einzige Ausnahme vom Muster „{Modellname} as a Service“, weil Reihe und Modell denselben Namen tragen | SL SEO, 16182566 |
-| Beschreibung der Modellseite | ändert sich: Ausführungen, Arbeitsspeicher, SSD und Rate je Ausführung nach vorn. Wortlaut CC-Marketing (R15) | SL SEO, 16182566 |
+| Beschreibung der Modellseite | ändert sich: Ausführungen, Arbeitsspeicher, SSD und Rate je Ausführung nach vorn. Die Rate nur als Inhalt der Seite, ohne Betrag (Abschnitt 9). Wortlaut CC-Marketing (R15) | SL SEO, 16182566, Master 16182606 |
 | H1 und Kanonik der Modellseite | unverändert, Kanonik auf sich selbst. Keine Kanonik von einer der beiden Seiten auf die andere | SL SEO, 16182566 |
 | Brotkrume der Modellseite | über `surface-laptop-ultra`, sobald die Reihenseite live ist, bis dahin wie heute | SL SEO, 16182566 |
 | Weiterleitungen mit Muster `surface-laptop…` | unverändert auf `/de/geraete/surface-laptop` | SL SEO, 16182566 |

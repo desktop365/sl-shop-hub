@@ -402,43 +402,159 @@ Bewegung: keine. `beat` ist definiert und wirkt nicht, siehe Keyframes (gemessen
 
 Fehlerseiten: Auf 404 und Störung steht das Herz zusätzlich groß im Inhalt. Regel und Grenzen stehen nur in `DESIGN.md`, Abschnitt Logo (E-220).
 
-### Band Versprechen (`.ftr-band`, `.sl-band`, `.sl-band-title`, `.sl-band-text`, `footer()`, alle Seiten)
-Blaues Band vor dem Fuß mit Satz und weißem Herz.
+### Seitenende (E-269, alle Seiten außer 404 und Störung)
+Die feste Reihenfolge am Ende jeder Seite, von hell nach dunkel. Grundlage ist die Bauvorgabe W9 Seitenabschluss v1 von Claude Design (8194), Fassung E, von Sascha am Bild gewählt. Die Regel steht in `DESIGN.md`, Abschnitt Seitenende. Hier stehen Reihenfolge im HTML, Zustände und Maße. Die vier Bausteine darunter (Fußnoten, Slogan-Band, Fuß, klebende Ratenleiste) tragen die Einzelheiten.
+
+Reihenfolge im HTML:
+
+```
+<main>
+  … Inhalt der Seite …
+  <section class="wrap sl-fussnoten">        nur wenn die Seite Fußnoten hat
+  <section class="ftr-band">                 Slogan-Band
+  <section class="band-deep sl-abschluss">   oder .sl-rab oder .kfg-rateleiste, nur wo vorhanden
+</main>
+<footer class="ftr">                         folgt direkt auf main, erste Zeile immer .ftr-linie
+```
+
+- Das dunkle Stück ist das letzte Element in seiner Hülle, danach steht in `main` nichts mehr. Daran erkennt der Fuß über `:has`, dass er ohne Luft oben und mit Linie beginnt (Baustein Fuß). Eine Klasse am `footer` gibt es dafür nicht.
+- Im Story-Artikel steht `.st-abschluss` in `--surface-sand` vor dem Slogan-Band.
+- Auf Seiten ohne dunkles Stück darf das Slogan-Band wie bisher zwischen `main` und `footer` stehen. Sichtbar ist das gleich.
+- `.sl-abschluss`, `.sl-rab`, `.kfg-rateleiste` und `.st-abschluss` bleiben in Fläche und Inhalt unverändert. Sie ändern nur ihren Platz.
+
+| Seitenart | Abfolge nach dem Inhalt | Flächenwechsel |
+|---|---|---|
+| Startseite | Fußnoten, Slogan-Band, Abschlussband `.sl-abschluss`, Fuß | 2 |
+| Reihenseite | Fußnoten, Slogan-Band, Rampenlicht `.sl-rab`, Fuß | 2 |
+| Modellseite | Fußnoten, Slogan-Band, Fuß | 2 |
+| Konfigurator | Slogan-Band, klebende Ratenleiste `.kfg-rateleiste`, Fuß | 2 |
+| Story-Artikel | Abschluss `.st-abschluss` in Sand, Slogan-Band, Fuß | 3 |
+| alle übrigen, auch die Bestellstrecke am Handy | wie die Modellseite | 2 |
+| 404 und Störung | unverändert, Ausnahme nach E-269 Punkt 5: Inhalt wie bisher, Slogan-Band, Fuß in Fläche und Farben wie vor E-269 (Baustein Fuß, Zustand Fehlerseite) | unverändert |
 
 Zustände:
 
 | Zustand | Auslöser | Aussehen |
 |---|---|---|
-| Ruhe | | Fläche `--surface-brand`, Titel 28/34 px 300 in `--on-brand-display`, Text 14/20 px in `--on-brand`, Herz in `--on-brand-display`, `padding-top` und `padding-bottom` `--space-6` |
+| Mit Fußnoten | Seite hat Fußnoten | Fußnoten auf Weiß, direkt danach das Slogan-Band, Abstand 0 |
+| Ohne Fußnoten | Seite hat keine | Der Block entfällt ganz. Das Slogan-Band folgt direkt auf den Inhalt, es bleibt kein Streifen und keine Linie |
+| Ohne dunkles Stück | kein Abschlussband, kein Rampenlicht, keine Ratenleiste | Inhalt, Slogan-Band, Fuß. Der Fuß hat oben 80 px Luft, unter 1024 Breite 48 px, keine Linie oben |
+| Mit dunklem Stück | Abschlussband, Rampenlicht oder Ratenleiste als letztes Stück in `main` | Der Fuß hat oben keine Luft und beginnt mit der sichtbaren Linie `.ftr-linie`, danach 56 px bis zu den Spalten. Erkannt über `:has`, siehe Baustein Fuß |
+| Fehlerseite | `.sl-fehlerseite` auf der Seite (404, Störung) | Fuß wie vor E-269, siehe Baustein Fuß. Ohne `:has` dunkler Fuß, als Rückfall hingenommen |
+| Fokus | Tastatur | der vorhandene Fokusring `--focus-ring`, innen Weiß, außen Schwarz, auch auf dem dunklen Fuß sichtbar. Der Rücksprung der letzten Fußnote kommt im Tastaturweg vor dem Knopf im Abschlussband |
+| Bewegung | | keine neue, nichts blendet ein |
 
-Tokens: `--surface-brand`, `--on-brand-display`, `--on-brand`, `--space-4`, `--space-6`. 28/34 px und 14/20 px fester Wert, kein Token.
+Maße, gemessen von Claude Design am Entwurf:
 
-Handy: keine eigene Regel, `flex`, `space-between`, Herz 43 x 38 px.
+| Stelle | 1280 | 390 |
+|---|---|---|
+| Fußnoten bis Slogan-Band | 0 | 0 |
+| Höhe Slogan-Band | 80 | 160 |
+| Herz, frei nach oben und unten | 26 | 66 |
+| Herz bis Text | 24 | 24 |
+| Dunkles Stück bis Linie im Fuß | 0 | 0 |
+| Linie bis Spalten | 56 | 56 |
+| Fuß oben ohne dunkles Stück | 80 | 48 |
+| Höhe Fuß mit Linie, ohne Linie | 442, 465 | 673, 664 |
 
-Desktop: wie Handy.
+Tokens: `--surface`, `--surface-brand`, `--surface-deep`, `--surface-sand`, `--sf-space-14`, `--focus-ring`. Alle anderen Maße fester Wert, kein Token. Kein neues Token, kein neuer Baustein.
 
-Bewegung: keine.
+Suche (E-223): Die Fußnoten bleiben im ersten HTML, auf derselben Seite, mit denselben Ankern und Rücksprüngen. Auf Startseite und Reihenseite steht die Überschrift „Fußnoten“ im HTML vor der Überschrift des Abschlussbands. Der Text des Slogan-Bands bleibt im HTML. Keine neue Adresse, keine Medien, kein Skript.
 
-### Fuß (`.ftr`, `.ftr-grid`, `.ftr-note`, `.ftr-col`, `.ftr-base`, `.sl-claim`, `.sl-contact`, `footer()`, alle Seiten)
-Claim, Firmenangaben aus `BRANDS.surface.firma`, Reseller-Logo, zwei Linkspalten, Grundzeile.
+### Fußnoten (`.sl-fussnoten`, `.sl-fussnoten-h`, alle Seiten mit Fußnoten)
+Liste der Fußnoten am Ende des Inhalts. Klasse und Aufbau kommen aus dem Shop, der Hub legt seit E-269 Platz und Nummern fest.
 
 Zustände:
 
 | Zustand | Auslöser | Aussehen |
 |---|---|---|
-| Ruhe | | Kein Rand oben, `--ink-muted`, 14 px. Claim 30/35 px 300 in `--heading`, dreizeilig |
-| Link Hover | Zeiger auf `.ftr-col span` | Farbe `--sf-ink`, Unterstrich mit Abstand 3 px |
-| Link ohne Ziel | „So funktioniert es“, „AGB“, „Widerruf“, „Markenhinweise“ ohne `data-go` | Kein Klickziel, Hover wie alle |
-| Link mit Ziel | `data-go` auf `geraete`, `konfigurator`, `refkat`, `impressum`, `datenschutz` | Seitenwechsel |
-| Fokus | `span`, nicht fokussierbar | im Prototyp nicht gezeichnet |
+| Ruhe | Seite hat Fußnoten | auf `--surface`, Teil des Inhalts. Linie oben, Überschrift „Fußnoten“, Liste, je Eintrag ein Rücksprung zur Stelle im Text, dieselben Anker wie bisher |
+| Nummern | immer | sichtbar: `list-style:decimal`, `padding-left:2em`, die Nummer (`::marker`) in `--ink-muted`, tabellarisch. Die Nummer gleicht dem Zeichen im Text |
+| Ohne Fußnoten | Seite hat keine | Der Block entfällt ganz, keine Linie, kein Streifen |
+| Fokus | Tastatur auf einem Rücksprung | Ring |
 
-Tokens: `--ink-muted`, `--heading`, `--ink`, `--ink-subtle` (`.ftr-base`), `--sf-text-small`, `--sf-ink`, `--sf-space-4`, `--sf-space-6`, `--sf-space-7`, `--space-4`, `--space-6`. `.ftr` oben `clamp(48px,6cqw,80px)`, `.ftr-note` `max-width:28rem`, `.ftr-base` 11/16 px fester Wert, kein Token.
+Platz: immer direkt vor dem Slogan-Band, Abstand 0. Auf Startseite und Reihenseite stehen sie damit vor Abschlussband und Rampenlicht. Im Abschlussband stehen keine Fußnotenzeichen.
 
-Handy: unter 800 px 1 Spalte, `gap` 32 px.
+Suche (E-223): im ersten HTML, auf derselben Seite, mit Ankern und Rücksprüngen. Kein Nachladen, kein Ausklapper.
 
-Desktop: ab 800 px 3 Spalten `1.3fr 1fr 1fr`.
+Tokens: `--surface`, `--ink-muted`, `--sf-border`, `--focus-ring`. `2em` fester Wert, kein Token.
+
+Handy: gleich.
+
+Desktop: gleich.
 
 Bewegung: keine.
+
+### Slogan-Band (`.ftr-band`, `.ftr-band-text`, `.statement`, `.small`, Herz, alle Seiten außer 404 und Störung)
+Hellblaues Band am Seitenende mit Titel, Satz und weißem Herz. Seit E-269 steht der Text links und das Herz rechts, das Band steht nach den Fußnoten und vor dem dunklen Stück der Seite (Abschnitt Seitenende).
+
+Zustände:
+
+| Zustand | Auslöser | Aussehen |
+|---|---|---|
+| Ruhe | | Fläche `--surface-brand`, randlos, `padding-block` 24 px. Titel `.statement` und Satz `.small` in `--on-brand`, Herz in `--on-brand-display` (`DESIGN.md`, Farbe) |
+| Aufbau | | Raster mit zwei Spalten `minmax(0,1fr) auto`, links `.ftr-band-text` mit Titel und Satz, rechts das Herz, senkrecht mittig. Abstand 8 px zwischen den Zeilen, 24 px zwischen Text und Herz. Im HTML erst der Text, dann das Herz |
+| Titel | | wird nicht getrennt, `hyphens:manual` |
+| Platz | Seitenart | direkt nach Inhalt oder Fußnoten, direkt vor dem dunklen Stück, ohne dunkles Stück direkt vor dem Fuß |
+
+Tokens: `--surface-brand`, `--on-brand`, `--on-brand-display`. 24 px, 8 px und Herz 32 x 28 px fester Wert, kein Token.
+
+Handy: unter 768 px Titel und Satz untereinander, Abstand 8 px. Höhe 160 px bei 390.
+
+Desktop: ab 768 px Titel und Satz auf einer Grundlinie nebeneinander, Abstand 24 px. Höhe 80 px bei 1280.
+
+HTML: bleibt eine `section` mit `aria-label`. Der Text bleibt wörtlich, Texte ändert nur CC-Marketing.
+
+Bewegung: keine.
+
+### Fuß (`.ftr`, `.ftr-grid`, `.ftr-col`, `.ftr-base`, `.ftr-linie`, `.sl-claim`, `.sl-ftr-note`, `.sl-ftr-kontakt`, `footer()`, alle Seiten, auf 404 und Störung mit Ausnahme)
+Claim, Hinweiszeile, Telefon und E-Mail, zwei Linkspalten, Grundzeile. Seit E-269 auf `--surface-deep`, außer auf den Fehlerseiten. Aufbau, Texte und Spalten bleiben.
+
+Zustände:
+
+| Zustand | Auslöser | Aussehen |
+|---|---|---|
+| Ruhe | | Fläche `--surface-deep`, Schrift `--on-deep` |
+| Claim „work love balance“ | | `--on-deep`, Gewicht 300, dreizeilig |
+| Hinweiszeile unter dem Claim | `.micro` | `--on-deep-muted` |
+| Telefon und E-Mail | | `--on-deep`, die stärkste Zeile des Fußes (NACHTRAG 16183265 an 8194) |
+| Spaltentitel | `.ftr-col h2` | `--on-deep` |
+| Link | `.ftr-col a` | `--on-deep-muted` |
+| Link Hover | Zeiger, nur `(hover:hover)` | `--on-deep`, Unterstrich mit Abstand 3 px |
+| Grundzeile | `.ftr-base` | `--on-deep-muted`, Linie darüber auf dunkler Fläche |
+| Ohne dunkles Stück davor | `.ftr` | oben 80 px ab 1024 Breite, darunter 48 px, keine Linie oben |
+| Linie oben | `.ftr-linie` | steht immer als erste Zeile im Fuß, ein leeres Element in `.wrap`, damit die Linie in Inhaltsbreite steht. Verborgen (`display:none`), sichtbar nur nach einem dunklen Stück |
+| Nach einem dunklen Stück | `main:has(:is(.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste):last-child) + .ftr` | oben 0, `.ftr-linie` sichtbar, danach 56 px (`--sf-space-14`) bis zu den Spalten |
+| Fehlerseite | `.screen:has(.sl-fehlerseite) .ftr` | Fläche und Farben wie vor E-269: keine eigene Fläche, Claim und Spaltentitel `--heading`, Links `--ink-muted`, Hover `--sf-ink`, Hinweiszeile und Grundzeile `--ink-subtle`, Linie der Grundzeile `--sf-border`, Telefon und E-Mail in der Schriftfarbe der Seite. Abstände wie ohne dunkles Stück |
+| Fokus | Tastatur | `--focus-ring` unverändert, innen Weiß, außen Schwarz |
+
+Erkennung über `:has` (16183306, ABNAHME 16183315 an 8195): Der Fuß weiß nicht, was vor ihm steht, und die Fehlerseiten können dem gemeinsamen Layout nichts mitgeben. Beides erkennt deshalb eine Stilregel. Voraussetzung im Shop: `.screen` umschließt `main` und den Fuß, der Fuß folgt direkt auf `main`, das dunkle Stück ist das letzte Element seiner Hülle, `.sl-rab` ist ein direktes Kind von `.sl-reihe`, `.sl-fehlerseite` steht nur auf 404 und Störung. `:has` nutzt der Bestand schon (`warenkorb.css`).
+
+Rückfall ohne `:has`: Nach einem dunklen Stück hat der Fuß oben Luft und keine Linie. Auf den Fehlerseiten steht der dunkle Fuß. Beides ist hingenommen.
+
+Linie auf dunkler Fläche: `1px solid color-mix(in srgb, var(--white) 28%, transparent)`, ohne `color-mix` als Rückfall `var(--white)`. Wie im Bestand bei `.sl-schutz-schritte`. Sie steht über der Grundzeile und als `.ftr-linie`.
+
+Kontrast, gemessen von Claude Design: Links und Grundzeile 7,8 : 1, Claim, Telefon und E-Mail errechnet 10,7 : 1.
+
+Tokens: `--surface-deep`, `--on-deep`, `--on-deep-muted`, `--white`, `--sf-space-14`, `--focus-ring`, `--sf-fs-small`, `--sf-lh-small`. `.ftr` oben 48 und 80 px, `.ftr-base` 12/16 px fester Wert, kein Token.
+
+Handy: unter 768 px zwei Spalten, der Block mit Claim über die ganze Breite, `gap` 32 px.
+
+Desktop: ab 768 px 3 Spalten `1.3fr 1fr 1fr`.
+
+Bewegung: keine.
+
+### Klebende Ratenleiste am Seitenende (`.kfg-rateleiste`, Konfigurator)
+Die dunkle Ratenleiste des Konfigurators ist dort das dunkle Stück der Seite (Abschnitt Seitenende).
+
+- Sie bleibt `position:sticky` mit `bottom:0` und das letzte Stück in `main`. Fläche und Inhalt bleiben.
+- Das Slogan-Band steht im Fluss direkt vor ihr. Solange das Seitenende nicht erreicht ist, liegt die Leiste über dem Inhalt. Am Seitenende steht das Slogan-Band über der Leiste.
+- Zwischen Leiste und Fuß ist kein Abstand. Der Fuß erkennt die Leiste über `:has` und beginnt mit der sichtbaren `.ftr-linie`, danach 56 px bis zu den Spalten.
+- Am Handy gilt dasselbe, die Leiste ist dort gestapelt.
+
+Tokens: keine neuen.
+
+Bewegung: keine neue.
 
 ### Reseller-Logo (`.sl-reseller`, `footer()`, `screenStartSurface()`, alle Seiten)
 Unverändertes Logo aus dem Designsystem.
@@ -2448,7 +2564,7 @@ Text frei auf Bild und Film, darunter `--sf-schleier-reihe`.
 - Gemessen von Claude Design: 8,8 bis 11,4 : 1 bei 390 und 768 Breite.
 
 ### Abschlussband (Reihenseite)
-Band in `--surface-deep` vor den Fußnoten, Schrift `--on-deep`. H2 aus `abschluss.h2`, eine Zeile aus `abschluss.zeile` mit der Rate, Knopf aus `abschluss.knopf` in `--action` zu `#modelle`. Fehlt der Block `abschluss`, steht kein Band. Fehlt die Rate, entfällt die Zeile.
+Band in `--surface-deep` nach den Fußnoten und dem Slogan-Band, direkt vor dem Fuß (E-269, Abschnitt Seitenende), Schrift `--on-deep`. H2 aus `abschluss.h2`, eine Zeile aus `abschluss.zeile` mit der Rate, Knopf aus `abschluss.knopf` in `--action` zu `#modelle`. Fehlt der Block `abschluss`, steht kein Band. Fehlt die Rate, entfällt die Zeile.
 
 ### H1 im Hero (E-244, Bauvorgabe Surface Pro v2.2)
 Die H1 aus `hero.h1` ist ein einziges Element. Sie darf am Handy und in der Box in zwei Zeilen stehen und bricht nur nach dem Namen der Reihe um.

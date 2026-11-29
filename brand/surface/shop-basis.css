@@ -215,22 +215,51 @@ body[data-sf="surface"]{margin:0}
 [data-sf="surface"] .logo{display:grid;place-items:center;width:var(--sf-hit);height:var(--sf-hit);margin-left:12px;color:var(--sf-logo-ink)}
 [data-sf="surface"] .logo svg{width:43px;height:38px;max-width:none}
 
-/* Fuß */
+/* Seitenende nach E-269, Bauvorgabe W9 Seitenabschluss v1 (8194): Inhalt, Fußnoten, Slogan-Band,
+   dunkles Stück, Fuß auf surface-deep. Reihenfolge und Zustände in bausteine-und-zustaende.md, Abschnitt Seitenende.
+   Die Fußnoten (.sl-fussnoten) stehen nur im Shop. */
+
+/* Slogan-Band: Text links, Herz rechts */
 [data-sf="surface"] .ftr-band{background:var(--surface-brand);color:var(--on-brand)}
-[data-sf="surface"] .ftr-band .wrap{display:flex;flex-direction:column;gap:8px;padding-block:24px}
-@media (min-width:768px){ [data-sf="surface"] .ftr-band .wrap{flex-direction:row;align-items:baseline;gap:24px} }
-[data-sf="surface"] .ftr{padding-block:48px 32px}
+[data-sf="surface"] .ftr-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 24px;padding-block:24px}
+[data-sf="surface"] .ftr-band-text{display:flex;flex-direction:column;gap:8px}
+[data-sf="surface"] .ftr-band-text .statement{hyphens:manual}
+@media (min-width:768px){ [data-sf="surface"] .ftr-band-text{flex-direction:row;align-items:baseline;gap:24px} }
+
+/* Fuß auf dunkler Fläche */
+[data-sf="surface"] .ftr{padding-block:48px 32px;background:var(--surface-deep);color:var(--on-deep)}
 @media (min-width:1024px){ [data-sf="surface"] .ftr{padding-block:80px 32px} }
+/* Fuß direkt nach einem dunklen Stück: ohne Luft oben, Linie in Inhaltsbreite. Der Fuß weiß nicht, was vor
+   ihm steht, deshalb über :has am letzten Stück in main (.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste).
+   .ftr-linie steht immer im Fuß und ist nur dann sichtbar. Ohne :has: Luft oben, keine Linie. */
+[data-sf="surface"] .ftr-linie{display:none;border-top:1px solid;margin-bottom:var(--sf-space-14)}
+[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) + .ftr{padding-top:0}
+[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) + .ftr .ftr-linie{display:block}
+[data-sf="surface"] .ftr :is(.sl-claim,.sl-ftr-kontakt a){color:var(--on-deep)}
+[data-sf="surface"] .ftr .micro{color:var(--on-deep-muted)}
 [data-sf="surface"] .ftr-grid{display:grid;gap:32px;grid-template-columns:repeat(2,minmax(0,1fr))}
 [data-sf="surface"] .ftr-grid > .ftr-brand{grid-column:1 / -1}
 @media (min-width:768px){
   [data-sf="surface"] .ftr-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
   [data-sf="surface"] .ftr-grid > .ftr-brand{grid-column:auto}
 }
-[data-sf="surface"] .ftr-col h2{font-size:var(--sf-fs-small);line-height:var(--sf-lh-small);font-weight:var(--sf-w-strong);color:var(--heading);margin-bottom:8px}
-[data-sf="surface"] .ftr-col a{display:block;padding-block:12px;font-size:var(--sf-fs-small);line-height:var(--sf-lh-small);color:var(--ink-muted);text-decoration:none}
-@media (hover:hover){ [data-sf="surface"] .ftr-col a:hover{color:var(--sf-ink);text-decoration:underline;text-underline-offset:3px} }
-[data-sf="surface"] .ftr-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:16px;border-top:1px solid var(--sf-border);font-size:12px;line-height:16px;color:var(--ink-subtle)}
+[data-sf="surface"] .ftr-col h2{font-size:var(--sf-fs-small);line-height:var(--sf-lh-small);font-weight:var(--sf-w-strong);color:var(--on-deep);margin-bottom:8px}
+[data-sf="surface"] .ftr-col a{display:block;padding-block:12px;font-size:var(--sf-fs-small);line-height:var(--sf-lh-small);color:var(--on-deep-muted);text-decoration:none}
+@media (hover:hover){ [data-sf="surface"] .ftr-col a:hover{color:var(--on-deep);text-decoration:underline;text-underline-offset:3px} }
+[data-sf="surface"] .ftr-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:16px;border-top:1px solid;font-size:12px;line-height:16px;color:var(--on-deep-muted)}
+/* Linie auf dunkler Fläche, wie .sl-schutz-schritte: Weiß mit 28 Prozent, ohne color-mix Weiß */
+[data-sf="surface"] .ftr :is(.ftr-base,.ftr-linie){border-color:var(--white)}
+@supports (color:color-mix(in lab,red,red)){ [data-sf="surface"] .ftr :is(.ftr-base,.ftr-linie){border-color:color-mix(in srgb,var(--white) 28%,transparent)} }
+/* Ausnahme Fehlerseiten 404 und Störung (E-269 Punkt 5): Folgt der Fuß auf .sl-fehlerseite, stehen Fläche und
+   Farben wie vor E-269. Ohne :has bekommt die Fehlerseite den dunklen Fuß, das ist als Rückfall hingenommen. */
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr{background:none;color:inherit}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr .sl-claim{color:var(--heading)}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr .sl-ftr-kontakt a{color:inherit}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr .micro{color:var(--ink-subtle)}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col h2{color:var(--heading)}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col a{color:var(--ink-muted)}
+@media (hover:hover){ [data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col a:hover{color:var(--sf-ink)} }
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-base{border-color:var(--sf-border);color:var(--ink-subtle)}
 
 /* ============================================================
    7. Formular, Kapitel 6.9 bis 6.12

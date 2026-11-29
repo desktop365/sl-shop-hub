@@ -1,6 +1,6 @@
 # Designsprache und Tokens
 
-Stand 29.11.2026, nach E-098, E-144, E-200, E-220, E-224, E-237, E-238 und E-269. Surface.Love folgt dem Designsystem V2-2026, die Storefront surface.love dem Prototyp V18, gebaut nach dem Bauplan V18 Fassung 4. lenovo.online ist ein eigenes System und nicht Teil von Beta 1 (E-101).
+Stand 29.11.2026, nach E-098, E-144, E-200, E-220, E-224, E-237, E-238, E-269 und E-270. Surface.Love folgt dem Designsystem V2-2026, die Storefront surface.love dem Prototyp V18, gebaut nach dem Bauplan V18 Fassung 4. lenovo.online ist ein eigenes System und nicht Teil von Beta 1 (E-101).
 
 Verbindlich für den Bau von surface.love ist das Paket `brand/surface/`:
 
@@ -48,6 +48,18 @@ Nicht mehr maßgeblich für surface.love: `brand/DESIGN-V2.md`, `brand/tokens.cs
 - Flächen, Bänder, Karten und Bilder sind eckig (`radius-none`). Rund sind nur Bedienelemente (`radius-s`, 4 px) sowie Chips und Preisplaketten (`radius-pill`).
 - Keine Schatten außer `focus-ring`. Tiefe entsteht durch Weiß, Sand und Blau. Ausnahme ist Text frei auf Bild und Film: Dort gelten `schatten-text` und `schatten-schrift`, dazu ein weicher Schatten in neutralem Schwarz unter der Linie des Fortschritts der Bühne (E-225). Sonst nirgends.
 - Abstände aus dem 4-px-Raster. Klickziele mindestens 44 px.
+
+### Flächen stoßen aneinander (E-270)
+Sascha hat das am Bild gewählt, Fassung A „bündig“ der Bauvorgabe Flächenübergänge Startseite v1 von Claude Design. Die Regel gilt für jede Seite.
+
+1. **Fläche** ist alles, was in voller Breite Farbe trägt: `surface-brand`, `surface-sand`, `surface-deep`, ein randloses Bild oder ein randloser Film.
+2. **Fläche auf Fläche:** Folgt eine Fläche auf eine Fläche, stoßen beide aneinander. Der Abstand ist 0, es steht kein Weiß dazwischen.
+3. **Abstand gehört zu Weiß:** `--sf-sect` und `--sf-sect-tight` stehen zwischen Weiß und Weiß und zwischen einer Fläche und weißem Inhalt, sonst nirgends.
+4. **Medium an einer Fläche:** Ein Bild oder Film, das an eine Fläche grenzt, ist randlos, auf jeder Breite.
+
+- Ein Abschnitt, der oben an eine Fläche anschließt, sagt das selbst mit der Klasse `sl-an-flaeche`. Die Regel hängt nicht an der Reihenfolge im HTML. Steht eine Fläche vor einer Fläche, trägt die obere keinen Abstand nach unten.
+- `sl-an-flaeche` setzt nur Abstand. Sie verbirgt nichts und ändert weder Text, Überschriften, Medien noch die Reihenfolge im HTML.
+- Kein neues Token, kein neuer Baustein. Die Regel steht in `bausteine-und-zustaende.md`, Abschnitt Seitenraster, der Stil in `shop-basis.css`.
 
 ### Seitenende (E-269)
 Jede Seite endet in derselben Reihenfolge, ruhig von hell nach dunkel. Sascha hat das am Bild gewählt, Fassung E „Treppe“ der Bauvorgabe W9 v1 von Claude Design (8194).

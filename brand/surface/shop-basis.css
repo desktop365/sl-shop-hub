@@ -45,6 +45,9 @@ body[data-sf="surface"]{margin:0}
 [data-sf="surface"] .wrap{width:100%;max-width:var(--sf-container);margin-inline:auto;padding-inline:var(--sf-gutter)}
 [data-sf="surface"] .sect{padding-block:var(--sf-sect)}
 [data-sf="surface"] .sect-tight{padding-block:var(--sf-sect-tight)}
+/* Flächen stoßen aneinander (E-270): Ein Abschnitt, der oben an eine Fläche anschließt, trägt sl-an-flaeche.
+   Nur Abstand nach oben, nichts wird verborgen. Steht hinter .sect und .sect-tight, damit es beide schlägt. */
+[data-sf="surface"] .sl-an-flaeche{padding-top:0}
 [data-sf="surface"] .band-sand{background:var(--surface-sand)}
 [data-sf="surface"] .band-deep{background:var(--surface-deep);color:var(--on-deep)}
 

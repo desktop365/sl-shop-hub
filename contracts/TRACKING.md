@@ -1,6 +1,6 @@
 # Tracking, was der Shop misst und was nie
 
-Fassung 1, Stand 30.11.2026, TR1 (8225, F-53). Grundlage: E-273 (Logbuch 7873), Messplan von SL SEO (16191419 an 8132), Vorgabe für die Leiste (16191433 an 8132), #vorschlag 16191418 an 8132, dazu E-031, E-092, E-099, E-205, E-223.
+Fassung 1, Stand 30.11.2026, TR1 (8225, F-53), mit den Nachforderungen der ABNAHME 16191471. Grundlage: E-273 (Logbuch 7873), Messplan von SL SEO (16191419 an 8132), Vorgabe für die Leiste (16191433 an 8132), #vorschlag 16191418 an 8132, NACHTRAG von SL SEO 16191467 an 8132, dazu E-031, E-092, E-099, E-205, E-223.
 
 ## 0. Geltung
 - Dieser Vertrag legt fest, welche Ereignisse der Shop an PostHog sendet, wie sie heißen, welche Angaben sie tragen und was nie erfasst wird. Er gilt für den Storefront `surface` auf `surface.love`.
@@ -33,7 +33,8 @@ Fassung 1, Stand 30.11.2026, TR1 (8225, F-53). Grundlage: E-273 (Logbuch 7873), 
 **Ereignisse**
 - Name klein, mit Unterstrich, Aufbau `bereich_handlung`, deutsch wie der Code. Der erste Teil nennt den Bereich, der Rest die Handlung, die auch aus mehreren Teilen bestehen darf.
 - Erlaubt sind `a` bis `z`, Ziffern und der Unterstrich, keine Umlaute (`ae`, `oe`, `ue`, `ss`). Muster: `^[a-z]+(_[a-z0-9]+)+$`.
-- Eigene Ereignisse von PostHog mit `$` vorn sendet der Shop nicht selbst. Die automatische Erfassung (`autocapture`) und der automatische Seitenaufruf (`capture_pageview`) sind aus, `seite_aufruf` und `seite_verlassen` sendet der Shop selbst. Ausnahme ist die Aufzeichnung nach Abschnitt 7.
+- Eigene Ereignisse von PostHog mit `$` vorn sendet der Shop nicht selbst. Der automatische Seitenaufruf (`capture_pageview`) ist aus, `seite_aufruf` und `seite_verlassen` sendet der Shop selbst.
+- Die Ereignisse aus Abschnitt 4 sind die Grundlage für Trichter, Auswertung und Namen. Die Ereignisse, die PostHog selbst mit `$` erzeugt, dienen nur Klickkarte, Scrollkarte und Web Vitals (Abschnitt 3a) und der Aufzeichnung (Abschnitt 7). Kein Trichter und keine Auswertung baut auf ihnen auf.
 
 **Angaben**
 - Namen der Angaben folgen derselben Schreibweise, klein, mit Unterstrich, ohne Umlaute.
@@ -54,6 +55,23 @@ Fassung 1, Stand 30.11.2026, TR1 (8225, F-53). Grundlage: E-273 (Logbuch 7873), 
 - `abschnitt` ist der feste Name des Abschnitts aus dem Attribut `data-mess-abschnitt` am nächsten umgebenden Abschnitt.
 - Beide Werte folgen der Schreibweise der Angaben, etwa `data-mess="konfigurieren"` und `data-mess-abschnitt="hero"`. Ein Name ist je Seitenart eindeutig. Ein Element ohne `data-mess` erzeugt kein Klick-Ereignis.
 - Die Liste der Namen legt CC-Shop in TR4 an, sie kommt danach in Abschnitt 4.1 dieses Vertrags.
+
+## 3a. Klickkarte, Scrollkarte und Web Vitals
+Sascha will sehen, wo geklickt wird (E-273), SL SEO liefert wöchentlich eine Klickkarte je Seitenart (Messplan 16191419). Dafür braucht PostHog die automatische Erfassung, die Erfassung beim Verlassen der Seite und die Heatmaps. Alles hier gilt erst nach dem Ja, wie Abschnitt 1. Abschnitt 6 gilt unverändert, ebenso die Regel, dass kein sichtbarer Text die Seite verlässt.
+
+| Einstellung | Wert | Wozu |
+|---|---|---|
+| automatische Erfassung (`autocapture`) | an | Klickkarte |
+| Text von Elementen (`mask_all_text`) | maskiert, kein Text verlässt die Seite | Abschnitt 6 |
+| Attribute von Elementen (`mask_all_element_attributes`) | maskiert | Abschnitt 6 |
+| Erfassung beim Verlassen der Seite (`capture_pageleave`) | an | Scrollkarte |
+| Heatmaps (`capture_heatmaps`) | an | Klickkarte, Scrollkarte |
+| Web Vitals (`capture_performance` mit `web_vitals`) | an | LCP, INP und CLS bei echten Besuchern für SL SEO |
+
+- **Ausgenommen von der automatischen Erfassung und den Heatmaps** sind jedes Element mit `data-mess-maskiert` (Abschnitt 7) und der Bereich der Bestellstrecke, in dem eingegebene Daten stehen, also die Formulare auf `/de/anfrage/kontakt` und die Zusammenfassung auf `/de/anfrage/pruefen` und der Danke-Seite. Diese Bereiche tragen zusätzlich die Klasse `ph-no-capture`, mit der PostHog ein Element und alles darin auslässt.
+- **Adressen** in diesen Ereignissen (`$current_url`, `$pathname`, `$referrer`, auch in `$pageleave`, `$autocapture` und den Web Vitals) werden vor dem Senden gekürzt wie in Abschnitt 3.
+- Die Werte von Klick- und Scrollkarte, etwa Koordinaten und Scrolltiefe, sind keine Eingaben und dürfen mit.
+- Braucht die Scrollkarte trotz `seite_aufruf` den automatischen Seitenaufruf von PostHog, meldet CC-Shop das im BERICHT zu TR4. Eingeschaltet wird er dann nur über eine Änderung dieses Vertrags.
 
 ## 4. Ereignisse
 Alle Ereignisse aus dem Messplan 16191419. Die Spalte „Zusätzliche Angaben“ nennt, was zu den Pflichtangaben aus Abschnitt 3 hinzukommt.
@@ -127,6 +145,7 @@ In PostHog fest angelegt, jeder Schritt mit dem Ereignis, das ihn misst.
 - Parameter aus Adressen, also auch keine Positionen aus `?pos=` und keine Mess-Parameter.
 - Kaufpreise, Einkaufspreise, Aufschläge oder Faktoren. Es gibt sie im Shop nicht (E-099). Raten dürfen mit.
 - PostHog legt keine Person mit Namen oder E-Mail an. `identify` mit Daten aus der Anfrage ist verboten, Besucher bleiben anonym.
+- IP-Adressen werden nicht gespeichert. Das regelt die Einstellung „Discard client IP data“ im PostHog-Projekt, für Organisationen in der EU laut PostHog die Voreinstellung. Sie wird im Projekt eingestellt und dort geprüft, nicht im Code. Ihr Stand steht nicht im Hub.
 
 ## 7. Aufzeichnung
 - Aufzeichnungen einzelner Besuche nur mit Einwilligung. Sie starten erst nach dem Ja, nie vorher, und enden sofort mit einem Widerruf.
@@ -141,11 +160,14 @@ In PostHog fest angelegt, jeder Schritt mit dem Ereignis, das ihn misst.
 | Grundzählung der Ablehner ohne Cookies (`cookieless_mode` mit `on_reject`) | Nach einem Nein und im Zustand `offen` sendet der Shop nichts, auch nicht `einwilligung_nein`, der Anteil der Ablehner bleibt unbekannt. |
 | Verknüpfung eines Besuchs mit dem HubSpot-Deal | Der Deal bekommt keinen Link auf den Besuch und PostHog keine Angabe aus der Anfrage, der Besuch bleibt anonym und unverknüpft. |
 | Getrennte Einwilligung für die Aufzeichnung | Es gibt keinen eigenen Schalter, das eine Ja gilt für Analyse und Aufzeichnung, verlangt der Datenschutz die Trennung, geht die Gestaltung zurück an Sascha und dieser Vertrag wird geändert. |
+| Auswertung mit KI über PostHog AI im Projekt | PostHog AI bleibt im Projekt ausgeschaltet, weil dafür laut Hinweis im Konto Daten an weitere Anbieter gehen (NACHTRAG von SL SEO 16191467 an 8132), ausgewertet wird nur mit den Werkzeugen von PostHog ohne KI. |
+| Auswertung mit KI über den lesenden Zugriff per MCP für SL SEO und den Sales-Chat | Es gibt keinen Zugang per MCP zum PostHog-Projekt, weil dabei Ergebnisse von Abfragen an den Anbieter des Chats gehen, SL SEO liest die Auswertung selbst in PostHog und überträgt nur zusammengefasste Zahlen ans Board. |
 
 Freigeschaltet wird jeder Punkt nur mit einer E-Nummer im Logbuch und einer Änderung dieses Vertrags.
 
 ## 9. Ausschlüsse
-- **beta bleibt gesperrt (E-205).** Auf `beta.surface.love` und allen Testdomains aus ROUTEN-UND-SEO.md Abschnitt 1 gibt es keine Leiste und kein Skript. Der Schlüssel aus Abschnitt 11 ist dort nicht gesetzt.
+- **beta bleibt gesperrt (E-205).** Auf `beta.surface.love` und allen Testdomains aus ROUTEN-UND-SEO.md Abschnitt 1 gibt es kein Skript von PostHog. Der Schlüssel aus Abschnitt 11 ist dort nicht gesetzt.
+- **Probe auf beta.** Damit Sascha die Leiste vor der Freigabe auf beta sieht (Manifest Abschnitt 7), zeigt beta mit der Probe-Variablen aus Abschnitt 11 Leiste und Link „Einwilligung ändern“. Die Wahl wird in `sl_einwilligung` gemerkt wie auf Produktion. PostHog wird dabei nie geladen und nichts gesendet, auch nicht nach dem Ja.
 - **Eigene Zugriffe** werden ausgeschlossen, über den Filter für interne Nutzer in den Einstellungen des PostHog-Projekts. Die Werte des Filters stehen nicht im Hub. Wer im Team auf surface.love arbeitet, lehnt in der Leiste ab oder wird über den Filter erkannt.
 - Die interne Bausteintafel `/de/bausteine` und die Schnittstellen unter `/de/api/` senden keine Ereignisse.
 
@@ -159,8 +181,9 @@ Regeln aus E-273 Punkt 9, Wortlaut von SL SEO (16191433 an 8132).
 - Die Leiste verdeckt die Links zu Impressum und Datenschutz nicht, ebenso nicht die klebende Ratenleiste im Konfigurator und die feste Leiste der Bestellstrecke am Handy. Wie sie zusammen stehen, entscheidet der Entwurf (TR2).
 
 ## 11. Schalter
-- Der Shop zeigt die Leiste, lädt PostHog und zeigt den Link „Einwilligung ändern“ nur, wenn die Umgebungsvariable `POSTHOG_KEY` gesetzt und nicht leer ist. Fehlt sie, verhält sich der Shop wie heute.
+- Der Shop zeigt die Leiste, lädt PostHog und zeigt den Link „Einwilligung ändern“ nur, wenn die Umgebungsvariable `POSTHOG_KEY` gesetzt und nicht leer ist. Fehlt sie und ist auch die Probe nicht gesetzt, verhält sich der Shop wie heute.
 - Der Schlüssel wird zur Laufzeit auf dem Server gelesen und an die Seite gegeben, nicht beim Build eingebaut. Deshalb kein Name mit `NEXT_PUBLIC_`. Ein- und Ausschalten braucht nur das Setzen oder Entfernen der Variablen und einen Neustart der App, keinen neuen Build.
+- **Probe:** Ist die Umgebungsvariable `EINWILLIGUNG_PROBE` auf `1` gesetzt, zeigt der Shop Leiste und Link „Einwilligung ändern“ und merkt die Wahl in `sl_einwilligung`, lädt aber nie PostHog und sendet nichts, auch wenn `POSTHOG_KEY` gesetzt wäre. Sie wird wie `POSTHOG_KEY` zur Laufzeit auf dem Server gelesen, ohne `NEXT_PUBLIC_`. Sie ist nur für beta und die Testdomains gedacht und auf Produktion nie gesetzt. Die Sperre von beta (E-205) bleibt davon unberührt.
 - Der Host ist die EU-Cloud von PostHog und steht im Code, nicht in einer Variablen. Ein Umweg über eine eigene Adresse kommt nur über eine Änderung dieses Vertrags.
 - Der Schlüssel liegt nur im Key Vault, in Hostinger nur als Umgebungsvariable (E-273, Punkt 8, HOSTINGER-RULES.md). Er steht nie im Repo, nie in einem Bericht, nie in einer Ausgabe. Eingetragen ist der Name in INFRA.md Abschnitt 7.
 - Eingeschaltet wird erst nach der Datenschutzfreigabe und mit Saschas Ok. Bau, Merge und Release ändern für Besucher vorher nichts.

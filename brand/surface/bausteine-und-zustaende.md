@@ -168,6 +168,14 @@ Zustände:
 | Ruhe | Seite gerendert | `.screen` scrollt vertikal, `overflow-x:hidden`, `container-name:screen`, `isolation:isolate` |
 | Blatt offen | `state.sheet` wahr, Klasse `.sheetopen` | `.screen` mit `overflow:hidden` |
 | Abschnitt | Markup | `.wrap.sect` und `.wrap.sect-tight` tragen Seitenrand plus vertikalen Abstand |
+| An einer Fläche | Klasse `sl-an-flaeche` am Abschnitt | Abstand nach oben 0, auf jeder Breite. Seitenrand, Abstand nach unten und Inhalt bleiben |
+
+Flächen stoßen aneinander (E-270, `DESIGN.md`):
+- Fläche ist alles in voller Breite mit Farbe: `surface-brand`, `surface-sand`, `surface-deep`, randloses Bild, randloser Film. Fläche auf Fläche hat Abstand 0. `.sect` und `.sect-tight` stehen nur zwischen Weiß und Weiß und zwischen Fläche und weißem Inhalt. Ein Medium an einer Fläche ist auf jeder Breite randlos.
+- Ein Abschnitt, der oben an eine Fläche anschließt, trägt `sl-an-flaeche`, sein Abstand nach oben ist 0. Die Regel hängt an dieser Angabe, nicht an der Nachbarschaft im HTML. Stil in `shop-basis.css`, direkt hinter `.sect` und `.sect-tight`, damit er beide schlägt.
+- Abstand nach unten: Steht eine Fläche vor einer Fläche, trägt die obere keinen Abstand nach unten. Beispiel: Die Bühne der Startseite vor dem Abschnitt in Sand hat auf jeder Breite `padding-bottom:0`.
+- `sl-an-flaeche` setzt nur Abstand. Sie verbirgt nichts, Text, Überschriften, Medien und Reihenfolge im HTML bleiben (E-223).
+- Kein neues Token, kein neuer Baustein.
 
 Tokens: `--sf-surface`, `--sf-ink`, `--sf-font`, `--sf-text-body`, `--sf-leading-body`, `--sf-container`, `--sf-gutter`, `--sf-border-strong` (Scrollleiste). `.sect` `clamp(48px,7cqw,96px)`, `.sect-tight` `clamp(32px,5cqw,64px)`, beide fester Wert, kein Token.
 

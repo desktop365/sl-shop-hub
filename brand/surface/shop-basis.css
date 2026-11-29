@@ -229,9 +229,12 @@ body[data-sf="surface"]{margin:0}
 /* Fuß auf dunkler Fläche */
 [data-sf="surface"] .ftr{padding-block:48px 32px;background:var(--surface-deep);color:var(--on-deep)}
 @media (min-width:1024px){ [data-sf="surface"] .ftr{padding-block:80px 32px} }
-/* Fuß direkt nach einem dunklen Stück: ohne Luft oben, Linie in Inhaltsbreite */
-[data-sf="surface"] .ftr.nach-band{padding-top:0}
-[data-sf="surface"] .ftr-linie{border-top:1px solid;margin-bottom:var(--sf-space-14)}
+/* Fuß direkt nach einem dunklen Stück: ohne Luft oben, Linie in Inhaltsbreite. Der Fuß weiß nicht, was vor
+   ihm steht, deshalb über :has am letzten Stück in main (.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste).
+   .ftr-linie steht immer im Fuß und ist nur dann sichtbar. Ohne :has: Luft oben, keine Linie. */
+[data-sf="surface"] .ftr-linie{display:none;border-top:1px solid;margin-bottom:var(--sf-space-14)}
+[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) + .ftr{padding-top:0}
+[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) + .ftr .ftr-linie{display:block}
 [data-sf="surface"] .ftr :is(.sl-claim,.sl-ftr-kontakt a){color:var(--on-deep)}
 [data-sf="surface"] .ftr .micro{color:var(--on-deep-muted)}
 [data-sf="surface"] .ftr-grid{display:grid;gap:32px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -247,6 +250,16 @@ body[data-sf="surface"]{margin:0}
 /* Linie auf dunkler Fläche, wie .sl-schutz-schritte: Weiß mit 28 Prozent, ohne color-mix Weiß */
 [data-sf="surface"] .ftr :is(.ftr-base,.ftr-linie){border-color:var(--white)}
 @supports (color:color-mix(in lab,red,red)){ [data-sf="surface"] .ftr :is(.ftr-base,.ftr-linie){border-color:color-mix(in srgb,var(--white) 28%,transparent)} }
+/* Ausnahme Fehlerseiten 404 und Störung (E-269 Punkt 5): Folgt der Fuß auf .sl-fehlerseite, stehen Fläche und
+   Farben wie vor E-269. Ohne :has bekommt die Fehlerseite den dunklen Fuß, das ist als Rückfall hingenommen. */
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr{background:none;color:inherit}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr .sl-claim{color:var(--heading)}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr .sl-ftr-kontakt a{color:inherit}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr .micro{color:var(--ink-subtle)}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col h2{color:var(--heading)}
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col a{color:var(--ink-muted)}
+@media (hover:hover){ [data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col a:hover{color:var(--sf-ink)} }
+[data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-base{border-color:var(--sf-border);color:var(--ink-subtle)}
 
 /* ============================================================
    7. Formular, Kapitel 6.9 bis 6.12

@@ -414,9 +414,10 @@ Reihenfolge im HTML:
   <section class="ftr-band">                 Slogan-Band
   <section class="band-deep sl-abschluss">   oder .sl-rab oder .kfg-rateleiste, nur wo vorhanden
 </main>
-<footer class="ftr">                         mit .nach-band, wenn ein dunkles Stück davor steht
+<footer class="ftr">                         folgt direkt auf main, erste Zeile immer .ftr-linie
 ```
 
+- Das dunkle Stück ist das letzte Element in seiner Hülle, danach steht in `main` nichts mehr. Daran erkennt der Fuß über `:has`, dass er ohne Luft oben und mit Linie beginnt (Baustein Fuß). Eine Klasse am `footer` gibt es dafür nicht.
 - Im Story-Artikel steht `.st-abschluss` in `--surface-sand` vor dem Slogan-Band.
 - Auf Seiten ohne dunkles Stück darf das Slogan-Band wie bisher zwischen `main` und `footer` stehen. Sichtbar ist das gleich.
 - `.sl-abschluss`, `.sl-rab`, `.kfg-rateleiste` und `.st-abschluss` bleiben in Fläche und Inhalt unverändert. Sie ändern nur ihren Platz.
@@ -429,7 +430,7 @@ Reihenfolge im HTML:
 | Konfigurator | Slogan-Band, klebende Ratenleiste `.kfg-rateleiste`, Fuß | 2 |
 | Story-Artikel | Abschluss `.st-abschluss` in Sand, Slogan-Band, Fuß | 3 |
 | alle übrigen, auch die Bestellstrecke am Handy | wie die Modellseite | 2 |
-| 404 und Störung | unverändert, Ausnahme nach E-269 | unverändert |
+| 404 und Störung | unverändert, Ausnahme nach E-269 Punkt 5: Inhalt wie bisher, Slogan-Band, Fuß in Fläche und Farben wie vor E-269 (Baustein Fuß, Zustand Fehlerseite) | unverändert |
 
 Zustände:
 
@@ -438,7 +439,8 @@ Zustände:
 | Mit Fußnoten | Seite hat Fußnoten | Fußnoten auf Weiß, direkt danach das Slogan-Band, Abstand 0 |
 | Ohne Fußnoten | Seite hat keine | Der Block entfällt ganz. Das Slogan-Band folgt direkt auf den Inhalt, es bleibt kein Streifen und keine Linie |
 | Ohne dunkles Stück | kein Abschlussband, kein Rampenlicht, keine Ratenleiste | Inhalt, Slogan-Band, Fuß. Der Fuß hat oben 80 px Luft, unter 1024 Breite 48 px, keine Linie oben |
-| Mit dunklem Stück | Abschlussband, Rampenlicht oder Ratenleiste | Der Fuß trägt `.nach-band`, hat oben keine Luft und beginnt mit der Linie `.ftr-linie`, danach 56 px bis zu den Spalten |
+| Mit dunklem Stück | Abschlussband, Rampenlicht oder Ratenleiste als letztes Stück in `main` | Der Fuß hat oben keine Luft und beginnt mit der sichtbaren Linie `.ftr-linie`, danach 56 px bis zu den Spalten. Erkannt über `:has`, siehe Baustein Fuß |
+| Fehlerseite | `.sl-fehlerseite` auf der Seite (404, Störung) | Fuß wie vor E-269, siehe Baustein Fuß. Ohne `:has` dunkler Fuß, als Rückfall hingenommen |
 | Fokus | Tastatur | der vorhandene Fokusring `--focus-ring`, innen Weiß, außen Schwarz, auch auf dem dunklen Fuß sichtbar. Der Rücksprung der letzten Fußnote kommt im Tastaturweg vor dem Knopf im Abschlussband |
 | Bewegung | | keine neue, nichts blendet ein |
 
@@ -505,8 +507,8 @@ HTML: bleibt eine `section` mit `aria-label`. Der Text bleibt wörtlich, Texte �
 
 Bewegung: keine.
 
-### Fuß (`.ftr`, `.ftr-grid`, `.ftr-col`, `.ftr-base`, `.ftr-linie`, `.sl-claim`, `.sl-ftr-note`, `.sl-ftr-kontakt`, `footer()`, alle Seiten außer 404 und Störung)
-Claim, Hinweiszeile, Telefon und E-Mail, zwei Linkspalten, Grundzeile. Seit E-269 auf `--surface-deep`. Aufbau, Texte und Spalten bleiben.
+### Fuß (`.ftr`, `.ftr-grid`, `.ftr-col`, `.ftr-base`, `.ftr-linie`, `.sl-claim`, `.sl-ftr-note`, `.sl-ftr-kontakt`, `footer()`, alle Seiten, auf 404 und Störung mit Ausnahme)
+Claim, Hinweiszeile, Telefon und E-Mail, zwei Linkspalten, Grundzeile. Seit E-269 auf `--surface-deep`, außer auf den Fehlerseiten. Aufbau, Texte und Spalten bleiben.
 
 Zustände:
 
@@ -521,8 +523,14 @@ Zustände:
 | Link Hover | Zeiger, nur `(hover:hover)` | `--on-deep`, Unterstrich mit Abstand 3 px |
 | Grundzeile | `.ftr-base` | `--on-deep-muted`, Linie darüber auf dunkler Fläche |
 | Ohne dunkles Stück davor | `.ftr` | oben 80 px ab 1024 Breite, darunter 48 px, keine Linie oben |
-| Nach einem dunklen Stück | `.ftr.nach-band` | oben 0, erste Zeile ist `.ftr-linie`, ein leeres Element in `.wrap`, damit die Linie in Inhaltsbreite steht. Danach 56 px (`--sf-space-14`) bis zu den Spalten |
+| Linie oben | `.ftr-linie` | steht immer als erste Zeile im Fuß, ein leeres Element in `.wrap`, damit die Linie in Inhaltsbreite steht. Verborgen (`display:none`), sichtbar nur nach einem dunklen Stück |
+| Nach einem dunklen Stück | `main:has(:is(.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste):last-child) + .ftr` | oben 0, `.ftr-linie` sichtbar, danach 56 px (`--sf-space-14`) bis zu den Spalten |
+| Fehlerseite | `.screen:has(.sl-fehlerseite) .ftr` | Fläche und Farben wie vor E-269: keine eigene Fläche, Claim und Spaltentitel `--heading`, Links `--ink-muted`, Hover `--sf-ink`, Hinweiszeile und Grundzeile `--ink-subtle`, Linie der Grundzeile `--sf-border`, Telefon und E-Mail in der Schriftfarbe der Seite. Abstände wie ohne dunkles Stück |
 | Fokus | Tastatur | `--focus-ring` unverändert, innen Weiß, außen Schwarz |
+
+Erkennung über `:has` (16183306, ABNAHME 16183315 an 8195): Der Fuß weiß nicht, was vor ihm steht, und die Fehlerseiten können dem gemeinsamen Layout nichts mitgeben. Beides erkennt deshalb eine Stilregel. Voraussetzung im Shop: `.screen` umschließt `main` und den Fuß, der Fuß folgt direkt auf `main`, das dunkle Stück ist das letzte Element seiner Hülle, `.sl-rab` ist ein direktes Kind von `.sl-reihe`, `.sl-fehlerseite` steht nur auf 404 und Störung. `:has` nutzt der Bestand schon (`warenkorb.css`).
+
+Rückfall ohne `:has`: Nach einem dunklen Stück hat der Fuß oben Luft und keine Linie. Auf den Fehlerseiten steht der dunkle Fuß. Beides ist hingenommen.
 
 Linie auf dunkler Fläche: `1px solid color-mix(in srgb, var(--white) 28%, transparent)`, ohne `color-mix` als Rückfall `var(--white)`. Wie im Bestand bei `.sl-schutz-schritte`. Sie steht über der Grundzeile und als `.ftr-linie`.
 
@@ -541,7 +549,7 @@ Die dunkle Ratenleiste des Konfigurators ist dort das dunkle Stück der Seite (A
 
 - Sie bleibt `position:sticky` mit `bottom:0` und das letzte Stück in `main`. Fläche und Inhalt bleiben.
 - Das Slogan-Band steht im Fluss direkt vor ihr. Solange das Seitenende nicht erreicht ist, liegt die Leiste über dem Inhalt. Am Seitenende steht das Slogan-Band über der Leiste.
-- Zwischen Leiste und Fuß ist kein Abstand. Der Fuß trägt `.nach-band` und beginnt mit `.ftr-linie`, danach 56 px bis zu den Spalten.
+- Zwischen Leiste und Fuß ist kein Abstand. Der Fuß erkennt die Leiste über `:has` und beginnt mit der sichtbaren `.ftr-linie`, danach 56 px bis zu den Spalten.
 - Am Handy gilt dasselbe, die Leiste ist dort gestapelt.
 
 Tokens: keine neuen.

@@ -40,3 +40,9 @@ Wenn der neue Shop steht, wandert surface.love bei Cloudflare vom alten Cloud-Ru
 ## 6. Öffentliche Aufrufe
 - Medien und Daten, https://storage.googleapis.com/slshopv2-media/... , ohne End-Slash in GCS_BASE_URL.
 - Bilder je Datei, https://storage.googleapis.com/slshopv2-media/images/{Dateiname}.
+
+## 7. Messung mit PostHog (E-273, TRACKING.md)
+- Werkzeug PostHog, Cloud EU (Frankfurt). Regeln, Ereignisse und Ausschlüsse stehen in TRACKING.md.
+- Umgebungsvariable der Node-App: `POSTHOG_KEY`. Hier steht nur der Name, nie ein Wert. Der Wert liegt im Key Vault, in Hostinger nur als Umgebungsvariable, gesetzt nach HOSTINGER-RULES.md und der Setz-Regel in ARBEITSWEISE.md.
+- Gelesen zur Laufzeit auf dem Server, kein `NEXT_PUBLIC_`. Ist sie nicht gesetzt oder leer, zeigt der Shop keine Leiste und lädt kein Skript. Setzen oder Entfernen schaltet die Messung ohne neuen Build.
+- Auf beta und den Testdomains bleibt sie ungesetzt (E-205).

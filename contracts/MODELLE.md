@@ -248,7 +248,7 @@ ROUTEN-UND-SEO.md, Abschnitt 9.
 | `zubehoer`, `andere` | je `h2` und `satz`. `andere` verweist auf die anderen Reihen, seit E-254 sind es je Seite zwei |
 | `weiterhin` | optional, „Weiterhin erhältlich“ (Konzept P2, Abschnitt 4, Nr. 9). `h2`, `satz` optional. Die Karten kommen aus `vorgaenger` in `reihen` und aus `products.json`. Ist `vorgaenger` leer, steht der Abschnitt nicht auf der Seite |
 | `faq` | 10 bis 15 Einträge mit `frage` und `antwort` (E-232). Jede Frage ist echt, die Antwort steht im ersten Satz, keine Frage doppelt eine Frage der Modellseiten |
-| `abschluss` | optional, das Abschlussband in `surface-deep` vor den Fußnoten (E-238). `h2` ist die Überschrift, `zeile` eine Zeile mit `{ab_rate}`, `knopf` der Text des Knopfs. Ziel ist immer `#modelle`. Fehlt der Block, steht kein Band |
+| `abschluss` | optional, das Abschlussband in `surface-deep` (E-238), seit E-269 nach den Fußnoten und dem Slogan-Band, direkt vor dem Fuß. `h2` ist die Überschrift, `zeile` eine Zeile mit `{ab_rate}`, `knopf` der Text des Knopfs. Ziel ist immer `#modelle`. Fehlt der Block, steht kein Band |
 | `fussnoten` | `id` und `text`. Verweise im Text auf eine Fußnote wie in `content/de/modelle/` |
 
 - **Raten nur als Platzhalter `{ab_rate}`.** Der Shop setzt die ab-Rate der

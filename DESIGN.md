@@ -1,6 +1,6 @@
 # Designsprache und Tokens
 
-Stand 27.11.2026, nach E-098, E-144, E-200, E-220, E-224, E-237 und E-238. Surface.Love folgt dem Designsystem V2-2026, die Storefront surface.love dem Prototyp V18, gebaut nach dem Bauplan V18 Fassung 4. lenovo.online ist ein eigenes System und nicht Teil von Beta 1 (E-101).
+Stand 29.11.2026, nach E-098, E-144, E-200, E-220, E-224, E-237, E-238 und E-269. Surface.Love folgt dem Designsystem V2-2026, die Storefront surface.love dem Prototyp V18, gebaut nach dem Bauplan V18 Fassung 4. lenovo.online ist ein eigenes System und nicht Teil von Beta 1 (E-101).
 
 Verbindlich für den Bau von surface.love ist das Paket `brand/surface/`:
 
@@ -49,9 +49,26 @@ Nicht mehr maßgeblich für surface.love: `brand/DESIGN-V2.md`, `brand/tokens.cs
 - Keine Schatten außer `focus-ring`. Tiefe entsteht durch Weiß, Sand und Blau. Ausnahme ist Text frei auf Bild und Film: Dort gelten `schatten-text` und `schatten-schrift`, dazu ein weicher Schatten in neutralem Schwarz unter der Linie des Fortschritts der Bühne (E-225). Sonst nirgends.
 - Abstände aus dem 4-px-Raster. Klickziele mindestens 44 px.
 
+### Seitenende (E-269)
+Jede Seite endet in derselben Reihenfolge, ruhig von hell nach dunkel. Sascha hat das am Bild gewählt, Fassung E „Treppe“ der Bauvorgabe W9 v1 von Claude Design (8194).
+
+1. Inhalt der Seite auf `surface`.
+2. Fußnoten, wenn die Seite welche hat. Sie gehören zum Inhalt, stehen auf `surface` und zeigen ihre Nummern.
+3. Das Slogan-Band `.ftr-band` auf `surface-brand`.
+4. Das dunkle Stück der Seite, wenn sie eines hat: Abschlussband der Startseite, Rampenlicht der Reihenseite oder klebende Ratenleiste des Konfigurators.
+5. Der Fuß `.ftr` auf `surface-deep`.
+
+- Das Slogan-Band steht immer direkt vor dem ersten dunklen Stück. Hat die Seite keines, steht es direkt vor dem Fuß. Zwischen dunklem Stück und Fuß wechselt die Fläche nicht.
+- Im Story-Artikel steht der Abschluss in `surface-sand` vor dem Slogan-Band. Alle übrigen Seiten, auch die Bestellstrecke am Handy, folgen der Modellseite: Inhalt, Fußnoten, Slogan-Band, Fuß.
+- **Ausnahme:** Die Fehlerseiten 404 und Störung behalten ihr Seitenende, wie es ist (E-269).
+- **Fuß auf `surface-deep`:** Claim „work love balance“, Spaltentitel, Telefon und E-Mail in `on-deep`. Hinweiszeile unter dem Claim, Links der Spalten und Grundzeile in `on-deep-muted`, Links beim Überfahren in `on-deep`. Fokus unverändert mit `focus-ring`. Gemessen von Claude Design: Claim, Telefon und E-Mail 10,7 : 1, Links und Grundzeile 7,8 : 1.
+- **Slogan-Band:** Titel und Satz in `on-brand`, Herz in `on-brand-display`. Der Text beginnt links, das Herz steht rechts (Abschnitt Logo).
+- **Fußnoten:** im ersten HTML, auf derselben Seite, mit Ankern und Rücksprüngen. Im Abschlussband stehen keine Fußnotenzeichen, die Liste steht davor.
+- Kein neues Token, kein neuer Baustein. Maße, Zustände und Reihenfolge im HTML stehen in `bausteine-und-zustaende.md`, Abschnitt Seitenende, die Stile in `shop-basis.css`.
+
 ### Logo
 - Das Logo ist nur das Herz, zusammen mit dem Claim „work love balance“. Die Wortmarke Surface mit Herz wird nirgends mehr verwendet, der Markenname steht als Text „Surface.Love“.
-- Das Herz nicht nachzeichnen, verzerren, umfärben oder mit Effekten versehen. Rundum mindestens die halbe Herzhöhe frei. Im Kopf des Surface-Shops steht es links (E-200), sonst rechts. Text und Claim beginnen links.
+- Das Herz nicht nachzeichnen, verzerren, umfärben oder mit Effekten versehen. Rundum mindestens die halbe Herzhöhe frei. Im Kopf des Surface-Shops steht es links (E-200), sonst rechts, auch im Slogan-Band am Seitenende (E-269). Text und Claim beginnen links.
 - Im Surface-Shop steht das Herz im Kopf links und ist der Link zur Startseite. Es schlägt im Doppelschlag, zwei Schläge und dann Ruhe, Periode `--sf-pulse` 3,5 s, ohne Ende, nur `transform`. Bei reduzierter Bewegung steht es still. Bewusste Abweichung von WCAG 2.2.2 nach E-200. Lenovo bleibt ohne Puls (`--sf-pulse:0s`).
 - Ausnahme nur für die Fehlerseiten 404 und Störung des Surface-Shops (E-220): Dort steht das Herz zusätzlich groß im Inhalt, bei 404 als Null im Motiv „4 Herz 4“, bis 213 × 187 px. Form, Verhältnis und Farbe bleiben unverändert, Weiß auf `surface-deep`, der Pfad kommt aus `brand/SL_Heart_RGB.svg`. Die halbe Herzhöhe frei gilt dort nicht zwischen Herz und Ziffern, nach außen bleibt sie. Das große Herz schlägt einmal beim Laden und danach nur, solange Zeiger oder Fokus auf ihm oder auf dem Knopf zur Startseite liegen, nie dauerhaft. Bei reduzierter Bewegung steht es still. Die Abweichung von WCAG 2.2.2 aus E-200 bleibt auf das Herz im Kopf beschränkt. Nirgends sonst steht das Herz als Buchstabe, Ziffer oder Aufzählungszeichen.
 

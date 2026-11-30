@@ -161,7 +161,7 @@ In PostHog fest angelegt, jeder Schritt mit dem Ereignis, das ihn misst.
 | Verknüpfung eines Besuchs mit dem HubSpot-Deal | Der Deal bekommt keinen Link auf den Besuch und PostHog keine Angabe aus der Anfrage, der Besuch bleibt anonym und unverknüpft. |
 | Getrennte Einwilligung für die Aufzeichnung | Es gibt keinen eigenen Schalter, das eine Ja gilt für Analyse und Aufzeichnung, verlangt der Datenschutz die Trennung, geht die Gestaltung zurück an Sascha und dieser Vertrag wird geändert. |
 | Auswertung mit KI über PostHog AI im Projekt | PostHog AI bleibt im Projekt ausgeschaltet, weil dafür laut Hinweis im Konto Daten an weitere Anbieter gehen (NACHTRAG von SL SEO 16191467 an 8132), ausgewertet wird nur mit den Werkzeugen von PostHog ohne KI. |
-| Auswertung mit KI über den lesenden Zugriff per MCP für SL SEO und den Sales-Chat | Es gibt keinen Zugang per MCP zum PostHog-Projekt, weil dabei Ergebnisse von Abfragen an den Anbieter des Chats gehen, SL SEO liest die Auswertung selbst in PostHog und überträgt nur zusammengefasste Zahlen ans Board. |
+| Auswertung mit KI über den lesenden Zugriff per MCP für SL SEO und den Sales-Chat | Es gibt keinen Zugang per MCP zum PostHog-Projekt, weil dabei Ergebnisse von Abfragen an den Anbieter des Chats gehen. Bis zur Freigabe hat keine Rolle Zugang zum PostHog-Projekt. Ans Board gehen nur zusammengefasste Zahlen, nie Aufzeichnungen oder einzelne Besuche. |
 
 Freigeschaltet wird jeder Punkt nur mit einer E-Nummer im Logbuch und einer Änderung dieses Vertrags.
 

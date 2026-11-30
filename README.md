@@ -39,6 +39,7 @@ Bei Widerspruch gilt ARBEITSWEISE.md.
 - [contracts/ANFRAGE.md](contracts/ANFRAGE.md)  Anfrage-Endpunkt und Schlüssel
 - [contracts/INFRA.md](contracts/INFRA.md)  Infrastruktur, Google-Projekte, Bucket, Cloudflare, Hosting
 - [contracts/ROUTEN-UND-SEO.md](contracts/ROUTEN-UND-SEO.md)  Adressen, Weiterleitungen, Kanonik, Sitemap, Search Console
+- [contracts/TRACKING.md](contracts/TRACKING.md)  Messung mit PostHog nach Einwilligung, Ereignisse, was nie erfasst wird
 
 ## Datenfluss, kurz
 - Den Live-Katalog erzeugt die Preis-Pipeline und legt products.json im Objektspeicher ab, der Shop liest

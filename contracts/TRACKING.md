@@ -4,7 +4,7 @@ Fassung 1, Stand 30.11.2026, TR1 (8225, F-53), mit den Nachforderungen der ABNAH
 
 ## 0. Geltung
 - Dieser Vertrag legt fest, welche Ereignisse der Shop an PostHog sendet, wie sie heißen, welche Angaben sie tragen und was nie erfasst wird. Er gilt für den Storefront `surface` auf `surface.love`.
-- CC-Shop baut danach (TR4, 8228), SL SEO wertet danach aus. Weicht der Code ab, ist das ein Fehler im Code oder es braucht zuerst eine Änderung dieses Vertrags per Hub-PR (Abschnitt 12).
+- CC-Shop baut danach (TR4, 8228), SL SEO wertet danach aus, mit Zahlen und Karten, die Sascha aus PostHog weitergibt. Weicht der Code ab, ist das ein Fehler im Code oder es braucht zuerst eine Änderung dieses Vertrags per Hub-PR (Abschnitt 12).
 - Text und Aussehen der Leiste regelt dieser Vertrag nicht. Den Wortlaut liefert CC-Marketing (TR3, 8227), das Aussehen Claude Design (TR2, 8226, E-226).
 - Das Hub ist öffentlich (E-092). Hier stehen Ereignisse und Regeln, nie Messwerte, Projektkennung, Schlüssel oder Namen von Konten und Vaults.
 
@@ -57,7 +57,7 @@ Fassung 1, Stand 30.11.2026, TR1 (8225, F-53), mit den Nachforderungen der ABNAH
 - Die Liste der Namen legt CC-Shop in TR4 an, sie kommt danach in Abschnitt 4.1 dieses Vertrags.
 
 ## 3a. Klickkarte, Scrollkarte und Web Vitals
-Sascha will sehen, wo geklickt wird (E-273), SL SEO liefert wöchentlich eine Klickkarte je Seitenart (Messplan 16191419). Dafür braucht PostHog die automatische Erfassung, die Erfassung beim Verlassen der Seite und die Heatmaps. Alles hier gilt erst nach dem Ja, wie Abschnitt 1. Abschnitt 6 gilt unverändert, ebenso die Regel, dass kein sichtbarer Text die Seite verlässt.
+Sascha will sehen, wo geklickt wird (E-273). Sascha gibt wöchentlich eine Klickkarte je Seitenart aus PostHog an SL SEO, SL SEO meldet die Auswertung am Board (Messplan 16191419). Dafür braucht PostHog die automatische Erfassung, die Erfassung beim Verlassen der Seite und die Heatmaps. Alles hier gilt erst nach dem Ja, wie Abschnitt 1. Abschnitt 6 gilt unverändert, ebenso die Regel, dass kein sichtbarer Text die Seite verlässt.
 
 | Einstellung | Wert | Wozu |
 |---|---|---|

@@ -234,10 +234,11 @@ body[data-sf="surface"]{margin:0}
 @media (min-width:1024px){ [data-sf="surface"] .ftr{padding-block:80px 32px} }
 /* Fuß direkt nach einem dunklen Stück: ohne Luft oben, Linie in Inhaltsbreite. Der Fuß weiß nicht, was vor
    ihm steht, deshalb über :has am letzten Stück in main (.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste).
-   .ftr-linie steht immer im Fuß und ist nur dann sichtbar. Ohne :has: Luft oben, keine Linie. */
+   .ftr-linie steht immer im Fuß und ist nur dann sichtbar. Ohne :has: Luft oben, keine Linie.
+   Seit E-276 mit ~ statt +: Zwischen main und Fuß darf die Einwilligungsleiste .sl-ew stehen (TR2b, 8229). */
 [data-sf="surface"] .ftr-linie{display:none;border-top:1px solid;margin-bottom:var(--sf-space-14)}
-[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) + .ftr{padding-top:0}
-[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) + .ftr .ftr-linie{display:block}
+[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) ~ .ftr{padding-top:0}
+[data-sf="surface"] main:has(:is(.sl-abschluss,.sl-reihe > .sl-rab,.kfg-rateleiste):last-child) ~ .ftr .ftr-linie{display:block}
 [data-sf="surface"] .ftr :is(.sl-claim,.sl-ftr-kontakt a){color:var(--on-deep)}
 [data-sf="surface"] .ftr .micro{color:var(--on-deep-muted)}
 [data-sf="surface"] .ftr-grid{display:grid;gap:32px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -263,6 +264,32 @@ body[data-sf="surface"]{margin:0}
 [data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col a{color:var(--ink-muted)}
 @media (hover:hover){ [data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-col a:hover{color:var(--sf-ink)} }
 [data-sf="surface"] .screen:has(.sl-fehlerseite) .ftr-base{border-color:var(--sf-border);color:var(--ink-subtle)}
+
+/* Einwilligungsleiste nach E-276, Bauvorgabe Einwilligungsleiste v2 von Claude Design (8226), Fassung C Dunkelblau,
+   ohne Sprunglink. Liegt über der Seite und schiebt nichts. Zustände in bausteine-und-zustaende.md, Abschnitt
+   Einwilligungsleiste. --sl-ew-h ist ein Laufzeitwert, kein Token: die gemessene Höhe der offenen Leiste, vom
+   Baustein an :root gesetzt, sonst 0px. Solange die Leiste offen ist, trägt html das Merkmal data-ew-offen. */
+[data-sf="surface"] .sl-ew{position:fixed;inset:auto 0 0 0;z-index:var(--sf-z-sticky);background:var(--surface-deep);color:var(--on-deep);border-top:1px solid var(--white)}
+@supports (color:color-mix(in lab,red,red)){ [data-sf="surface"] .sl-ew{border-top-color:color-mix(in srgb,var(--white) 28%,transparent)} }
+[data-sf="surface"] .sl-ew-in{display:grid;gap:var(--sf-space-3) var(--sf-space-6);padding-block:var(--sf-space-4);padding-bottom:max(var(--sf-space-4),env(safe-area-inset-bottom))}
+[data-sf="surface"] .sl-ew-text{margin:0;font-size:var(--sf-fs-small);line-height:var(--sf-lh-small);font-weight:var(--sf-w-body);max-width:72ch}
+[data-sf="surface"] .sl-ew-text a{color:inherit;text-decoration:underline;text-underline-offset:3px;position:relative}
+/* Trefferfläche des Textlinks auf --sf-hit, ohne die Zeile zu verändern */
+[data-sf="surface"] .sl-ew-text a::after{content:"";position:absolute;inset-inline:0;inset-block:calc((100% - var(--sf-hit)) / 2)}
+[data-sf="surface"] .sl-ew-knoepfe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sf-space-3)}
+[data-sf="surface"] .sl-ew-knoepfe .btn{width:100%}
+@media (min-width:768px){
+  [data-sf="surface"] .sl-ew-in{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  [data-sf="surface"] .sl-ew-knoepfe{grid-template-columns:repeat(2,144px)}
+}
+/* Luft am Seitenende in Höhe der offenen Leiste: am Fuß, auf Seiten ohne Fuß am Ende von main.
+   .ftr nutzt sonst weder ::before noch ::after, .ftr-linie ist ein eigenes Element. */
+[data-sf="surface"] .ftr::after,
+[data-sf="surface"] main:not(:has(~ .ftr))::after{content:"";display:block;height:var(--sl-ew-h,0px)}
+/* „Einwilligung ändern“ im Fuß, Spalte Rechtliches nach Widerruf. Ein button, sieht aus wie .ftr-col a */
+[data-sf="surface"] .sl-ew-aendern{appearance:none;background:none;border:0;margin:0;padding:var(--sf-space-3) 0;font:inherit;font-size:var(--sf-fs-small);line-height:var(--sf-lh-small);color:var(--on-deep-muted);text-align:left;cursor:pointer;display:block}
+@media (hover:hover){ [data-sf="surface"] .sl-ew-aendern:hover{color:var(--on-deep);text-decoration:underline;text-underline-offset:3px} }
+@media print{ [data-sf="surface"] .sl-ew{display:none} }
 
 /* ============================================================
    7. Formular, Kapitel 6.9 bis 6.12
@@ -405,12 +432,19 @@ body[data-sf="surface"]{margin:0}
 [data-sf="surface"] .refband{display:flex;flex-direction:column;gap:12px;padding:16px 20px;background:var(--surface-sand);font-size:var(--sf-fs-small);line-height:var(--sf-lh-small)}
 @media (min-width:768px){ [data-sf="surface"] .refband{flex-direction:row;align-items:center;gap:24px;min-height:56px;padding:0 24px} [data-sf="surface"] .refband .lnk{margin-left:auto} }
 
-[data-sf="surface"] .band{position:sticky;bottom:0;z-index:var(--sf-z-sticky);background:var(--sf-surface);border-top:1px solid var(--sf-border)}
+/* bottom steht auf der offenen Einwilligungsleiste (E-276), ohne Leiste 0px. Der Wert gehört in diese Regel,
+   eine eigene Regel an .kfg-rateleiste verliert gegen sie (Bauvorgabe Einwilligungsleiste v2, Abschnitt 5). */
+[data-sf="surface"] .band{position:sticky;bottom:var(--sl-ew-h,0px);z-index:var(--sf-z-sticky);background:var(--sf-surface);border-top:1px solid var(--sf-border)}
 [data-sf="surface"] .band::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--brand);opacity:0}
 [data-sf="surface"] .band.flash::before{animation:sf-flash 600ms var(--sf-ease-out)}
 @keyframes sf-flash{from{opacity:1}to{opacity:0}}
 [data-sf="surface"] .band-in{display:grid;gap:12px;padding-block:16px}
 @media (min-width:768px){ [data-sf="surface"] .band-in{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px;min-height:95px} }
+/* Enge Fenster (E-276, Saschas Wahl B): Solange die Einwilligungsleiste offen ist, klebt .band unter 768 Breite
+   nicht, ab 768 Breite nur in Fenstern unter 540 Höhe nicht. 540 ist ein fester Wert neben der Regel, kein Token,
+   in Abfragen nach Breite oder Höhe wirken Tokens nicht. data-sf und data-ew-offen sitzen beide an html,
+   Spezifität 0,3,0 gegen 0,2,0 der Regel .band oben, sie gewinnt unabhängig von der Reihenfolge. */
+@media (max-width:767.98px),(max-height:539px){ [data-sf="surface"][data-ew-offen] .band{position:static} }
 
 /* ============================================================
    12. Blatt, Schublade, Dialog, Kapitel 6.21, K01, K12

@@ -78,6 +78,19 @@ Jede Seite endet in derselben Reihenfolge, ruhig von hell nach dunkel. Sascha ha
 - **Fußnoten:** im ersten HTML, auf derselben Seite, mit Ankern und Rücksprüngen. Im Abschlussband stehen keine Fußnotenzeichen, die Liste steht davor.
 - Kein neues Token, kein neuer Baustein. Maße, Zustände und Reihenfolge im HTML stehen in `bausteine-und-zustaende.md`, Abschnitt Seitenende, die Stile in `shop-basis.css`.
 
+### Einwilligungsleiste (E-276)
+Beim ersten Besuch fragt eine schmale Leiste am unteren Rand, ob der Shop den Besuch auswerten darf (E-273, `contracts/TRACKING.md`). Sascha hat am Bild gewählt, Bauvorgabe Einwilligungsleiste v2 von Claude Design (8226):
+
+1. **Fassung C, Dunkelblau:** Fläche `surface-deep`, Schrift `on-deep`, oben die feine Linie wie im Fuß. Nicht gewählt sind Weiß und Sand.
+2. **Kein Sprunglink** „Zur Einwilligung“. Die Leiste steht deshalb im HTML direkt nach `main` und vor dem Fuß.
+3. **Enge Fenster, Fassung B:** Solange die Leiste offen ist, klebt die Leiste der Seite unter 768 Breite nicht, ab 768 Breite nur in Fenstern unter 540 Höhe nicht. Nach der Wahl klebt sie wieder.
+
+- Ein Satz mit Link zur Datenschutzerklärung, zwei gleiche Knöpfe „Ablehnen“ und „Zustimmen“, kein Schließen-Kreuz, kein Dialog, keine Abdunklung. Die Leiste liegt über der Seite und schiebt nichts.
+- Leisten der Seite, die unten kleben oder fest stehen, stehen auf ihr. Das Seitenende bekommt ihre Höhe als Luft, damit Impressum und Datenschutz frei bleiben. „Einwilligung ändern“ im Fuß öffnet sie wieder.
+- Keine Bewegung, kein neues Token. Die Höhe der offenen Leiste ist ein Laufzeitwert, `--sl-ew-h`, kein Token.
+- Aufbau, Maße, Zustände, Tastatur, Trefferflächen und das Zusammenspiel mit den Leisten stehen in `bausteine-und-zustaende.md`, Abschnitt Einwilligungsleiste, die Stile in `shop-basis.css`.
+- Für lenovo.online ist die Leiste nicht entworfen.
+
 ### Logo
 - Das Logo ist nur das Herz, zusammen mit dem Claim „work love balance“. Die Wortmarke Surface mit Herz wird nirgends mehr verwendet, der Markenname steht als Text „Surface.Love“.
 - Das Herz nicht nachzeichnen, verzerren, umfärben oder mit Effekten versehen. Rundum mindestens die halbe Herzhöhe frei. Im Kopf des Surface-Shops steht es links (E-200), sonst rechts, auch im Slogan-Band am Seitenende (E-269). Text und Claim beginnen links.

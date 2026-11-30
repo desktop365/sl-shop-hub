@@ -422,7 +422,8 @@ Reihenfolge im HTML:
   <section class="ftr-band">                 Slogan-Band
   <section class="band-deep sl-abschluss">   oder .sl-rab oder .kfg-rateleiste, nur wo vorhanden
 </main>
-<footer class="ftr">                         folgt direkt auf main, erste Zeile immer .ftr-linie
+<section class="sl-ew">                      nur solange die Einwilligungsleiste offen ist (E-276)
+<footer class="ftr">                         folgt auf main, erste Zeile immer .ftr-linie
 ```
 
 - Das dunkle Stück ist das letzte Element in seiner Hülle, danach steht in `main` nichts mehr. Daran erkennt der Fuß über `:has`, dass er ohne Luft oben und mit Linie beginnt (Baustein Fuß). Eine Klasse am `footer` gibt es dafür nicht.
@@ -532,11 +533,11 @@ Zustände:
 | Grundzeile | `.ftr-base` | `--on-deep-muted`, Linie darüber auf dunkler Fläche |
 | Ohne dunkles Stück davor | `.ftr` | oben 80 px ab 1024 Breite, darunter 48 px, keine Linie oben |
 | Linie oben | `.ftr-linie` | steht immer als erste Zeile im Fuß, ein leeres Element in `.wrap`, damit die Linie in Inhaltsbreite steht. Verborgen (`display:none`), sichtbar nur nach einem dunklen Stück |
-| Nach einem dunklen Stück | `main:has(:is(.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste):last-child) + .ftr` | oben 0, `.ftr-linie` sichtbar, danach 56 px (`--sf-space-14`) bis zu den Spalten |
+| Nach einem dunklen Stück | `main:has(:is(.sl-abschluss, .sl-reihe > .sl-rab, .kfg-rateleiste):last-child) ~ .ftr`, seit E-276 mit `~`, weil die Einwilligungsleiste zwischen `main` und Fuß stehen darf | oben 0, `.ftr-linie` sichtbar, danach 56 px (`--sf-space-14`) bis zu den Spalten |
 | Fehlerseite | `.screen:has(.sl-fehlerseite) .ftr` | Fläche und Farben wie vor E-269: keine eigene Fläche, Claim und Spaltentitel `--heading`, Links `--ink-muted`, Hover `--sf-ink`, Hinweiszeile und Grundzeile `--ink-subtle`, Linie der Grundzeile `--sf-border`, Telefon und E-Mail in der Schriftfarbe der Seite. Abstände wie ohne dunkles Stück |
 | Fokus | Tastatur | `--focus-ring` unverändert, innen Weiß, außen Schwarz |
 
-Erkennung über `:has` (16183306, ABNAHME 16183315 an 8195): Der Fuß weiß nicht, was vor ihm steht, und die Fehlerseiten können dem gemeinsamen Layout nichts mitgeben. Beides erkennt deshalb eine Stilregel. Voraussetzung im Shop: `.screen` umschließt `main` und den Fuß, der Fuß folgt direkt auf `main`, das dunkle Stück ist das letzte Element seiner Hülle, `.sl-rab` ist ein direktes Kind von `.sl-reihe`, `.sl-fehlerseite` steht nur auf 404 und Störung. `:has` nutzt der Bestand schon (`warenkorb.css`).
+Erkennung über `:has` (16183306, ABNAHME 16183315 an 8195): Der Fuß weiß nicht, was vor ihm steht, und die Fehlerseiten können dem gemeinsamen Layout nichts mitgeben. Beides erkennt deshalb eine Stilregel. Voraussetzung im Shop: `.screen` umschließt `main` und den Fuß, der Fuß folgt auf `main`, dazwischen steht höchstens die Einwilligungsleiste `.sl-ew`, das dunkle Stück ist das letzte Element seiner Hülle, `.sl-rab` ist ein direktes Kind von `.sl-reihe`, `.sl-fehlerseite` steht nur auf 404 und Störung. `:has` nutzt der Bestand schon (`warenkorb.css`).
 
 Rückfall ohne `:has`: Nach einem dunklen Stück hat der Fuß oben Luft und keine Linie. Auf den Fehlerseiten steht der dunkle Fuß. Beides ist hingenommen.
 
@@ -555,7 +556,7 @@ Bewegung: keine.
 ### Klebende Ratenleiste am Seitenende (`.kfg-rateleiste`, Konfigurator)
 Die dunkle Ratenleiste des Konfigurators ist dort das dunkle Stück der Seite (Abschnitt Seitenende).
 
-- Sie bleibt `position:sticky` mit `bottom:0` und das letzte Stück in `main`. Fläche und Inhalt bleiben.
+- Sie bleibt `position:sticky` und das letzte Stück in `main`. Fläche und Inhalt bleiben. `bottom` ist `var(--sl-ew-h, 0px)`, ohne offene Einwilligungsleiste also 0, in engen Fenstern klebt sie nicht, solange die Leiste offen ist (Baustein Einwilligungsleiste).
 - Das Slogan-Band steht im Fluss direkt vor ihr. Solange das Seitenende nicht erreicht ist, liegt die Leiste über dem Inhalt. Am Seitenende steht das Slogan-Band über der Leiste.
 - Zwischen Leiste und Fuß ist kein Abstand. Der Fuß erkennt die Leiste über `:has` und beginnt mit der sichtbaren `.ftr-linie`, danach 56 px bis zu den Spalten.
 - Am Handy gilt dasselbe, die Leiste ist dort gestapelt.
@@ -563,6 +564,134 @@ Die dunkle Ratenleiste des Konfigurators ist dort das dunkle Stück der Seite (A
 Tokens: keine neuen.
 
 Bewegung: keine neue.
+
+### Einwilligungsleiste (`.sl-ew`, `.sl-ew-in`, `.sl-ew-text`, `.sl-ew-knoepfe`, `.sl-ew-aendern`, `data-ew-offen`, `--sl-ew-h`, alle Seiten)
+Schmale Leiste am unteren Rand, mit der der Shop beim ersten Besuch um die Einwilligung zur Messung fragt (E-273, `contracts/TRACKING.md`). Grundlage ist die Bauvorgabe Einwilligungsleiste v2 von Claude Design (8226), von Sascha am Bild gewählt (E-276): Fassung C Dunkelblau, kein Sprunglink, enge Fenster nach Fassung B. Die Regel steht in `DESIGN.md`, Abschnitt Einwilligungsleiste, der Stil in `shop-basis.css`. Den Wortlaut schreibt CC-Marketing (TR3, `content/de/einwilligung.json`), Speichern der Wahl und Schalter baut CC-Shop (TR4).
+
+Aufbau im HTML:
+
+```
+<main id="inhalt">…</main>
+<section class="sl-ew" aria-label="Einwilligung">
+  <div class="wrap sl-ew-in">
+    <p class="sl-ew-text">Satz mit <a href="/de/datenschutz">Datenschutzerklärung</a>.</p>
+    <div class="sl-ew-knoepfe">
+      <button type="button" class="btn on-dark">Ablehnen</button>
+      <button type="button" class="btn on-dark">Zustimmen</button>
+    </div>
+  </div>
+</section>
+<footer class="ftr">…</footer>
+```
+
+- Steht direkt nach `main` und vor dem Fuß, nicht in `main` und nicht davor (E-273 Punkt 9). Das ist die früheste Stelle, die die Tastatur ohne Sprunglink erreicht.
+- `section` mit `aria-label`, keine Überschrift, kein Dialog, kein Schließen-Kreuz.
+- Zwei `button` mit derselben Klasse `.btn.on-dark`, Reihenfolge „Ablehnen“, dann „Zustimmen“. Keiner ist hervorgehoben.
+- Der Link führt zur Datenschutzerklärung.
+- Die Leiste steht beim ersten Bild im HTML und erscheint nicht später. Ohne JavaScript steht sie nicht, sie ließe sich nicht schließen.
+- Solange die Leiste offen ist, trägt `html` das Merkmal `data-ew-offen`, ebenfalls beim ersten Bild.
+- Die Leiste steht zwischen `main` und Fuß und nimmt dort keinen Platz ein (`position:fixed`). Regeln, die auf den Fuß nach `main` zielen, nutzen deshalb `~`, nicht `+` (Baustein Fuß).
+
+Gestaltung:
+
+| Teil | Angabe |
+|---|---|
+| Fläche | `--surface-deep` |
+| Schrift | `--on-deep`, 14/20 (`--sf-fs-small`, `--sf-lh-small`), Gewicht 400 (`--sf-w-body`) |
+| Link im Satz | Farbe der Schrift, unterstrichen, Abstand der Linie 3 px |
+| Linie oben | 1 px, Linie auf dunkler Fläche wie im Fuß: Weiß mit 28 Prozent, ohne `color-mix` `--white` |
+| Knöpfe | `.btn.on-dark` aus dem Bestand, Rand und Schrift `--on-deep`, 48 hoch (`--sf-control-h`), 14, Gewicht 600 |
+| Breite | Raster der Seite (`.wrap`), der Text höchstens `72ch` |
+| Abstand oben und unten | `--sf-space-4` (16), unten mindestens die sichere Zone des Geräts |
+| Abstand Text zu Knöpfen | `--sf-space-3` (12) untereinander, `--sf-space-6` (32) nebeneinander |
+| Abstand zwischen den Knöpfen | `--sf-space-3` (12) |
+| Ebene | `--sf-z-sticky` (10), Kopf, Schleier, Blatt und Toast liegen darüber |
+| Druck | ausgeblendet |
+
+Maße, gemessen von Claude Design am Entwurf, mit einem Satz von 160 Zeichen (Wortlaut aus TR3, 159 Zeichen). Die Höhe enthält die Linie oben:
+
+| Breite | Höhe | Zeilen | Knöpfe |
+|---|---|---|---|
+| 1280 und 1024 | 81 | zwei | je 144 x 48 |
+| 768 | 113 | vier | je 144 x 48 |
+| 390 | 173 | vier | je 169 x 48 |
+| 320 | 173 | vier | je 134 x 48 |
+
+Unter 768 Breite steht der Text oben, darunter die zwei Knöpfe nebeneinander, je halbe Breite. Ab 768 steht der Text links, die Knöpfe rechts, je 144 breit.
+
+Laufzeitwert `--sl-ew-h`: die gemessene Höhe der offenen Leiste, vom Baustein an `:root` gesetzt und bei Änderung der Breite oder nach dem Nachladen der Schrift nachgeführt, sonst `0px`. Sie ist kein Gestaltungswert und steht nicht in der Tokenliste (ABNAHME 16191569 an 8226). Bis TR4 setzt sie niemand, alle Regeln mit ihr wirken also mit 0.
+
+Zusammenspiel mit den Leisten der Seite (Bauvorgabe Abschnitt 5): Die Einwilligungsleiste steht ganz unten, eine Leiste der Seite, die unten klebt oder fest steht, steht auf ihr.
+
+| Leiste | Ohne Einwilligungsleiste | Leiste offen |
+|---|---|---|
+| klebende Leiste `.band`, etwa `.band.kfg-rateleiste` im Konfigurator | `bottom:0` | `bottom:var(--sl-ew-h, 0px)` in der Regel `[data-sf="surface"] .band`. Eine eigene Regel an `.kfg-rateleiste` verliert gegen sie (live gemessen von Claude Design), deshalb steht der Wert dort und nirgends sonst. In engen Fenstern `position:static` |
+| feste Leiste der Bestellstrecke am Handy (im Prototyp `.bs-unten`, `position:fixed`) | `bottom:0` | versetzt über `transform:translateY(calc(-1 * var(--sl-ew-h, 0px)))`, nicht über `bottom`. Mit `bottom` misst der Browser 0,036 Layoutverschiebung, mit `transform` 0. Sie bleibt in jedem Fenster stehen, sie ist nur 73 hoch. Name und Regel im Shop baut CC-Shop in TR4, der Hub kennt die Klasse nicht |
+
+Enge Fenster (Saschas Wahl B, Bauvorgabe Abschnitt 5.1): Solange die Leiste offen ist, klebt `.band` nicht, unter 768 Breite immer, ab 768 Breite nur in Fenstern unter 540 Höhe. Sie steht dann an ihrem Platz im Lauf der Seite, im Konfigurator am Ende des Inhalts vor dem Fuß. Nach der Wahl klebt sie wieder.
+
+```
+@media (max-width:767.98px),(max-height:539px){
+  [data-sf="surface"][data-ew-offen] .band{position:static}
+}
+```
+
+- Die Zahl 540 (Abfrage `max-height:539px`) ist ein fester Wert neben der Regel, kein Token, nach E-276. In Abfragen nach Breite oder Höhe wirken Tokens nicht.
+- `data-sf` und `data-ew-offen` sitzen beide an `html` (`app/[locale]/layout.tsx` im Shop). Spezifität der Regel 0,3,0, der Regel `[data-sf="surface"] .band` 0,2,0. Sie gewinnt also unabhängig von der Reihenfolge. In der Bauvorgabe steht sie als `:root[data-ew-offen] .band`, ebenfalls 0,3,0.
+- Am Handy hängt die Regel nur an der Breite, sie springt nicht, wenn der Browser beim Rollen seine Leisten einzieht.
+
+Seitenende: Solange die Leiste offen ist, bekommt das Seitenende so viel Luft, wie die Leiste hoch ist. Auf Seiten mit Fuß trägt sie `.ftr::after`, auf Seiten ohne Fuß `main:not(:has(~ .ftr))::after`, je mit der Höhe `--sl-ew-h`. So stehen Impressum, Datenschutz und alle Links des Fußes frei über der Leiste. `.ftr` nutzt sonst weder `::before` noch `::after`, `.ftr-linie` ist ein eigenes Element (W9b). Im Shop ist `main` kein Raster, die Luft steht dort als letztes Kind von `main`.
+
+„Einwilligung ändern“ im Fuß: in der Spalte „Rechtliches“ nach „Widerruf“, ein `button`, weil er keine Seite aufruft. Er sieht aus wie `.ftr-col a`: 14/20, oben und unten 12, `--on-deep-muted`, beim Überfahren `--on-deep` und unterstrichen. Er öffnet die Leiste, der Fokus steht dann auf „Ablehnen“. Ist sie schon offen, setzt er nur den Fokus. Die Seite rollt dabei nicht von selbst.
+
+Zustände (Bauvorgabe Abschnitt 7):
+
+| Zustand | Auslöser | Aussehen |
+|---|---|---|
+| Erster Besuch | noch keine Wahl | Leiste offen auf jeder Seite, `data-ew-offen` an `html`, `--sl-ew-h` mit der Höhe |
+| Wahl getroffen | „Ablehnen“ oder „Zustimmen“ | Leiste weg, sofort und ohne Bewegung. `--sl-ew-h` ist `0px`, `data-ew-offen` entfällt, die Leisten der Seite stehen wieder am unteren Rand, am Handy klebt die Ratenleiste wieder, die Luft am Seitenende entfällt. Die Seite rollt nicht |
+| Enge Fenster, Leiste offen | unter 768 Breite oder unter 540 Höhe | `.band` klebt nicht, siehe oben |
+| Wieder geöffnet | „Einwilligung ändern“ | wie beim ersten Besuch, Fokus auf „Ablehnen“. Kein zweiter Satz: Der Zustand ist dann `offen` und die Erfassung beendet (`contracts/TRACKING.md`, Abschnitt 2) |
+| Am Seitenende wieder geöffnet | | liegt zuerst über der Fußzeile, am Handy auch über „Einwilligung ändern“. Weiterrollen legt alles frei |
+| Überfahren und Drücken der Knöpfe | | wie `.btn.on-dark` im Bestand |
+| Blatt oder Dialog offen | | liegt nach den Ebenen im Bestand über der Leiste |
+| Druck | | ausgeblendet |
+| Ohne JavaScript | | Leiste steht nicht |
+
+Tastatur und Fokus (Bauvorgabe Abschnitt 8):
+
+- Kein Sprunglink. Reihenfolge: Kopf, Inhalt, dann die Leiste mit dem Link zur Datenschutzerklärung, „Ablehnen“ und „Zustimmen“, dann der Fuß.
+- Kein Dialog, keine Fokusfalle. Esc schließt nicht, weil Schließen keine Wahl ist.
+- Nach der Wahl geht der Fokus ohne Rollen (`preventScroll`) auf `main#inhalt`, das trägt im Shop schon `tabindex="-1"` und zeigt dabei keinen Ring. Wurde die Leiste über den Fuß geöffnet, geht der Fokus zurück auf „Einwilligung ändern“.
+- Fokusring: der vorhandene `--focus-ring`, an allen drei Halten sichtbar.
+- Für Screenreader ist die Leiste ein benannter Bereich, sie wird nicht von selbst vorgelesen.
+
+Trefferflächen (Bauvorgabe Abschnitt 9):
+
+| Element | Trefferfläche |
+|---|---|
+| „Ablehnen“ und „Zustimmen“ ab 768 | je 144 x 48 |
+| „Ablehnen“ und „Zustimmen“ bei 390 | je 169 x 48 |
+| „Ablehnen“ und „Zustimmen“ bei 320 | je 134 x 48 |
+| Abstand zwischen den Knöpfen | 12 |
+| Link im Satz | 144 x 44, die Fläche wächst über `::after` auf `--sf-hit`, die Zeile bleibt |
+| „Einwilligung ändern“ | 128 x 44 |
+
+Beide Knöpfe sind in jeder Breite gleich groß.
+
+Kontrast, gemessen von Claude Design: Text, Link, Knopftext und Knopfrand je 10,7 : 1, Linie oben 1,3 : 1.
+
+Suche (E-223, E-273 Punkt 9): nicht vor `main`, keine Überschrift, gemessene Layoutverschiebung 0 im Prototyp. Adressen, Titel und strukturierte Daten unverändert. Die Schlussmessung von CLS, LCP und INP macht CC-Shop in TR4.
+
+Tokens: `--surface-deep`, `--on-deep`, `--on-deep-muted`, `--white`, `--sf-z-sticky`, `--sf-space-3`, `--sf-space-4`, `--sf-space-6`, `--sf-fs-small`, `--sf-lh-small`, `--sf-w-body`, `--sf-control-h`, `--sf-hit`, `--focus-ring`. 144 px, `72ch`, 3 px und 540 fester Wert, kein Token. `--sl-ew-h` ist ein Laufzeitwert. Kein neues Token.
+
+Handy: Text oben, Knöpfe darunter nebeneinander, `.band` klebt nicht, solange die Leiste offen ist.
+
+Desktop: Text links, Knöpfe rechts, `.band` steht auf der Leiste.
+
+Bewegung: keine.
+
+Lenovo: `neutral/basis.css` im Shop wird aus `shop-basis.css` abgeleitet. Die Leiste für den Lenovo-Shop ist nicht entworfen, sie ist bei der Lenovo-Entscheidung zu prüfen (E-101). In `neutral/basis.css` stehen die zwei Regeln am Fuß heute noch mit `+`. Steht dort einmal eine Leiste zwischen `main` und Fuß, brauchen sie ebenfalls `~`.
 
 ### Reseller-Logo (`.sl-reseller`, `footer()`, `screenStartSurface()`, alle Seiten)
 Unverändertes Logo aus dem Designsystem.
@@ -1065,7 +1194,8 @@ Zustände:
 
 | Zustand | Auslöser | Aussehen |
 |---|---|---|
-| Ruhe | | `--surface`, Linie oben, kein Blur, `position:sticky`, `bottom:0`, `z-index:15` |
+| Ruhe | | `--surface`, Linie oben, kein Blur, `position:sticky`, `bottom:0`, `z-index:15`. Im Hub seit E-276 `bottom:var(--sl-ew-h, 0px)` (Baustein Einwilligungsleiste) |
+| Einwilligungsleiste offen | `--sl-ew-h` gesetzt | steht auf der Einwilligungsleiste. In engen Fenstern mit `data-ew-offen` an `html` `position:static` (Baustein Einwilligungsleiste) |
 | Geändert | `pushRate(..., true)` setzt `.flash`, nur Konfigurator | Linie oben wechselt von `--brand` zurück auf `--line` |
 | Geprüftes Gerät | `screenRefProd()` | Statische Summe, kein `.rate-live`, kein `.flash`, „Abo starten“, Hinweis „Zubehör und Lizenzen wählen Sie im nächsten Schritt“ |
 | Vergriffen | Bestand 0 auf der Produktseite | Band entfällt |

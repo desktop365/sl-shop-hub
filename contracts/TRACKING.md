@@ -186,7 +186,7 @@ Regeln aus E-273 Punkt 9, Wortlaut von SL SEO (16191433 an 8132).
 - **Probe:** Ist die Umgebungsvariable `EINWILLIGUNG_PROBE` auf `1` gesetzt, zeigt der Shop Leiste und Link „Einwilligung ändern“ und merkt die Wahl in `sl_einwilligung`, lädt aber nie PostHog und sendet nichts, auch wenn `POSTHOG_KEY` gesetzt wäre. Sie wird wie `POSTHOG_KEY` zur Laufzeit auf dem Server gelesen, ohne `NEXT_PUBLIC_`. Sie ist nur für beta und die Testdomains gedacht und auf Produktion nie gesetzt. Die Sperre von beta (E-205) bleibt davon unberührt.
 - Der Host ist die EU-Cloud von PostHog und steht im Code, nicht in einer Variablen. Ein Umweg über eine eigene Adresse kommt nur über eine Änderung dieses Vertrags.
 - Der Schlüssel liegt nur im Key Vault, in Hostinger nur als Umgebungsvariable (E-273, Punkt 8, HOSTINGER-RULES.md). Er steht nie im Repo, nie in einem Bericht, nie in einer Ausgabe. Eingetragen ist der Name in INFRA.md Abschnitt 7.
-- Eingeschaltet wird erst nach der Datenschutzfreigabe und mit Saschas Ok. Bau, Merge und Release ändern für Besucher vorher nichts.
+- Start am 30.11.2026 (E-277, ersetzt E-274): Die Leiste mit PostHog geht nur im selben Release wie die Datenschutzerklärung mit dem Abschnitt zu PostHog auf Produktion, nie ohne sie. `POSTHOG_KEY` setzt Sascha erst nach grünem Release und Health. Die externe Datenschutzprüfung wird nachgeholt, ihr Ergebnis steht an 8216, was sie ändert, kommt über eine Änderung dieses Vertrags. Die Punkte in Abschnitt 8 bleiben aus bis zu ihrer Freigabe.
 
 ## 12. Pflege
 - Neue Ereignisse, neue Angaben, neue Seitenarten und neue Werte kommen nur über eine Änderung dieses Vertrags per Hub-PR. Der Shop sendet nichts, was hier nicht steht.

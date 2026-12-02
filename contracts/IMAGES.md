@@ -254,9 +254,9 @@ Abdeckungsdatei im Repo der Bild-Strecke. Für alle anderen Chats ist die Wahrhe
 
 ### 9. Sichtbar im Shop
 - `images.json` kommt über den Katalog-Sync ins Leseabbild des Shops. Der Sync
-  läuft nach jedem erfolgreichen Lauf der Preis-Pipeline, alle 30 Minuten (E-278).
-  Ein Upload ist nach dem nächsten Lauf sichtbar, also spätestens nach etwa einer
-  halben Stunde.
+  läuft nach jedem erfolgreichen Lauf der Preis-Pipeline, alle 20 Minuten (E-279).
+  Ein Upload ist nach dem nächsten Lauf sichtbar, also spätestens nach etwa
+  20 Minuten.
 - `medien.json` liest der Shop zur Laufzeit, mit Neuvalidierung nach höchstens
   einer Stunde.
 

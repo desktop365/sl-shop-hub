@@ -58,7 +58,7 @@ Zwei Quellen, klar getrennt:
 
 ## 4. Preis-Engine, wer, wo, wie
 Grundsatz: keine manuelle Preisschätzung, Preise entstehen automatisiert.
-- Neu: Kosten vom Distributor, Aufschlag, Leasing- bzw. Finanzierungsfaktor, ergibt die Monatsrate. Das läuft in der bestehenden Preis-Pipeline (heute Azure-Funktion, alle 30 Minuten nach E-278), entkoppelt vom Shop. Der Host ist flexibel, die Pipeline kann bleiben oder später als Cron-Worker zu Hostinger ziehen.
+- Neu: Kosten vom Distributor, Aufschlag, Leasing- bzw. Finanzierungsfaktor, ergibt die Monatsrate. Das läuft in der bestehenden Preis-Pipeline (heute Azure-Funktion, alle 20 Minuten (E-279)), entkoppelt vom Shop. Der Host ist flexibel, die Pipeline kann bleiben oder später als Cron-Worker zu Hostinger ziehen.
 - Refurbished: der Preis ist ein selbst gesetzter Abo-Preis, weil das Gerät uns gehört. Regelbasiert, zum Beispiel abgeleitet aus der Neu-Rate abzüglich eines Refurbished-Faktors oder aus dem Restwert über die Laufzeit, je Modell, mit optionaler Übersteuerung je Einheit. Das läuft im Backend der App, weil es am Bestand hängt. Ein Agent oder du setzt die Regel und die Ausnahmen.
 Nur Raten sind öffentlich, nie Faktoren, Einkauf oder interne Werte.
 

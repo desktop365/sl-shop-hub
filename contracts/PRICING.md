@@ -3,11 +3,11 @@
 Maßgeblich für Herkunft und Ausgabe der Neu-Raten. Die Rechenlogik selbst ist intern und steht versioniert im privaten Pricing-Repo, nicht in diesem öffentlichen Hub (E-092). Master der Neu-Raten ist die Preis-Pipeline im Repo surface-love-pricing, sie erzeugt products.json nach contracts/DATA-CONTRACT.md.
 
 ## Stand
-Stand 02.12.2026, Takt der Pipeline nach E-278 (Abschnitt 1, Board 8270). Davor Stand 24.11.2026, nach E-099 und B2 (Board 7875). Die Pipeline schreibt products.json in den Bucket, der Shop liest sie von dort über die Sync-Route in sein Leseabbild. Das Schema samt `specs` und `category` steht in DATA-CONTRACT.md, angeglichen am 24.11.2026. Abschnitt 5 ist die Bestandsaufnahme von damals und bleibt als Historie stehen.
+Stand 02.12.2026, Takt der Pipeline nach E-279, davor E-278 (Abschnitt 1, Board 8270). Davor Stand 24.11.2026, nach E-099 und B2 (Board 7875). Die Pipeline schreibt products.json in den Bucket, der Shop liest sie von dort über die Sync-Route in sein Leseabbild. Das Schema samt `specs` und `category` steht in DATA-CONTRACT.md, angeglichen am 24.11.2026. Abschnitt 5 ist die Bestandsaufnahme von damals und bleibt als Historie stehen.
 
 ## 1. Quelle
 - Echtzeit-Preisliste des Lieferanten über eine API. Lieferant und Zugangsweg stehen nur im privaten Pricing-Repo.
-- Takt: alle 30 Minuten, rund um die Uhr (E-278). Die Abrufgrenze von drei Abrufen je 15 Minuten bleibt die harte Grenze. Läufe überlappen nie. Nach jedem erfolgreichen Lauf wird der Katalog-Sync des Shops angestoßen. Ein fehlgeschlagener Lauf lässt den letzten guten Stand stehen. Die App ruft nie direkt beim Lieferanten ab, nur die Pipeline.
+- Takt: alle 20 Minuten, rund um die Uhr (E-279, löst die 30 Minuten aus E-278 ab). Ein normaler Lauf macht einen Abruf, der erste Lauf ab 04:00 UTC zwei. Dazu kommt einmal am Tag der HubSpot-Abgleich. Die Abrufgrenze von drei Abrufen je 15 Minuten bleibt die harte Grenze. Läufe überlappen nie. Nach jedem erfolgreichen Lauf wird der Katalog-Sync des Shops angestoßen. Ein fehlgeschlagener Lauf lässt den letzten guten Stand stehen. Die App ruft nie direkt beim Lieferanten ab, nur die Pipeline.
 - Zugangsdaten nur als Secret der Pipeline, nie im Repo, nie öffentlich.
 
 ## 2. Rechenweg

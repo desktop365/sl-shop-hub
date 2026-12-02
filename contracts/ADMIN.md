@@ -16,7 +16,7 @@ Daten, Maske bekommt ein Feld. Der Shop liest Konfiguration zur Laufzeit.
   Bucket, vom Admin-Backend geschrieben, von der Pipeline je Lauf gelesen.
   Heute: Surface komplett.
 - Stufe 2, Feinkuration im Shop: je Artikel sichtbar oder nicht, sofort wirksam,
-  ohne Pipeline-Lauf. Kein Warten auf den nächsten Lauf (alle 30 Minuten, E-278).
+  ohne Pipeline-Lauf. Kein Warten auf den nächsten Lauf (alle 20 Minuten, E-279).
 
 ## Eiserne Trennung der Datenarten
 - Feed-Daten: Produkte, Raten, Namen. Der Sync ueberschreibt sie bei jedem Lauf.

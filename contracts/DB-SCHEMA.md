@@ -17,7 +17,7 @@ beschreibt sie, es ersetzt sie nicht.
 ### 2.1 Katalog, Leseabbild
 - Zweck: der aus products.json synchronisierte Neu-Katalog, lesend für den Shop.
 - Felder: noch offen, orientiert sich an [DATA-CONTRACT.md](DATA-CONTRACT.md).
-- Sync-Quelle: products.json aus der Preis-Pipeline über den Objektspeicher, geplant täglich.
+- Sync-Quelle: products.json aus der Preis-Pipeline über den Objektspeicher, alle 30 Minuten nach E-278.
 
 ### 2.2 Refurbished Bestand
 - Zweck: konkrete Einheiten aus eigenem Bestand, je Gerät eine Zeile.

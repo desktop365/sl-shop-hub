@@ -23,7 +23,7 @@
 <text x="144.5" y="173.0" font-size="5" fill="#5b6874" font-weight="normal" text-anchor="middle">3 Abrufe je 15 Min</text>
 <rect x="202.5" y="126.0" width="120.0" height="92.0" rx="3" fill="#ffffff" stroke="#00a3e0" stroke-width="1.1"/>
 <text x="262.5" y="150.0" font-size="7" fill="#1d2733" font-weight="600" text-anchor="middle">func-slpricing-prod</text>
-<text x="262.5" y="166.0" font-size="5" fill="#5b6874" font-weight="normal" text-anchor="middle">Azure Function, Timer 04:00 UTC</text>
+<text x="262.5" y="166.0" font-size="5" fill="#5b6874" font-weight="normal" text-anchor="middle">Azure Function, alle 30 Min (E-278)</text>
 <text x="262.5" y="173.0" font-size="5" fill="#5b6874" font-weight="normal" text-anchor="middle">Plausibilitätsprüfung vor Upload</text>
 <rect x="334.5" y="126.0" width="116.0" height="92.0" rx="3" fill="#ffffff" stroke="#00a3e0" stroke-width="1.1"/>
 <text x="392.5" y="150.0" font-size="7" fill="#1d2733" font-weight="600" text-anchor="middle">slshopv2-media</text>

@@ -761,3 +761,86 @@ nichts.
 ### 4. Bausteine
 Bausteine haben nur die Ansicht `front-open` (Nachtrag Bausteine, Punkt 3),
 für sie ändert sich nichts.
+
+## Nachtrag weitere Abschnitte der Reihenseiten, Stand 03.12.2026 (8313, R8), mit E-285
+
+Ergänzt den Nachtrag Reihenseiten um sechs Schlüssel in
+`media/reihen/{reihe}/medien.json`. Er fügt nur hinzu: die bisherigen Schlüssel,
+ihre Formen und ihre Regeln bleiben unverändert. Was hier nicht steht, gilt aus
+dem Nachtrag Reihenseiten.
+
+### 1. Schema
+Alle sechs Schlüssel sind optional und für jede Reihe zulässig. Zuerst füllt sie
+die Reihe `surface-laptop-ultra`.
+```
+{ …,
+  "karussell":    [ <Eintrag>, … ],
+  "kuehlung":     <Eintrag>,
+  "details":      [ <Eintrag>, … ],
+  "tageszeit":    [ <Eintrag>, … ],
+  "lokale_ki":    [ <Eintrag>, … ],
+  "langlebigkeit": <Eintrag> }
+```
+**Eintrag** ist die Form aus dem Nachtrag Reihenseiten, Punkt 2: `id`, `alt`,
+`fokus`, `fokus_hochkant`, `quer`, `hochkant`, `film`, `film_hochkant`. Es gibt
+kein eigenes Feld für das Poster: das Standbild steht als Fassung in `quer` und
+`hochkant`, das Poster eines Films in dessen Feld `poster`. `box` wird in diesen
+sechs Schlüsseln nicht ausgewertet.
+
+### 2. Plätze und ids
+In den Listen ist `id` gleich der `id` im Abschnitt der Reihentexte
+(`content/de/reihen/{reihe}.json`). Der Medienschlüssel heißt nicht überall wie
+der Textschlüssel.
+
+| Medienschlüssel | Abschnitt der Texte | Form | ids der Reihe `surface-laptop-ultra`, in dieser Reihenfolge |
+|---|---|---|---|
+| `karussell` | `verarbeitung`, `szenen` | Liste | `gehaeuse`, `tastatur`, `display` |
+| `kuehlung` | `kuehlung` | ein Eintrag ohne `id` | |
+| `details` | `details`, `karten` | Liste | `magnetisch-laden`, `touchpad`, `anschluesse`, `farben` |
+| `tageszeit` | `display_tag`, `zeiten` | Liste | `morgen`, `nachmittag`, `abend` |
+| `lokale_ki` | `lokale_ki`, `faelle` | Liste | `entwickeln`, `kreieren`, `analysieren` |
+| `langlebigkeit` | `langlebigkeit` | ein Eintrag ohne `id` | |
+
+Die Reihenfolge der Anzeige folgt den Texten.
+
+### 3. Formate, Grenzen und Laden
+- **Seitenverhältnis:** `quer` und `hochkant` sind Fassungen, `verhaeltnis` nennt
+  das echte Seitenverhältnis der Dateien, der Shop setzt daraus `width` und
+  `height`. Die festen Formate 16:9 und 9:19,5 aus Punkt 3 des Nachtrags
+  Reihenseiten sind für diese sechs Schlüssel nicht vorgeschrieben.
+- **Grenzen:** Gewicht der Standbilder und Grenzen der Filme wie in Punkt 3 des
+  Nachtrags Reihenseiten, je Film eine Datei, ohne Tonspur, nie hochgerechnet.
+  Für die Länge gilt unten die Ausnahme E-285.
+- **Standbild:** Wo ein Film steht, steht auch ein Standbild in `quer`. Es gilt
+  vor dem Start und bei reduzierter Bewegung.
+- **Laden:** Standbilder mit `loading="lazy"` und `decoding="async"`. Filme
+  tragen im HTML keine Quelle, der Shop setzt sie erst, wenn ihr Abschnitt
+  sichtbar wird.
+- **Schriftzug im Bild:** Es gilt die Regel aus Punkt 3 des Nachtrags
+  Reihenseiten, außer bei der Ausnahme E-285.
+- **Ausnahme E-285, nur `/de/geraete/surface-laptop-ultra`:** Für die Display-
+  und KI-Filme der Microsoft-Spezialseite, hier die Filme in `tageszeit` und
+  `lokale_ki`, quer wie hochkant:
+  - Es gibt keine Grenze von 10 s, die Filme laufen vollständig.
+  - Lesbare Oberflächen, Uhrzeiten und Menüs sind erlaubt, auch auf Englisch.
+    Das gilt auch für Standbild und Poster aus diesen Filmen. Die
+    Alternativtexte bleiben deutsch.
+  - Alle übrigen Grenzen bleiben: Gewicht, Breite, ohne Tonspur, nie
+    hochgerechnet.
+
+  Die Ausnahme ergänzt E-238 („Sonst nirgends“) nur für diese Filme. Für alle
+  anderen Medien und alle anderen Seiten gilt E-229 unverändert.
+- **VideoObject:** keines, es bleibt bei `hero` und `rampenlicht` (Punkt 5 des
+  Nachtrags Reihenseiten).
+- Keine Herkunftsangaben und keine Dateinamen der Quelle im Katalog (Fassung 3,
+  Punkt 3). Die Herkunft je Datei steht im Abdeckungsbericht und im
+  Download-Protokoll der Bild-Strecke, nicht in `medien.json`. Das ersetzt
+  insoweit E-285 Punkt 3.
+
+### 4. Wenn etwas fehlt
+- **Schlüssel fehlt, ist `null` oder eine leere Liste:** der Abschnitt steht mit
+  seinem Text ohne Medium, ohne Platzhalterbild.
+- **Ein Eintrag fehlt in einer Liste:** seine Karte steht als Text.
+- **Unbekannte `id`:** wird nicht gezeigt.
+- **`hochkant`, `film` oder `film_hochkant` ist `null`:** wie im Nachtrag
+  Reihenseiten, Punkt 4.

@@ -124,7 +124,9 @@ gilt unverändert weiter.
    `{key}-{ansicht}-{breite}.webp`. Ansichten sind `front-open`,
    `three-quarter`, `side-closed`, `detail`, `back`. Beispiel:
    `surface-laptop-8-13-8-platin-front-open-1200.webp`. Keine doppelten
-   Bindestriche, keine Breite im Schlüsselteil.
+   Bindestriche, keine Breite im Schlüsselteil. Die Aufzählung nennt nur das
+   Vokabular. In welcher Reihenfolge der Shop die Ansichten zeigt und welche
+   davon Leitansicht ist, steht im Nachtrag Ansichtsreihenfolge (03.12.2026).
 4. **Manifest.** Es gibt genau **eine** `images.json` in Version 2, und sie trägt
    beide Ebenen. `map` bleibt unangetastet, jede MSKU zeigt auf ein Bildmodell,
    das ist die Brücke von der Preis-Seite zum Bild. `models` wird um die je
@@ -700,3 +702,52 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
   Handy.
 - Fehlt der Katalog oder ein Eintrag, steht die Kachel ohne Bild auf
   `--surface-raised`.
+
+## Nachtrag Ansichtsreihenfolge, entschieden 03.12.2026 (Sascha, Entscheidung 16218865 an 8083)
+
+Gilt vor Ableitung v2, Punkt 3, und Fassung 3, Punkt 4, wo diese eine
+Reihenfolge der Ansichten voraussetzen. Bilddaten, Dateinamen, `map` und
+`models` in `images.json` bleiben unverändert.
+
+### 1. Reihenfolge je Gerätefamilie
+Der Shop zeigt die Ansichten eines Bildmodells in einer festen Reihenfolge, die
+von `family` des Modells im Block `models` abhängt.
+
+| Familie | Reihenfolge der Ansichten |
+|---|---|
+| Laptops: `surface-laptop`, `surface-laptop-ultra`, `surface-laptop-go`, `surface-laptop-studio` | `three-quarter`, `front-open`, `side-closed`, `detail`, `back` |
+| alle übrigen, auch `surface-pro`, `surface-go`, `zubehoer`, `baustein` und jede unbekannte Familie | `front-open`, `three-quarter`, `side-closed`, `detail`, `back` |
+
+Die zweite Zeile ist die bisherige Reihenfolge, für diese Familien ändert sich
+nichts.
+
+### 2. Leitansicht
+- **Die Leitansicht ist die erste vorhandene Ansicht** in der Reihenfolge aus
+  Punkt 1. Fehlt einem Laptop-Modell `three-quarter`, ist `front-open` die
+  Leitansicht, und so weiter.
+- **Sie ist Vorschau- und Leitbild an jedem Platz, der ein Bild zeigt**:
+  Modellkarte, Übersicht und Vergleich, Ausführungsliste, Ausstattung,
+  Warenkorb, Anfrage und Prüfen (Fassung 3, Punkt 4).
+- **Der Fotokatalog der Modellseite** zeigt alle vorhandenen Ansichten in der
+  Reihenfolge aus Punkt 1, die Leitansicht zuerst. Die Daumen folgen derselben
+  Reihenfolge.
+- **`main` und `thumb`:** Plätze, die heute `main` oder `thumb` lesen, nehmen
+  die Leitansicht aus den Ansichten des Modells, sobald das Modell Ansichten
+  trägt. `main`, `thumb` und die Aliase `{key}.webp` und `{key}_thumb.webp`
+  (Ableitung v2, Punkt 1) bleiben als Rückfall für Modelle ohne Ansichten und
+  werden nicht umgedeutet.
+- **Grund:** Schräg von vorn sind Scharnier und Gehäuse eines Laptops sofort zu
+  erkennen. Frontal und klein, in der Listengröße, sieht ein Laptop aus wie ein
+  Surface Pro mit angesteckter Tastatur (BERICHT 16217705 an 8083).
+
+### 3. Breiten
+- Der Shop baut `srcset` weiter nur aus den Breiten, die im Katalog stehen
+  (Fassung 3, Punkt 4). Neu erzeugt wird für diesen Nachtrag nichts.
+- Ableitung v2, Punkt 1, sieht 1600 und 2400 nur für die Leitansicht vor. Im
+  Bestand tragen diese Breiten, wo vorhanden, die bisherige Leitansicht
+  `front-open`. Die neue Leitansicht `three-quarter` zeigt im Fotokatalog ihre
+  größte vorhandene Breite, es wird nicht hochgerechnet.
+
+### 4. Bausteine
+Bausteine haben nur die Ansicht `front-open` (Nachtrag Bausteine, Punkt 3),
+für sie ändert sich nichts.

@@ -1504,6 +1504,17 @@ Desktop: Breite aus `.bahn`.
 
 Bewegung: Hover effect mit Translate und Scale, `transform` am Bild, 550 ms, `--sf-ease`, Verzögerung 0. Hover effect, `.dev-go` `background`, `border-color`, `transform`, 150 ms, `--sf-ease`, Verzögerung 0 (gemessen). Pfeilfarbe springt. `--d` ist gesetzt und wirkt nicht.
 
+### Karten einer Reihe gleich hoch (W1, 8095, Shop-PR 92, alle Seiten mit Kartenreihen)
+Karten einer Reihe sind gleich hoch, der Fuß steht bündig.
+
+- Ab 768 Breite stehen Bild, Titel, Zeile unter dem Titel (Etikett oder Satz), Inhalt und Fuß mit Rate und Knöpfen über die ganze Reihe auf gleichen Linien, auch wenn ein Titel umbricht oder einer Karte ein Teil fehlt.
+- Umgesetzt als Subgrid, jeder Teil auf fester Spur, die Karte teilt die Spuren der Reihe.
+- Modellkarte (`.sl-mk-raster`, `/de/geraete`, Reihenseite Surface Pro, „Passende Geräte“ der Produktseiten): fünf Spuren, Bild, Titel, Etikett „Copilot+ PC“, Fakten, Fuß. Die Lizenzkarte teilt die Spuren. Der Reihenabstand von 40 px steht als Polster unter jeder Zelle, nicht als Rasterlücke, sonst verteilt der Browser die Lücke in die Kartenspuren. Fester Wert, kein Token.
+- Einstiegskarte der Startseite (`.sl-einstieg`): fünf Spuren, Name, Satz, Rate, Wegweiser, Bild. Die Mindesthöhe von 420 und 520 px trägt ein leeres `::before`, weil ein Subgrid keine eigene trägt. Feste Werte, kein Token.
+- Reihenseite mit Gruppen (`.sl-rw-karten`, Surface Laptop): Subgrid aus S38 (E-271), siehe „Modellwahl mit Gruppen und Lizenzkarte“.
+- Unter 768 Breite einspaltig, jede Karte so hoch wie ihr Inhalt.
+- Nur `--sf-*`, keine neuen Tokens, kein Gewicht 700, keine eigene Bewegung.
+
 ### Vorteile (`.vlist`, `.vrow`, `[data-screen-label="Vorteile"]`, `screenStartSurface()`, Startseite)
 Vier nummerierte Vorteile auf Sand über die volle Breite.
 

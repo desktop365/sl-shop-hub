@@ -1,6 +1,7 @@
 # VARIANTEN, Reihe, Modell, Ausführung
 
-Stand 24.11.2026, E-161 (Sascha) und E-162 (Master). Ersetzt das zweistufige
+Stand 03.12.2026, Abschnitt „Frei konfigurierbar“ nach E-281. Grundfassung
+24.11.2026, E-161 (Sascha) und E-162 (Master). Ersetzt das zweistufige
 Modell und die kuratierten Ausstattungsstufen vom 24.08.2026, siehe unten.
 
 ## Modell
@@ -13,8 +14,17 @@ Zubehör bleibt einstufig.
 - Jede gelistete Ausführung (`listed`, DATA-CONTRACT.md) ist wählbar. Es gibt
   keine Bündelung in Stufen und keine Vorauswahl.
 - Filter in dieser Folge, jeder nur bei mehr als einem Wert: Größe, Prozessor,
-  Farbe, Konnektivität, Besonderheit (Blickschutz, Smartcardleser, OLED).
-  Arbeitsspeicher und SSD wählt der Kunde in der Liste der Ausführungen.
+  Farbe, Konnektivität. Arbeitsspeicher und SSD wählt der Kunde in der Liste
+  der Ausführungen. Einen Filter „Besonderheit“ gibt es nicht, damit auch
+  keinen Wert „Ohne“ (E-281).
+- Jeder Filter ist per zweitem Klick auf den gewählten Wert wieder aufhebbar.
+  Kein gewählter Wert heißt: alle Ausführungen (E-281).
+- Blickschutz, Smartcardleser und OLED stehen als Kennzeichen an der jeweiligen
+  Ausführung in „Welche Ausführung passt?“ (E-281). Quelle sind
+  `privacy_screen`, `smartcard` und `display` (DATA-CONTRACT.md). Ein
+  Kennzeichen steht nur, wo `privacy_screen` oder `smartcard` wahr ist oder
+  `display` den Wert `oled` hat. Es beschreibt die Ausstattung der Ausführung,
+  die Rate steht wie bei jeder Ausführung daneben.
 - Nichts springt. Ein Wert, der zur übrigen Auswahl nicht passt, ist ausgegraut
   mit Hinweis. Ändert der Kunde einen oberen Filter so, dass ein unterer nicht
   mehr passt, wird nur dieser zurückgesetzt, mit sichtbarem Hinweis.
@@ -23,6 +33,21 @@ Zubehör bleibt einstufig.
   Prozessor, wenn alle seine Ausführungen es tragen. An der Modellkarte steht
   es nur, wenn alle gelisteten Ausführungen des Modells es tragen (E-244,
   MODELLE.md).
+
+### Wird oft dazubestellt (E-281)
+- Bereich im Konfigurator mit Zubehör zum gewählten Gerät. Er zeigt nur
+  Artikel, die laut `fits` zum Geräteschlüssel der gewählten Ausführung
+  passen. Ist noch keine Ausführung gewählt, gilt der Geräteschlüssel des
+  Modells (BAUSTEINE.md, E-106). Ohne `fits` erscheint ein Artikel nicht.
+- Jeder Artikel zeigt seine eigene Monatsrate unverändert aus products.json
+  zur gewählten Laufzeit (E-099). Hat er zu dieser Laufzeit keine Rate,
+  erscheint er bei dieser Laufzeit nicht, wie bei den Bausteinen.
+- Ein Klick wählt einen Artikel dazu, ein zweiter wählt ihn ab. Nichts ist
+  vorausgewählt. Die Gesamtrate in der Leiste zählt das gewählte Zubehör mit.
+- Gewähltes Zubehör hängt am Gerät dieser Konfiguration (E-182,
+  BAUSTEINE.md).
+- Lizenzen, Garantie und Managed Workplace bleiben auf der Ausstattungsseite
+  (BAUSTEINE.md).
 
 ## Herkunft der Struktur
 Der Feed liefert flache Artikel je MSKU. Die Zuordnung MSKU zu Modell und
@@ -40,6 +65,14 @@ der Shop ordnet nur an und rechnet nie (E-099).
 - Kuratierte Ausstattungsstufen essential, advanced, performance mit Beliebt-Flag
   als Vorauswahl (24.08.2026). Grund: Sascha will freie Konfiguration nach dem
   Muster von Microsoft.
+
+## Abgelöst am 02.12.2026 (E-281)
+- Filter „Besonderheit“ mit den Werten Blickschutz, Smartcardleser, OLED und
+  „Ohne“. Grund: Kunden verstanden ihn nicht, „Ohne“ musste man aktiv wählen,
+  Haken ließen sich nicht entfernen, und der Unterschied bei Blickschutz wirkte
+  wie ein Aufpreis, war aber ein Unterschied der Ausstattung.
+- Zubehör nur auf der Ausstattungsseite (Entscheidung vom 31.08.2026).
+- S41 (8275) ist verworfen.
 
 ## Garantie-Bausteine (E-103, 07.11.2026)
 Bausteine für neue Geräte. Rate und Artikel kommen aus dem Katalog, der Shop

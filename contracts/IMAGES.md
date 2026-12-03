@@ -231,9 +231,19 @@ Poster und respektieren `prefers-reduced-motion`.
 - `_katalog.json` als Inhaltsverzeichnis für alle vier Bereiche: Datum, Paket,
   Bildmodell oder Modell, Größe, Prüfsumme.
 
-Cache-Control: Bilder und Filme `public, max-age=86400`, Kataloge
-(`images.json`, `medien.json`) `public, max-age=300`. Hochgeladen wird in dieser
-Folge: Dateien, dann `medien.json`, zuletzt `images.json`.
+Cache-Control (B-CACHE, E-282, Stand 03.12.2026):
+- Bilder und Filme (webp, mp4, svg, png unter `images/` und `media/`):
+  `public, max-age=86400, stale-while-revalidate=604800`. Einen Tag frisch im
+  Browser, danach bis zu sieben Tage nutzbar, während im Hintergrund neu geladen
+  wird. Gesetzt beim Upload und für den Bestand nachgezogen (8300).
+- Kataloge (`images.json`, `medien.json`): bleiben kurz, `public, max-age=300`.
+  Die übrigen `.json` im Bucket bleiben ebenso kurz gültig und bekommen nie den
+  Wert für Medien.
+- Ein geändertes Motiv braucht einen neuen Dateinamen. Wird dieselbe Datei
+  überschrieben, sehen Wiederkehrer bis zu einem Tag lang das alte Motiv.
+
+Hochgeladen wird in dieser Folge: Dateien, dann `medien.json`, zuletzt
+`images.json`.
 
 ### 7. Lokal und Git
 - Das Repo der Bild-Strecke enthält Skripte, Tests, Dokumente und die

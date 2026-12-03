@@ -1,6 +1,6 @@
 # Bausteine der Ausstattung (bausteine.json)
 
-Stand 25.11.2026, F-49 und W6 (8100). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-103, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187.
+Stand 03.12.2026, F-49, W6 (8100) und S46 (8302). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst.
 
 ## Zweck
 Die Ausstattungsseite zwischen Gerät und Anfrage bietet in fester Reihenfolge an: Zubehör, Lizenzen, Garantie, Managed Workplace. Alle Raten kommen fertig aus der Preis-Pipeline, der Shop rechnet nicht (E-099). Der Shop zeigt nur Bausteine, die zur gewählten Laufzeit eine Rate in den Daten haben.
@@ -36,7 +36,14 @@ Fehlt eine Rate zur gewählten Laufzeit, erscheint der Baustein bei dieser Laufz
 
 ## Regeln
 - Garantie gibt es nur zusammen mit einem Neugerät, nie im Weg der geprüften Geräte (F-37).
-- Die Garantien schließen sich gegenseitig aus. Empfohlen ist `garantie_2` bei 36 Monaten und `garantie_3` bei 48 Monaten, bei 24 Monaten gibt es keine Empfehlung (E-103). Die Plus-Varianten tragen keine Empfehlung.
+- Die Garantien schließen sich gegenseitig aus.
+- Garantie nach Laufzeit (E-283, ersetzt die Empfehlung aus E-103, siehe „Abgelöst am 03.12.2026“). Die bessere Absicherung steht oben.
+  - **Dauer und Vorabaustausch** liest der Shop aus dem Schlüssel `baustein`: die Ziffer ist die Verlängerung in Jahren, `_plus` heißt mit Vorabaustausch. `garantie_3_plus` ist also drei Jahre Verlängerung mit Vorabaustausch. Nach dem Artikelnamen wird nicht entschieden. Liefert die Preis-Pipeline dafür später eigene Felder, werden sie zuerst hier festgelegt, der Shop liest sie dann zuerst und den Schlüssel nur als Rückfall.
+  - **Herstellergarantie** sind 12 Monate. Passend ist eine Garantie, wenn 12 Monate plus Verlängerung die gewählte Laufzeit genau abdecken: bei 36 Monaten zwei Jahre, bei 48 Monaten drei Jahre, bei 24 Monaten ein Jahr. Kürzer oder länger heißt nicht passend.
+  - **Empfohlen** ist die passende Garantie mit Vorabaustausch, gibt es sie nicht, die passende ohne. Gibt es keine passende, trägt keine Garantie das Etikett Empfohlen. Das gilt heute bei 24 Monaten, weil `garantie_1` in den Daten fehlt.
+  - **Reihenfolge:** passend mit Vorabaustausch, passend ohne, kürzer mit Vorabaustausch, kürzer ohne, unter den kürzeren die längere zuerst. Danach die längeren, die kürzeste zuerst, mit Vorabaustausch vor ohne.
+  - **Sichtbar** sind die ersten drei, „Weitere Optionen“ nur für den Rest. Ändert der Kunde die Laufzeit, ordnet der Shop neu, ohne dass die Seite springt.
+  - Empfohlen ist nur ein Etikett. Vorausgewählt wird keine Garantie, es gilt die Regel „Nichts ist vorausgewählt“ mit den Ausnahmen aus E-183 und E-186.
 - Lizenzen werden auf volle Jahre gerechnet (E-076) und stecken in der Rate (E-065). Die Pipeline bildet daraus die Raten je Laufzeit.
 - `lizenz_copilot` setzt `lizenz_m365_standard` oder `lizenz_m365_premium` voraus.
 - Managed Workplace setzt `lizenz_m365_premium` voraus. Wählt der Kunde Managed, wählt der Shop Premium sichtbar mit. Wählt er Premium ab, entfällt Managed, mit Hinweiszeile (bk1, Zustand 6).
@@ -77,3 +84,6 @@ Regeln der Seiten:
 
 ## Nicht in bausteine.json
 Keine EK-, VK- oder Faktorwerte (E-092). Keine Texte außer `name`.
+
+## Abgelöst am 03.12.2026 (E-283)
+Bisher galt (E-103): „Empfohlen ist `garantie_2` bei 36 Monaten und `garantie_3` bei 48 Monaten, bei 24 Monaten gibt es keine Empfehlung. Die Plus-Varianten tragen keine Empfehlung.“ Auf beta stand damit bei 48 Monaten die Garantie ohne Vorabaustausch als Empfohlen oben, die mit Vorabaustausch eingeklappt unter „Weitere Optionen“. Seit E-283 ist die passende Garantie mit Vorabaustausch empfohlen, die Plus-Varianten können also das Etikett tragen.

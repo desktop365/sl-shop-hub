@@ -87,7 +87,8 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 | Strukturierte Daten | BreadcrumbList, kein Product, keine Rate | BreadcrumbList, dazu Product wie bei den Modellseiten (Abschnitt 9, E-230) |
 | Texte | `uebersicht` in `content/de/zubehoer.json` | `teile.{slug}` dort |
 
-- **Welche Teile eine Seite haben:** Das Teil steht in `data/zubehoer-slugs.json`, hat Texte in `content/de/zubehoer.json`, und sein Artikel in `products.json` trägt `category` `"zubehoer"`, `fits` und nicht `listed: false` (DATA-CONTRACT.md). Fremde Tastaturbelegungen, fremde Netzstecker und Zubehör ohne passendes Gerät bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
+- **Welche Teile eine Seite haben:** Jedes Teil in `data/zubehoer-slugs.json` hat eine Seite. Dazu gehören Texte in `content/de/zubehoer.json` und ein Artikel in `products.json` mit `category` `"zubehoer"` und nicht `listed: false` (DATA-CONTRACT.md). `fits` ist keine Bedingung. Fremde Tastaturbelegungen und fremde Netzstecker bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
+- **„Passt zu“:** Ist `passt_zu` des Teils in `data/zubehoer-slugs.json` leer, steht die Seite ohne den Abschnitt „Passt zu“ (8319, U11b). Die Rangfolge von `passt_zu` und `fits` steht in DATA-CONTRACT.md.
 - **Unbekannter oder nie veröffentlichter Slug:** 404.
 - **Teil fällt aus dem Angebot:** Erfüllt ein Teil mit veröffentlichter Detailseite die Bedingungen oben nicht mehr, leitet seine Adresse mit 301 auf die Übersicht `/de/zubehoer`, nie 404, und fällt aus der Sitemap (Abschnitt 8). Sein Eintrag in `data/zubehoer-slugs.json` bleibt stehen, damit der Shop die Adresse weiter kennt.
 - **Product-Block:** `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rate_from.net` des Artikels (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Ohne Rate kein `AggregateOffer`. Der Block ist abschaltbar wie bei den Modellseiten. Weitere Typen, auch FAQPage für die Fragen eines Teils, sind nicht festgelegt.
@@ -268,3 +269,6 @@ Abgleich gegen Shop-`main` `0786e2e` und die Live-Seiten. Behoben werden sie mit
 - Änderungen nur per Hub-PR mit Eintrag im CHANGELOG.
 - Neue Seiten, Slugs und Weiterleitungen kommen vor dem Bau hierher (Regel 4.6).
 - Der Master gleicht den Vertrag nach jedem Release mit neuen Adressen gegen die Live-Sitemap ab.
+
+## Abgelöst am 04.12.2026 (8319, H1c)
+Bisher galt im Abschnitt „Zubehörseiten“ (H1): „**Welche Teile eine Seite haben:** Das Teil steht in `data/zubehoer-slugs.json`, hat Texte in `content/de/zubehoer.json`, und sein Artikel in `products.json` trägt `category` `"zubehoer"`, `fits` und nicht `listed: false` (DATA-CONTRACT.md). Fremde Tastaturbelegungen, fremde Netzstecker und Zubehör ohne passendes Gerät bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).“

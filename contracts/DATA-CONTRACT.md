@@ -57,7 +57,10 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
   - `screen_inch`, nur aus der gepflegten Zuordnung
 
   Gepflegte Werte je MSKU gehen dem Parser vor. Angereichert wird nur in der Pipeline, nie im Browser.
-- `fits`, nur bei `category` `"zubehoer"`: Liste der Geräteschlüssel, zu denen der Artikel passt, etwa `surface-pro-11-13` (E-106). Fehlt die Liste, bietet der Shop den Artikel nicht an. `["*"]` heißt allgemein nutzbar, etwa Mäuse, Docks, Netzteile, Hubs und die Bluetooth-Tastatur (E-286). Regeln und Schlüssel in BAUSTEINE.md.
+- `fits`, nur bei `category` `"zubehoer"`: Liste der Geräteschlüssel, zu denen der Artikel passt, etwa `surface-pro-11-13` (E-106). `["*"]` heißt allgemein nutzbar, etwa Mäuse, Docks, Netzteile, Hubs und die Bluetooth-Tastatur (E-286). Regeln und Schlüssel in BAUSTEINE.md.
+  - **Rangfolge der Passung (8319, U11b):** Zuerst gilt `passt_zu` des Teils in `data/zubehoer-slugs.json` im Shop-Repo, mit denselben Schlüsseln wie `fits`. `fits` gilt nur, wo `passt_zu` leer ist oder der Artikel nicht in der Datei steht. Beide Listen werden nie vereinigt, sonst hebt ein pauschales `["*"]` die engere Angabe auf.
+  - **Teile in der Slug-Datei werden immer angeboten,** auch ohne `fits`. Ist `passt_zu` leer und nennt auch `fits` nichts, gibt es das Teil nur ohne Gerät. `category` und `listed` gelten weiter.
+  - Ein Artikel, der nicht in der Slug-Datei steht und keine Liste `fits` hat, wird nicht angeboten.
 - `art`, nur bei `category` `"zubehoer"`: Art des Zubehörs, einer von `pen`, `tastatur`, `dock`, `maus`, `tasche`, `netzteil`, `sonstiges`. Der Shop wählt damit Titel und Nutzensatz aus dem Copy-Baukasten. Fehlt `art`, zeigt der Shop nur `display_name` ohne Nutzensatz.
 
 ## Nicht in products.json
@@ -103,3 +106,6 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 - media/geraete/kacheln.json        Bilder der Kacheln der Geräteübersicht, siehe IMAGES.md, Nachtrag Reihenseiten, Punkt 7
 
 Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099). Ebenso liegen die Zubehörtexte (`content/de/zubehoer.json`) und die Slugs (`data/zubehoer-slugs.json`) im Shop.
+
+## Abgelöst am 04.12.2026 (8319, H1c)
+Bisher galt beim Feld `fits` (E-106, H1): „Fehlt die Liste, bietet der Shop den Artikel nicht an.“ Für Artikel, die nicht in `data/zubehoer-slugs.json` stehen, gilt das weiter. Für Teile in der Datei gilt die Rangfolge beim Feld `fits`.

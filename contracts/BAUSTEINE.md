@@ -60,7 +60,7 @@ Fehlt eine Rate zur gewählten Laufzeit, erscheint der Baustein bei dieser Laufz
   - Die Vormerkung wird gelöscht, sobald sie an einem Gerät hängt oder der Kunde sie verwirft. Garantie bleibt an Neugeräte gebunden (F-37): Kommt zuerst ein geprüftes Gerät in den Warenkorb, bleibt die Garantie vorgemerkt und die Leiste sagt das.
 
 ## In der Anfrage
-Jeder Baustein ist eine eigene Position direkt hinter seinem Gerät, mit derselben Laufzeit (E-105, E-182). In HubSpot wird er eine Deal-Position mit dem Schlüssel `baustein` und der Menge. Im Warenkorb sind die Mengen der Bausteine nur lesbar, geändert werden sie über „Bearbeiten“ in der Ausstattung. Einzelne Bausteine lassen sich im Warenkorb direkt entfernen, mit Rückgängig (E-182). Zubehör ohne Gerät ist eine eigene Position ohne Gerät, mit der Laufzeit des Warenkorbs (E-286).
+Jeder Baustein ist eine eigene Position direkt hinter seinem Gerät, mit derselben Laufzeit (E-105, E-182). In HubSpot wird er eine Deal-Position mit dem Schlüssel `baustein` und der Menge. Im Warenkorb sind die Mengen der Bausteine nur lesbar, geändert werden sie über „Bearbeiten“ in der Ausstattung. Einzelne Bausteine lassen sich im Warenkorb direkt entfernen, mit Rückgängig (E-182). Zubehör ohne Gerät ist eine eigene Position ohne Gerät, mit der Laufzeit des Warenkorbs (E-286). Beim Zubehör ohne Gerät ist die Menge im Warenkorb änderbar.
 
 ## Produktseiten (W6, P15, D-C13, M06)
 Fünf Seiten nach einer Vorlage: `m365-standard`, `m365-premium`, `copilot`, `managed`, `garantie`. Die Adressen stehen in ROUTEN-UND-SEO.md, Abschnitt 3 (W3).

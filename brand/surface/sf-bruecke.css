@@ -183,6 +183,16 @@
 }
 
 /* ============================================================
+   Stories-Magazin nach E-291, Bauvorgabe Stories-Magazin v1 von Claude Design (H-M1, 04.12.2026).
+   Nur neue Namen, nichts Bestehendes geändert. Schleier von oben im Titel, hinter dem Logo,
+   neutrales Schwarz (E-225). Das Element hängt an der Oberkante der Fläche.
+   ============================================================ */
+[data-sf="surface"]{
+  --sf-abdunklung-kopf:var(--abdunklung-kopf);
+  --sf-abdunklung-kopf-h:240px;
+}
+
+/* ============================================================
    Reihenseite nach E-238, Bauvorgabe R2 v2.1 von Claude Design, Abschnitte 4.1, 4.3 und 5.2 (R1b, 27.11.2026).
    Nur neue Namen, nichts Bestehendes geändert. Gilt nur auf der Reihenseite, die Startseite bleibt bei G9.
    Ab 1024 Breite steht der Text in einer Box auf surface-deep (Schrift on-deep), darunter frei auf

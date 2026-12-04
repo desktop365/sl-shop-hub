@@ -166,3 +166,37 @@ ausdrücklichem Auftrag.
 `AB#{ID}` in einer Commit-Nachricht oder PR-Beschreibung verknüpft den Eintrag.
 Nie `Fix`, `Fixes`, `Fixed` oder einen Zustandsnamen davor schreiben: Azure
 Boards ändert dann beim Merge den Zustand selbst und umgeht die Abnahme.
+
+## Design-Gate (E-290)
+Die Design-Abnahme ist ein festes Tor ab Design-Risiko „mittel“ (Sascha,
+04.12.2026). Ziel: Jede Seite bleibt passend, ausgewogen, mit stimmiger UX und
+CI.
+
+### Risikostufen
+Der Master nennt die Stufe in jedem Bauauftrag an CC-UX.
+
+| Stufe | Wann |
+|---|---|
+| gering | Korrektur an bestehendem Baustein, Rückführung auf die Vorgabe |
+| mittel | neuer Abschnitt, neue Wahl oder Anzeige in Konfigurator, Ausstattung, Warenkorb oder Anfrage, mehrere Abschnitte einer Seite neu |
+| hoch | neue Seitenart, neuer Baustein |
+
+### Tore ab „mittel“
+1. **Vor dem Bau:** Abschnitt DESIGN im Bauauftrag mit Vorgabe von SL Shop
+   Design (Aufbau, Bausteine, Rhythmus, Bildsprache), wie der Abschnitt SEO nach
+   E-223. Liegt keine Vorgabe vor, fragt der Master sie über Sascha an.
+2. **Vor dem Merge:** CC-UX hängt Fotos aller betroffenen Seiten und Zustände
+   bei 375 und 1280 als Anlage an das Work Item, nicht ins Git und nicht ins
+   Hub. SL Shop Design prüft gegen CI, DESIGN.md und Bauplan V18 und antwortet
+   mit **FREIGABE mit sha** oder mit Änderungen. Gemergt wird erst mit
+   Design-Freigabe und SEO-Freigabe. Weichen SEO und Design voneinander ab,
+   gilt „design-driven“: Sascha und der Master entscheiden gemeinsam.
+3. **Vor dem Release:** Der Master liefert Sascha eine PDF mit der
+   Gegenüberstellung „so ist es heute“ (surface.love) und „so wird es“ (beta)
+   je betroffener Seite und Zustand, bei 375 und 1280, mit kurzer Erklärung je
+   Bild. Erst danach fragt er die Freigabe in der Pipeline an.
+
+### Stufe „gering“
+CC-UX allein mit den eigenen Prüfungen (Skills frontend-design, apple-design,
+improve-animations, `pruefe-stil`, `pruefen.mjs`), die Fotos stehen im BERICHT
+erwähnt.

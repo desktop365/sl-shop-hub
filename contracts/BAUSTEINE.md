@@ -1,12 +1,12 @@
 # Bausteine der Ausstattung (bausteine.json)
 
-Stand 04.12.2026, F-49, W6 (8100), S46 (8302) und H1 (8319). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283, E-286. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst, die Gerätepflicht aus E-182 für Zubehör durch E-286.
+Stand 04.12.2026, F-49, W6 (8100), S46 (8302), H1 und H1d (8319). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283, E-286. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst, die Gerätepflicht aus E-182 für Zubehör durch E-286.
 
 ## Zweck
 Die Ausstattungsseite zwischen Gerät und Anfrage bietet in fester Reihenfolge an: Zubehör, Lizenzen, Garantie, Managed Workplace. Alle Raten kommen fertig aus der Preis-Pipeline, der Shop rechnet nicht (E-099). Der Shop zeigt nur Bausteine, die zur gewählten Laufzeit eine Rate in den Daten haben.
 
 ## Quellen
-- **Zubehör:** Artikel mit `category: "zubehoer"` in products.json. Die Passung steht in `fits`, einer Liste von Geräteschlüsseln (E-106). Ohne `fits` wird der Artikel nicht angeboten. Das Feld `art` (DATA-CONTRACT) ordnet ihm Titel und Nutzensatz aus dem Copy-Baukasten zu.
+- **Zubehör:** Artikel mit `category: "zubehoer"` in products.json. Die Passung ist eine Liste von Geräteschlüsseln (E-106). Woher sie kommt und wann ein Artikel angeboten wird, regelt die Rangfolge in DATA-CONTRACT.md, Feld `fits`. Das Feld `art` (DATA-CONTRACT) ordnet ihm Titel und Nutzensatz aus dem Copy-Baukasten zu.
 - **Lizenzen, Garantie, Managed Workplace:** bausteine.json im Bucket neben products.json, jede Nacht von der Preis-Pipeline geschrieben.
 
 ## Geräteschlüssel
@@ -85,6 +85,9 @@ Regeln der Seiten:
 
 ## Nicht in bausteine.json
 Keine EK-, VK- oder Faktorwerte (E-092). Keine Texte außer `name`.
+
+## Abgelöst am 04.12.2026 (8319, H1d)
+Bisher galt unter „Quellen“ beim Zubehör (E-106): „Die Passung steht in `fits`, einer Liste von Geräteschlüsseln. Ohne `fits` wird der Artikel nicht angeboten.“ Seit H1d gilt die Rangfolge in DATA-CONTRACT.md, Feld `fits`.
 
 ## Abgelöst am 04.12.2026 (E-286)
 Bisher galt (E-182): „Bausteine gibt es nur an einem Gerät. Lizenzen, Garantie, Managed Workplace und Zubehör hängen immer an genau einem Gerät der Anfrage, eine Anfrage ohne Gerät gibt es nicht.“ Für Lizenzen, Garantie und Managed Workplace gilt das weiter, für Zubehör nicht mehr.

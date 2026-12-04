@@ -1,6 +1,6 @@
 # Bausteine der Ausstattung (bausteine.json)
 
-Stand 03.12.2026, F-49, W6 (8100) und S46 (8302). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst.
+Stand 04.12.2026, F-49, W6 (8100), S46 (8302) und H2 (8320). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283, E-288, E-289. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst, die Pflicht zur gebuchten Lizenz bei Managed Workplace und Copilot durch E-288 und E-289.
 
 ## Zweck
 Die Ausstattungsseite zwischen Gerät und Anfrage bietet in fester Reihenfolge an: Zubehör, Lizenzen, Garantie, Managed Workplace. Alle Raten kommen fertig aus der Preis-Pipeline, der Shop rechnet nicht (E-099). Der Shop zeigt nur Bausteine, die zur gewählten Laufzeit eine Rate in den Daten haben.
@@ -45,14 +45,21 @@ Fehlt eine Rate zur gewählten Laufzeit, erscheint der Baustein bei dieser Laufz
   - **Sichtbar** sind die ersten drei, „Weitere Optionen“ nur für den Rest. Ändert der Kunde die Laufzeit, ordnet der Shop neu, ohne dass die Seite springt.
   - Empfohlen ist nur ein Etikett. Vorausgewählt wird keine Garantie, es gilt die Regel „Nichts ist vorausgewählt“ mit den Ausnahmen aus E-183 und E-186.
 - Lizenzen werden auf volle Jahre gerechnet (E-076) und stecken in der Rate (E-065). Die Pipeline bildet daraus die Raten je Laufzeit.
-- `lizenz_copilot` setzt `lizenz_m365_standard` oder `lizenz_m365_premium` voraus.
-- Managed Workplace setzt `lizenz_m365_premium` voraus. Wählt der Kunde Managed, wählt der Shop Premium sichtbar mit. Wählt er Premium ab, entfällt Managed, mit Hinweiszeile (bk1, Zustand 6).
+- `lizenz_copilot` setzt `lizenz_m365_standard`, `lizenz_m365_premium` oder die Angabe „Lizenz vorhanden“ voraus (E-289, Punkt 3).
+- Managed Workplace setzt `lizenz_m365_premium` oder die Angabe „Lizenz vorhanden“ voraus (E-288). Wählt der Kunde Managed, wählt der Shop Premium sichtbar mit. Wählt er Premium ohne die Angabe ab, entfällt Managed, mit Hinweiszeile (bk1, Zustand 6).
+- **Lizenz vorhanden (E-288, E-289 Punkt 3).** Das Unternehmen hat Microsoft 365 Business Premium oder Microsoft 365 Enterprise schon.
+  - **Wahl:** Im Konfigurator und in der Ausstattung kann Business Premium an einem Gerät mit Managed Workplace oder Copilot mit dieser Angabe abgewählt werden. Managed Workplace und Copilot bleiben dann gewählt und wählbar.
+  - **Rate:** An diesem Gerät gibt es keine Position `lizenz_m365_premium` und damit keine Lizenzrate. Die Raten von Managed Workplace und Copilot bleiben unverändert.
+  - **Je Gerät:** Die Angabe gilt für eine Gerätposition, nicht für den ganzen Warenkorb (Feld `lizenzVorhanden`, ANFRAGE.md, Abschnitt 2.1). Wählt der Kunde an diesem Gerät `lizenz_m365_premium` wieder dazu, entfällt die Angabe. Sie entfällt auch, wenn am Gerät weder Managed Workplace noch Copilot mehr gewählt ist.
+  - **Nie vorausgewählt:** Die Angabe setzt nur der Kunde. Der Shop wählt eine fehlende Voraussetzung weiter wie unten beschrieben mit.
+  - **Daten:** Die Angabe ist kein Baustein. Sie steht nicht in bausteine.json, `benoetigt` bleibt dort unverändert, der Shop wertet die Angabe als erfüllte Voraussetzung.
+  - **Anzeige:** Der Warenkorb nennt die Angabe an der Gerätposition. Die Texte stehen im Shop in `content/de/leistungen/managed-workplace.json` unter `lizenzVorhanden`.
 - Bausteine gibt es nur an einem Gerät (E-182). Lizenzen, Garantie, Managed Workplace und Zubehör hängen immer an genau einem Gerät der Anfrage, eine Anfrage ohne Gerät gibt es nicht. Wird etwas ohne Wahl eines Geräts dazugebucht, hängt es am ersten Gerät im Warenkorb.
 - Wird ein Gerät aus dem Warenkorb entfernt, entfallen seine Bausteine mit ihm. Vorher zeigt der Shop einen deutlichen Hinweis, was mit entfernt wird, danach gibt es Rückgängig (E-182).
 - Nichts ist vorausgewählt (bk1, rote Linie 1), mit einer Ausnahme (E-183): Bei einem Gerät mit `copilot_plus` aus modelle.json sind `lizenz_copilot` und als Voraussetzung `lizenz_m365_premium` vorausgewählt. Das gilt auf jedem Weg, auf dem ein Copilot+ PC in den Warenkorb kommt. Geräte ohne `copilot_plus` haben keine Vorauswahl. „Komplett ausstatten“ wählt die empfohlenen Bausteine, jede Zeile bleibt einzeln abwählbar.
-- Beide vorausgewählten Lizenzen bleiben abwählbar, in der Ausstattung und im Warenkorb. Wer `lizenz_copilot` an einem Copilot+ PC abwählt, bekommt vorher einen deutlichen Hinweis, dass es ein Copilot+ PC ist und die Lizenz dazu sinnvoll ist. Wird `lizenz_m365_premium` abgewählt und keine andere Basislizenz gewählt, entfällt `lizenz_copilot` mit Hinweiszeile, wie bei Managed Workplace (E-183).
+- Beide vorausgewählten Lizenzen bleiben abwählbar, in der Ausstattung und im Warenkorb. Wer `lizenz_copilot` an einem Copilot+ PC abwählt, bekommt vorher einen deutlichen Hinweis, dass es ein Copilot+ PC ist und die Lizenz dazu sinnvoll ist. Wird `lizenz_m365_premium` abgewählt, keine andere Basislizenz gewählt und nicht „Lizenz vorhanden“ angegeben, entfällt `lizenz_copilot` mit Hinweiszeile, wie bei Managed Workplace (E-183, E-289).
 - Die Raten auf Geräte- und Modellseiten bleiben reine Geräteraten, ohne vorausgewählte Lizenzen (E-183).
-- Fehlende Voraussetzung (E-187): Kommt ein Baustein an ein Gerät, dem seine Voraussetzung fehlt, wählt der Shop sie sichtbar mit, auf jedem Weg (Ausstattung, Produktseite, Vormerkung). Bei `lizenz_copilot` ist das `lizenz_m365_premium`, bei Managed Workplace ebenso. Die mitgewählte Lizenz bleibt abwählbar, dann gilt die Hinweiszeile aus der Regel zu Managed Workplace und E-183. Gesperrt wird nichts.
+- Fehlende Voraussetzung (E-187): Kommt ein Baustein an ein Gerät, dem seine Voraussetzung fehlt, wählt der Shop sie sichtbar mit, auf jedem Weg (Ausstattung, Produktseite, Vormerkung). Bei `lizenz_copilot` ist das `lizenz_m365_premium`, bei Managed Workplace ebenso. Die mitgewählte Lizenz bleibt abwählbar. Ohne die Angabe „Lizenz vorhanden“ gilt dann die Hinweiszeile aus der Regel zu Managed Workplace und E-183. Gesperrt wird nichts. Trägt das Gerät die Angabe schon, fehlt die Voraussetzung nicht, und der Shop wählt keine Lizenz mit.
 - Vormerkung (E-186): Wählt der Kunde auf einer Produktseite einen Baustein, ohne dass ein Gerät im Warenkorb liegt, sagt ihm der Shop, dass es den Baustein nur mit einem Gerät gibt, merkt ihn vor und führt ihn zur Geräteauswahl. Bei Copilot ist sie auf Copilot+ PCs gefiltert, alle Geräte bleiben erreichbar. Kommt danach das erste Gerät in den Warenkorb, hängt der vorgemerkte Baustein an diesem Gerät, mit dessen Laufzeit und Menge, sichtbar ausgewählt und abwählbar. Das ist die zweite Ausnahme von „Nichts ist vorausgewählt“.
   - Gespeichert wird im Browser unter `sl-vormerkung-v1`, als Liste von Baustein-Schlüsseln ohne Doppel. Garantien schließen sich auch hier aus, die zuletzt gewählte Stufe gilt.
   - Solange etwas vorgemerkt ist, zeigt die Geräteauswahl eine Leiste mit dem Namen des Bausteins und „Verwerfen“.
@@ -84,6 +91,15 @@ Regeln der Seiten:
 
 ## Nicht in bausteine.json
 Keine EK-, VK- oder Faktorwerte (E-092). Keine Texte außer `name`.
+
+## Abgelöst am 04.12.2026 (E-288, E-289)
+Bisher galt unter „Regeln“:
+- „`lizenz_copilot` setzt `lizenz_m365_standard` oder `lizenz_m365_premium` voraus.“
+- „Managed Workplace setzt `lizenz_m365_premium` voraus. Wählt der Kunde Managed, wählt der Shop Premium sichtbar mit. Wählt er Premium ab, entfällt Managed, mit Hinweiszeile (bk1, Zustand 6).“
+- „Wird `lizenz_m365_premium` abgewählt und keine andere Basislizenz gewählt, entfällt `lizenz_copilot` mit Hinweiszeile, wie bei Managed Workplace (E-183).“
+- „Die mitgewählte Lizenz bleibt abwählbar, dann gilt die Hinweiszeile aus der Regel zu Managed Workplace und E-183. Gesperrt wird nichts.“
+
+Seit E-288 und E-289 ersetzt die Angabe „Lizenz vorhanden“ die gebuchte Lizenz als Voraussetzung. Ohne die Angabe gilt alles wie bisher.
 
 ## Abgelöst am 03.12.2026 (E-283)
 Bisher galt (E-103): „Empfohlen ist `garantie_2` bei 36 Monaten und `garantie_3` bei 48 Monaten, bei 24 Monaten gibt es keine Empfehlung. Die Plus-Varianten tragen keine Empfehlung.“ Auf beta stand damit bei 48 Monaten die Garantie ohne Vorabaustausch als Empfohlen oben, die mit Vorabaustausch eingeklappt unter „Weitere Optionen“. Seit E-283 ist die passende Garantie mit Vorabaustausch empfohlen, die Plus-Varianten können also das Etikett tragen.

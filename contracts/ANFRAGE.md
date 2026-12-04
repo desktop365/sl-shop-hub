@@ -18,6 +18,13 @@ Der Neu-Zweig verkauft nicht, er nimmt eine unverbindliche Anfrage entgegen. Aus
 
 Anfrage-ID-Format, SL-JJJJMMTT-XXXXXX, sechs hexadezimale Großbuchstaben, siehe DETAILS.md. Marke, Storefront, Markt und Lane gehen aus der erkannten Domain mit an Deal und Log.
 
+### 2.1 Angabe „Lizenz vorhanden“ je Gerätposition (E-288, E-289 Punkt 3)
+- **Feld:** `lizenzVorhanden` an der Gerätposition, wahr oder falsch, optional. Fehlt es, gilt falsch.
+- **Bedeutung:** Für dieses Gerät hat das Unternehmen Microsoft 365 Business Premium oder Microsoft 365 Enterprise schon. Die Angabe stammt vom Kunden.
+- **Voraussetzung:** Managed Workplace gibt es an einem Gerät nur mit der Position `lizenz_m365_premium` am selben Gerät oder mit `lizenzVorhanden: true`. Für `lizenz_copilot` genügt `lizenz_m365_standard`, `lizenz_m365_premium` oder `lizenzVorhanden: true`. Die Regeln der Wahl stehen in BAUSTEINE.md.
+- **Keine Lizenzposition:** Mit `lizenzVorhanden: true` trägt das Gerät keine Position `lizenz_m365_premium`, es entsteht keine Lizenzrate.
+- **Weitergabe:** Die Deal-Position des Geräts in HubSpot und die Mail an Sales nennen die Angabe.
+
 ## 3. HubSpot, zwei Zugänge
 - MCP im Betriebs-Cowork, für die tägliche Arbeit am CRM durch dich und die Agenten.
 - API-Token aus dem Shop, mit dem der Anfrage-Endpunkt automatisch den Deal anlegt. Das ist ein eigener Private-App-Token, getrennt vom MCP.

@@ -38,7 +38,7 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
 ### Optional
 - `category`, einer von `"geraet"`, `"zubehoer"`, `"ersatzteil"`. Fehlt, wenn die Zuordnung unsicher ist.
 - `size_inch`, `os`, `is_5g`, `without_charger`, aus dem Rohtitel.
-- `listed`, wahr für die Standardausführung: mit Netzteil, bei Laptops mit deutschem Tastaturlayout. Varianten ohne Netzteil oder mit anderem Layout sind kuratierte Dubletten, bleiben in der Datei mit `listed: false` und sind auf Anfrage erhältlich (SICHTBARKEIT.md). Der Shop listet nur `listed: true`. Fehlt das Feld, gilt der Artikel als gelistet. Beim Zubehör heißt `listed: false`: fremde Tastaturbelegung oder fremder Netzstecker. Der Shop zeigt den Artikel nicht, auch nicht als Variante (E-286).
+- `listed`, wahr für die Standardausführung: mit Netzteil, bei Laptops mit deutschem Tastaturlayout. Varianten ohne Netzteil oder mit anderem Layout sind kuratierte Dubletten, bleiben in der Datei mit `listed: false` und sind auf Anfrage erhältlich (SICHTBARKEIT.md). Der Shop listet nur `listed: true`. Fehlt das Feld, gilt der Artikel als gelistet. Beim Zubehör heißt `listed: false`: fremde Tastaturbelegung, fremder Netzstecker oder per Entscheidung nicht im Shop. Der Shop zeigt den Artikel nicht, auch nicht als Variante (E-286). Nach E-287 gehören dazu der Surface Business Pen 2 (IVD-00001), der zu keinem Gerät im Katalog passt (Punkt 7), und die Type Cover Pro 8/9 mit CH/Lux- und mit Eng/NL/PL-Belegung (8X8-00148 und 8X8-00147, Punkt 8).
 - `availability { status, stock }`, `status` in `in_stock`, `incoming`, `out_of_stock`. `stock` ist optional und öffentlich nur als weiche Stufe anzuzeigen. Ist der Status unbekannt, fehlt das Feld, der Shop zeigt dann „auf Anfrage“.
 - `display_name`, gepflegter Anzeigename.
 - `specs`, nur bei `category` `"geraet"`. Jeder Schlüssel steht nur mit sicherem Wert da:
@@ -59,7 +59,7 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
   Gepflegte Werte je MSKU gehen dem Parser vor. Angereichert wird nur in der Pipeline, nie im Browser.
 - `fits`, nur bei `category` `"zubehoer"`: Liste der Geräteschlüssel, zu denen der Artikel passt, etwa `surface-pro-11-13` (E-106). `["*"]` heißt allgemein nutzbar, etwa Mäuse, Docks, Netzteile, Hubs und die Bluetooth-Tastatur (E-286). Regeln und Schlüssel in BAUSTEINE.md.
   - **Rangfolge der Passung (8319, U11b):** Zuerst gilt `passt_zu` des Teils in `data/zubehoer-slugs.json` im Shop-Repo, mit denselben Schlüsseln wie `fits`. `fits` gilt nur, wo `passt_zu` leer ist oder der Artikel nicht in der Datei steht. Beide Listen werden nie vereinigt, sonst hebt ein pauschales `["*"]` die engere Angabe auf.
-  - **Teile in der Slug-Datei werden immer angeboten,** auch ohne `fits`. Ist `passt_zu` leer und nennt auch `fits` nichts, gibt es das Teil nur ohne Gerät. `category` und `listed` gelten weiter.
+  - **Teile in der Slug-Datei brauchen kein `fits`,** wenn `passt_zu` gefüllt ist. Ist `passt_zu` leer und nennt auch `fits` nichts, bietet der Shop das Teil nicht an, denn Zubehör gibt es nur an einem Gerät (E-287 Punkt 1). `category` und `listed` gelten weiter.
   - Ein Artikel, der nicht in der Slug-Datei steht und keine Liste `fits` hat, wird nicht angeboten.
 - `art`, nur bei `category` `"zubehoer"`: Art des Zubehörs, einer von `pen`, `tastatur`, `dock`, `maus`, `tasche`, `netzteil`, `sonstiges`. Der Shop wählt damit Titel und Nutzensatz aus dem Copy-Baukasten. Fehlt `art`, zeigt der Shop nur `display_name` ohne Nutzensatz.
 
@@ -106,6 +106,9 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 - media/geraete/kacheln.json        Bilder der Kacheln der Geräteübersicht, siehe IMAGES.md, Nachtrag Reihenseiten, Punkt 7
 
 Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099). Ebenso liegen die Zubehörtexte (`content/de/zubehoer.json`) und die Slugs (`data/zubehoer-slugs.json`) im Shop.
+
+## Abgelöst am 04.12.2026 (E-287, H1f)
+Bisher galt beim Feld `fits` (H1c): „Teile in der Slug-Datei werden immer angeboten, auch ohne `fits`. Ist `passt_zu` leer und nennt auch `fits` nichts, gibt es das Teil nur ohne Gerät.“ Zubehör ohne Gerät gibt es seit E-287 Punkt 1 nicht.
 
 ## Abgelöst am 04.12.2026 (8319, H1c)
 Bisher galt beim Feld `fits` (E-106, H1): „Fehlt die Liste, bietet der Shop den Artikel nicht an.“ Für Artikel, die nicht in `data/zubehoer-slugs.json` stehen, gilt das weiter. Für Teile in der Datei gilt die Rangfolge beim Feld `fits`.

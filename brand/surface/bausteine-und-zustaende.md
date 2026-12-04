@@ -2746,7 +2746,7 @@ Drei Kacheln oben auf `/de/geraete`, unter der H1 der Seite, über „Alle Model
 
 ## Surface Stories
 
-Die Seiten unter `/de/stories` laufen über ein eigenes Layout und nutzen die Bausteine dieser Datei (E-107, E-121). Dazu kommen nur die zwei Punkte unten. Weitere eigene Farben, Größen oder Abstände gibt es nicht.
+Die Seiten unter `/de/stories` laufen über ein eigenes Layout und nutzen die Bausteine dieser Datei (E-107, E-121). Dazu kommen nur die zwei Punkte unten und, für die Übersicht, der Abschnitt „Stories-Magazin“ (E-291). Weitere eigene Farben, Größen oder Abstände gibt es nicht.
 
 ### Lagune-Leiste (Stories-Layout, nur Stories-Seiten)
 4 px hohe Leiste über dem Kopf, gefüllt mit `--gradient-lagune`.
@@ -2759,6 +2759,77 @@ Nur auf den Stories-Seiten, über deren eigenes Layout. Der Kopf des Shops bleib
 Fließtext eines Beitrags in 18/30.
 
 Tokens: `--sf-text-long` (1.125rem, 18 px) und `--sf-leading-long` (1.667, 30 px bei 18 px), beide in `sf-bruecke.css`. Alle übrigen Größen der Stories-Seiten laufen über die vorhandenen `--sf-text-*`, neue Stufen gibt es nicht.
+
+## Stories-Magazin (Übersicht `/de/stories`, E-291, E-292)
+
+Grundlage ist die Bauvorgabe Stories-Magazin v1 von Claude Design vom 03.12.2026, gewählt am Bild (E-226). Maße stammen nur aus ihr, die SEO-Vorgaben aus der FREIGABE von CC-SEO zu S-M1 (8037). Die vier Kategorieseiten und die Artikel bleiben, wie sie sind. Kopf und Menüzeile bleiben (E-227), die Lagune-Leiste bleibt.
+
+### Aufbau
+
+| Nr | Abschnitt | Kennung | Baustein aus dem Shop | Neu daran |
+|---|---|---|---|---|
+| 1 | Titel | | `.sl-hf.on-media` mit `.eyebrow`, `.display`, `.lead`, `.sl-hf-cta`, `.sl-sprung` | Bild statt Film, Logo oben links, Schleier von oben, Autorenzeile |
+| 2 | Leitsatz | | Fläche `surface-brand` wie `.sl-rateband` | ein Satz |
+| 3 | Real Life Stories | `#real-life` | `.railhead`, `a.sl-ucard.on-media`, `.pill.warm`, `.lnk` | Mosaik |
+| 4 | Surface Expert Talk | `#expert-talk` | `.band-deep`, `.eyebrow`, `.h1`, `.btn.secondary.on-dark` | geteiltes Band, Bild randlos |
+| 5 | Lifestyle | `#lifestyle` | `.railhead`, `ul.bahn.sl-uc`, `a.sl-ucard` | nichts |
+| 6 | Bilderwand | `#bilderwand` | `.band-sand`, `.railhead`, `.lnk` | Mosaik aus Quadraten |
+| 7 | Alle Stories | `#alle` | `.railhead`, `ul.famswitch.sl-reiter`, `.btn.secondary` | Karte mit Bild 3:2 |
+| 8 | Abschluss | | wie heute, danach `.ftr-band` und Fuß (E-269) | nichts |
+
+Entfallen in der Übersicht: Seitenkopf nach V19 mit Pillen, Raster der Liste, Zitat-Band.
+
+### Titel
+- Die `h1` ist das Logo, `alt` wie heute. Der Kurztitel der Titelstory ist `h2` im Aussehen `.display`. Dachzeile, Leitzeile und Autorenzeile sind keine Überschrift.
+- Höhe aus `.sl-hf`: 732 bei 1280 mal 900, 600 bei 1024 mal 768, 820 bei 768 mal 1024, 660 bei 390 mal 844.
+- Logo 477 mal 72 ab 768, darunter volle Breite.
+- Titel `.display` 72/76 bei 1280, 64 bei 1024, 44/48 bei 768 und darunter.
+- Hinter dem Logo der Schleier von oben: `--sf-abdunklung-kopf`, Höhe `--sf-abdunklung-kopf-h`, an der Oberkante, ohne Klickfläche. Die Abdunklung unten kommt aus `.sl-hf`. Erprobt ist der Schleier von oben erst an einem Bild, an einem hellen Bild nicht.
+- Die Unterzeile ist kurz, höchstens rund 110 Zeichen.
+- „Story lesen“ ist der einzige Hauptknopf im ersten Bild, daneben „Alle Stories“ als Zweitknopf zu `#alle`.
+- Das Titelbild ist ein `img` in `picture`, mit Vorrang geladen, `sizes="100vw"`, feste Maße. Zuschnitt je Breite über den Brennpunkt des Bildes: unter 768 3:5, von 768 bis 1023 1:1, ab 1024 7:4. Alle Bilder darunter laden verzögert.
+- Die Titelstory ist die gekennzeichnete, sonst die neueste. Sie steht nicht noch einmal in ihrer Rubrik.
+
+### Sprungkacheln
+- `nav.sl-sprung` im Titel, je Rubrik und für „Alle Stories“ eine Kachel, unter 1024 seitlich zu schieben wie auf der Startseite.
+- Echte Links auf die Kennungen oben, ohne Parameter, ohne eigenen Zustand, sie gehen ohne Skript.
+
+### Leitsatz
+Ein Satz auf `surface-brand`, Gewicht 300, Schrift `ink`, 24/32, ab 768 28/36, 84 hoch bei 1280. Er steht genau einmal auf der Seite.
+
+### Rubriken
+- Jede Rubrik hat eine `h2`, darüber ein kurzer Strich in `--marker`, `--sf-space-6` breit (32 px), `--border-rule` hoch, `--space-3` Abstand.
+- **Real Life Stories:** Kopf mit Wegweiser „Alle Stories ansehen“ zu `#alle`. Jede Kachel ist ein einziger Link, unten auf dem Bild die Kategorie als warme Pille, der Titel in Gewicht 300 (groß 44, klein 24), bei der großen Kachel der Vorspann, Wegweiser „Story lesen“. Schleier und Schriftschatten wie `.sl-ucard`.
+
+| Breite | Große Kachel | Kleine Kacheln |
+|---|---|---|
+| 1280 | 663 mal 616, links, über zwei Zeilen | je 473 mal 296, rechts übereinander |
+| 1024 | 528 mal 495 | je 377 mal 236 |
+| 768 | 689 mal 430, volle Breite | je 332 mal 332, nebeneinander |
+| 390 | 350 mal 438 | je 350 mal 438, untereinander |
+
+- Mit zwei Stories zwei gleich große Kacheln nebeneinander, mit einer eine Kachel in voller Breite, 16:10.
+- **Surface Expert Talk:** Band in `surface-deep` ohne Innenabstand. Ab 1024 zwei gleiche Hälften, links das Bild randlos, mindestens 600 hoch, rechts Dachzeile in `on-deep-accent` (als `h2` im Aussehen der Dachzeile), Zitat als `blockquote.h1`, Name mit Rolle, Knopf. Darunter gestapelt, Bild 4:3 oben. **Hier sprechen nur echte Menschen, nie die erfundenen Figuren (E-292).** Zum Start gibt es kein Gespräch, der Abschnitt entfällt.
+- **Lifestyle:** Kacheln 4:5 im Baustein `ul.bahn.sl-uc` ohne Änderung: 272 mal 340 bei 1280, 214 mal 268 bei 1024, unter 1024 eine Bahn zum Schieben, 280 mal 350 bei 390. Mit weniger als vier Stories behalten die Kacheln ihre Breite, die Zeile bleibt links.
+- Titel in Mosaik und Lifestyle sind keine Überschriften.
+
+### Bilderwand
+- Fläche Sand, Kopf mit `h2` und Wegweiser zum eigenen Konto bei Instagram.
+- Neun Quadrate: sechs Spalten ab 768, darunter drei, Lücke 8. Das erste Bild belegt zwei mal zwei Felder. Kleines Feld 187 bei 1280, 148 bei 1024, 108 bei 768, 111 bei 390.
+- Jedes Bild ist ein Link zum Beitrag. `alt` aus dem Beitragstext, fehlt er, heißt der Link „Beitrag auf Instagram ansehen“. Bei Zeiger wächst das Bild leicht (1,03, `--sf-dur-slow`, `--sf-ease-out`), bei reduzierter Bewegung nicht.
+- Die Beiträge holt der Server, die Bilder liefert der Shop selbst, kein Widget und kein fremdes Skript (E-291 Punkt 5). Regeln der Bildroute in `contracts/ROUTEN-UND-SEO.md`.
+
+### Alle Stories
+`h2`, darunter die Reiter Alle, Praxis, Geräte, Modern Workplace, Einblicke als Links auf die Adressen von heute. Karten in drei Spalten ab 768, darunter eine: Bild 3:2, Etikett und Datum, Titel 24/32 als `h3`, Vorspann. Darunter „Mehr Stories laden“ als Zweitknopf.
+
+### Leere Rubrik
+**Hat eine Rubrik keinen Inhalt, entfallen Abschnitt, Kennung und Sprungkachel gemeinsam.** Kein Sprung ins Leere, kein Platzhalter, kein Ladebalken. Das gilt auch für die Bilderwand bei weniger als neun Bildern oder ohne Stand von Instagram, die Seite antwortet normal.
+
+### Apricot
+Nur an vier Stellen: Hauptknopf im Titel, Kategorie als warme Pille, kurzer Strich über den Rubriken, Dachzeile des Expert Talk. Pille und Strich sind eine Ausnahme für diese Seite (E-291, DESIGN.md).
+
+### Text
+„Real Life Stories“ bleibt als Name. Dass die Figuren erfunden sind, steht in der Fußnote des Blogs, als Text im HTML. Keine Auszeichnung als Bewertung oder Kundenstimme (E-291 Punkt 6).
 
 ## Sammelzeilen
 

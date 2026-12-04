@@ -87,14 +87,15 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 | Strukturierte Daten | BreadcrumbList, kein Product, keine Rate | BreadcrumbList. Product wie bei den Modellseiten (Abschnitt 9, E-230) nur auf indexierbaren Seiten mit sichtbarer Rate |
 | Texte | `uebersicht` in `content/de/zubehoer.json` | `teile.{slug}` dort |
 
-- **Welche Teile eine Seite haben:** Jedes Teil in `data/zubehoer-slugs.json` hat eine Seite. Dazu gehören Texte in `content/de/zubehoer.json` und ein Artikel in `products.json` mit `category` `"zubehoer"` und nicht `listed: false` (DATA-CONTRACT.md). `fits` ist keine Bedingung. Fremde Tastaturbelegungen und fremde Netzstecker bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
+- **Welche Teile eine Seite haben:** Jedes Teil in `data/zubehoer-slugs.json` hat eine Seite. Dazu gehören Texte in `content/de/zubehoer.json` und ein Artikel in `products.json` mit `category` `"zubehoer"` und nicht `listed: false` (DATA-CONTRACT.md). `fits` allein ist keine Bedingung, das Teil braucht aber eine Passung aus `passt_zu` oder `fits` (DATA-CONTRACT.md), denn Zubehör gibt es nur an einem Gerät (E-287 Punkt 1). Ein Teil ohne jede Passung hat keine Seite, seine Adresse zählt wie die eines Teils, das aus dem Angebot gefallen ist. Fremde Tastaturbelegungen und fremde Netzstecker bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
 - **Farben eines Modells:** Jede Farbe hat ihre eigene Adresse, für die Suche zählt je Modell eine. Die Kanonik aller Farben zeigt auf die Hauptfarbe, die Hauptfarbe auf sich selbst, und nur sie steht in der Sitemap. Die weiteren Farben sind deshalb nicht `noindex`. Modell, Farbe und Rang der Farben stehen fest in `data/zubehoer-slugs.json`, nie aus Rate oder Bestand berechnet. Fällt die Hauptfarbe aus dem Angebot, rückt die nächste angebotene Farbe nach. Eine Kanonik zeigt nie auf eine Adresse, die weiterleitet.
 - **Dünne Seiten:** Eine Detailseite ohne technische Angabe außer „Treiber und Firmware“ ist `noindex, follow`, ohne Kanonik und nicht in der Sitemap. Das gilt für die ganze Farbgruppe des Modells. Maßgeblich ist das wirksame `technik`, aus `zubehoer.json` (DATA-CONTRACT.md), sonst aus den Texten. Der Shop berechnet das, mit belegten Angaben wird die Seite von selbst indexierbar. Dünne Seiten bleiben erreichbar und von der Übersicht verlinkt.
 - **„Passt zu“:** Ist `passt_zu` des Teils in `data/zubehoer-slugs.json` leer, steht die Seite ohne den Abschnitt „Passt zu“ (8319, U11b). Die Rangfolge von `passt_zu` und `fits` steht in DATA-CONTRACT.md.
 - **Unbekannter oder nie veröffentlichter Slug:** 404.
 - **Teil fällt aus dem Angebot:** Erfüllt ein Teil mit veröffentlichter Detailseite die Bedingungen oben nicht mehr, leitet seine Adresse dauerhaft, mit 301 oder 308, auf die Übersicht `/de/zubehoer`, nie 404, und fällt aus der Sitemap (Abschnitt 8). Sein Eintrag in `data/zubehoer-slugs.json` bleibt stehen, damit der Shop die Adresse weiter kennt.
 - **Product-Block:** Nur auf indexierbaren Seiten mit sichtbarer Rate, ohne Rate kein `Product`. `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite bei 48 Monaten, „ab … netto im Monat“ (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Der Block ist abschaltbar wie bei den Modellseiten. Auf den Zubehörseiten gibt es kein `FAQPage`, auch nicht bei Teilen mit Fragen.
-- **Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7). „Hinzufügen“ erzeugt keine eigene Adresse.
+- **Warenkorb:** Zubehör kommt nur zu einem Gerät in den Warenkorb, mit dessen Laufzeit (E-287 Punkt 1). „Hinzufügen“ erzeugt keine eigene Adresse.
+- **Ohne passendes Gerät im Warenkorb (E-287 Punkt 2):** Ein Knopf führt zur Wahl eines passenden Geräts, bei einem Modell oder nach der Wahl aus mehreren in dessen Konfigurator mit `?dazu={msku}`, bei Teilen für alle Geräte auf `/de/geraete`. Der Weg zum Gerät steht im ersten HTML und geht ohne Skript. Der Konfigurator bleibt `noindex, follow` ohne Kanonik, die Adresse mit Parameter steht nie in der Sitemap. Regeln der Vorwahl in BAUSTEINE.md.
 - **Verweise:** Die Teaser in den sandfarbenen Bereichen („Passt dazu“, Zubehör-Abschnitt der Reihenseiten) zeigen auf die Detailseite, sobald sie live ist (Regel 4.5).
 
 **Brotkrumen:** Start › Geräte › Reihe › Modell. Die Reihenseite endet bei der Reihe, die Modellseite führt über ihre Reihenseite. Bis die Reihenseiten live sind, entfällt die Stufe Reihe, nach Regel 4.5 verlinkt keine Brotkrume eine Adresse, die es noch nicht gibt oder die weiterleitet.
@@ -119,7 +120,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 1. **Eine veröffentlichte Adresse ändert sich nie ohne 301** und einen Eintrag in der Weiterleitungsliste (Abschnitt 8). Veröffentlicht ist eine Adresse, sobald sie auf `surface.love` erreichbar ist.
 2. **Slugs kommen aus den Daten.** Modellseiten aus `modelle.json`, Produktseiten aus `seiten` in `bausteine.json`, Zubehör aus `data/zubehoer-slugs.json` im Shop-Repo, Stories aus Sanity. Jede Änderung eines Slugs dort ist eine Adressänderung und braucht Regel 4.1.
 3. **Form:** Kleinbuchstaben, Ziffern und Bindestrich, höchstens 96 Zeichen, Umlaute als ae, oe, ue und ss.
-4. **Parameter tragen Zustand, nie eigenen Inhalt.** Bekannt sind `reihe`, `m`, `pos` und, mit F-43, `v`. Eine Seite mit Parametern kanonisiert auf die Adresse ohne Parameter oder ist noindex.
+4. **Parameter tragen Zustand, nie eigenen Inhalt.** Bekannt sind `reihe`, `m`, `pos`, mit F-43 `v` und, mit den Zubehörseiten, `dazu` am Konfigurator. Eine Seite mit Parametern kanonisiert auf die Adresse ohne Parameter oder ist noindex.
 5. **Interne Links zeigen nie auf eine Adresse, die weiterleitet.** Navigation, Kopf, Fuß und Stories verlinken das Ziel selbst.
 6. **Eine neue Seite steht hier, bevor sie gebaut wird** (E-180). Der Shop-PR nennt den Abschnitt dieses Vertrags.
 
@@ -153,6 +154,7 @@ Fertig gestellt am 27.11.2026 nach dem Vertragstext von CC-SEO (SEO05, 8138). Gr
 - **410** steht nur bei den benannten Altmustern in der Tabelle, mit Grund in der Zeile. Jede andere unbekannte Adresse bleibt 404.
 - Eine pauschale Weiterleitung ist in der Spalte „Art“ markiert.
 - **Bildroute für Vorschaubilder:** `/og/…` ist keine Seitenadresse und fällt nicht unter diese Liste. Eine veraltete Kennung leitet dort mit 302 und kurzer Zwischenspeicherung auf das aktuelle Bild, ohne Karte antwortet sie mit 404 (SEO15, 8177).
+- **Bildroute der Instagram-Bilderwand:** Die Bilder der Bilderwand auf `/de/stories` liefert eine eigene Bildroute des Shops in passenden Größen. Sie ist keine Seitenadresse, fällt nicht unter diese Liste und steht nicht in der Sitemap, eine Bild-Sitemap gibt es nicht. Jede Antwort trägt `X-Robots-Tag: noindex`. Die Bilder laufen nicht über `/_next/image`, und `proxy.ts` leitet die Route nicht auf `/de/…` um (E-291 Punkt 5, CC-SEO 16227442 an 8037, Punkt 7.4). Der Pfad ist noch nicht festgelegt und wird mit dem Bau (U12) hier nachgetragen.
 
 | Quelle | Ziel | Code | Art | Ort |
 |---|---|---|---|---|
@@ -271,6 +273,9 @@ Abgleich gegen Shop-`main` `0786e2e` und die Live-Seiten. Behoben werden sie mit
 - Änderungen nur per Hub-PR mit Eintrag im CHANGELOG.
 - Neue Seiten, Slugs und Weiterleitungen kommen vor dem Bau hierher (Regel 4.6).
 - Der Master gleicht den Vertrag nach jedem Release mit neuen Adressen gegen die Live-Sitemap ab.
+
+## Abgelöst am 04.12.2026 (E-287, H1f)
+Bisher galt im Abschnitt „Zubehörseiten“ (H1, H1c): „`fits` ist keine Bedingung.“ ohne Forderung nach einer Passung, und „**Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7).“
 
 ## Abgelöst am 04.12.2026 (8319, H1e)
 Bisher galt (H1 bis H1d):

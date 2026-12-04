@@ -1,6 +1,6 @@
 # Routen und SEO (surface.love)
 
-Fassung 2, Stand 28.11.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254) und die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
+Fassung 2, Stand 04.12.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254), die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183), H1 Route Zubehör (8319, E-286) und die Textquelle der Seite Managed Workplace (8320). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, E-286, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
 Fassung 1 vom 25.11.2026, W3 (8097), abgeglichen gegen Shop-`main` `0786e2e`, den Zweig `s17-warenkorb` und `https://surface.love/sitemap.xml` (26 Adressen) am 25.11.2026.
 
 ## 0. Geltung
@@ -43,6 +43,8 @@ Jede öffentliche Adresse trägt die Sprache als erstes Segment. Aktiv ist nur `
 | `/de/device-as-a-service` | Zielseite „Device as a Service“, geplant (E-228, E-234) | ja | selbst | ja | |
 | `/de/lizenzen/{slug}`, `/de/leistungen/{slug}` | Produktseiten der Bausteine, Abschnitt 3 | ja | selbst | ja | `slug` in `seiten` von `bausteine.json` |
 | `/de/lizenzen`, `/de/leistungen` | noch keine Seite (Stufe 2) | 404 | keine | nein | |
+| `/de/zubehoer` | Zubehör-Übersicht, geplant (E-286). Werte im Abschnitt „Zubehörseiten“ unten | ja | selbst | ja | |
+| `/de/zubehoer/{slug}` | Zubehör-Detailseite, geplant (E-286). Werte wie oben | ja | selbst | ja | `data/zubehoer-slugs.json` im Shop-Repo |
 | `/de/bausteine` | Bausteintafel, nur intern | nein, nofollow | keine | nein | |
 | `/de/api/…` | Schnittstellen | nein | keine | nein | |
 | jeder andere Pfad unter `/de/` | Fehlerseite | 404 | keine | nein | |
@@ -73,6 +75,25 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 
 **Zielseite „Device as a Service“ (E-228, E-234).** Sie liegt unter `/de/device-as-a-service`. Die Adresse ist endgültig und wird nach der Veröffentlichung nicht umbenannt. Eine indexierte Seite mit Kanonik auf sich selbst und Eintrag in der Sitemap. Sie nennt „Surface as a Service“ deutlich, im Titel oder in der H1 und im Text, und wirbt mit Monatsraten, nie mit Kaufpreisen. Bis die Seite live ist, leitet `surface-service.com` nicht weiter. Offen sind der Wortlaut (Auftrag an CC-Marketing beim Bau) und das Aussehen (nach E-233 mit dem Gesamtentwurf v2), nicht die Adresse.
 
+**Zubehörseiten (E-286).** Übersicht `/de/zubehoer`, Detailseite je Teil `/de/zubehoer/{slug}`. Beide Adressen sind geplant und gelten als veröffentlicht, sobald sie auf `surface.love` erreichbar sind (Regel 4.1).
+
+| Feld | Übersicht | Detailseite |
+|---|---|---|
+| Index | ja | ja |
+| Kanonik | auf sich selbst | auf sich selbst, auch bei Teilen, die sich nur in der Farbe unterscheiden |
+| Sitemap | ja, sobald live | ja, sobald live, je Teil eine Adresse |
+| Slug | fest | je MSKU einmal festgelegt in `data/zubehoer-slugs.json` im Shop-Repo, Form nach Regel 4.3, nie aus dem Feedtitel (Regel 4.1) |
+| Brotkrume | Start › Zubehör | Start › Zubehör › {Teil} |
+| Strukturierte Daten | BreadcrumbList, kein Product, keine Rate | BreadcrumbList, dazu Product wie bei den Modellseiten (Abschnitt 9, E-230) |
+| Texte | `uebersicht` in `content/de/zubehoer.json` | `teile.{slug}` dort |
+
+- **Welche Teile eine Seite haben:** Das Teil steht in `data/zubehoer-slugs.json`, hat Texte in `content/de/zubehoer.json`, und sein Artikel in `products.json` trägt `category` `"zubehoer"`, `fits` und nicht `listed: false` (DATA-CONTRACT.md). Fremde Tastaturbelegungen, fremde Netzstecker und Zubehör ohne passendes Gerät bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
+- **Unbekannter oder nie veröffentlichter Slug:** 404.
+- **Teil fällt aus dem Angebot:** Für eine schon veröffentlichte Detailseite gilt Regel 4.1, sie verschwindet nicht ohne Eintrag in Abschnitt 8. Das Ziel ist noch nicht entschieden und wird vor dem ersten Fall hier eingetragen.
+- **Product-Block:** `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rate_from.net` des Artikels (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Ohne Rate kein `AggregateOffer`. Der Block ist abschaltbar wie bei den Modellseiten. Weitere Typen, auch FAQPage für die Fragen eines Teils, sind nicht festgelegt.
+- **Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7). „Hinzufügen“ erzeugt keine eigene Adresse.
+- **Verweise:** Die Teaser in den sandfarbenen Bereichen („Passt dazu“, Zubehör-Abschnitt der Reihenseiten) zeigen auf die Detailseite, sobald sie live ist (Regel 4.5).
+
 **Brotkrumen:** Start › Geräte › Reihe › Modell. Die Reihenseite endet bei der Reihe, die Modellseite führt über ihre Reihenseite. Bis die Reihenseiten live sind, entfällt die Stufe Reihe, nach Regel 4.5 verlinkt keine Brotkrume eine Adresse, die es noch nicht gibt oder die weiterleitet.
 
 ## 3. Produktseiten der Bausteine (W6, 8100)
@@ -88,12 +109,12 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 
 - **Lizenzen und Leistungen:** `/de/lizenzen` trägt die drei Microsoft-Lizenzen. `/de/leistungen` trägt unsere eigenen Leistungen, also Managed Workplace und die erweiterte Garantie.
 - **Slug:** Er steht im Feld `slug` im Block `seiten` von `bausteine.json` (BAUSTEINE.md, Abschnitt „Produktseiten“) und muss genau dem Pfad oben entsprechen. Mit dieser Fassung ist der Slug keine Vorlage mehr. Sobald die Seite auf `surface.love` steht, gilt Regel 4.1.
-- **Übersichten:** `/de/lizenzen` und `/de/leistungen` haben in Stufe 1 keine eigene Seite. Sie antworten mit 404 und werden nicht verlinkt. Die Brotkrumen einer Produktseite führen von der Startseite direkt zur Seite. Die Übersichten kommen mit Stufe 2 (Zubehör) und werden vorher hier eingetragen.
+- **Übersichten:** `/de/lizenzen` und `/de/leistungen` haben in Stufe 1 keine eigene Seite. Sie antworten mit 404 und werden nicht verlinkt. Die Brotkrumen einer Produktseite führen von der Startseite direkt zur Seite. Die Übersichten kommen mit Stufe 2 und werden vorher hier eingetragen. Die Zubehör-Übersicht `/de/zubehoer` (E-286, Abschnitt 2) bringt sie noch nicht mit.
 - Die Vormerkung (E-186) liegt im Browser (`sl-vormerkung-v1`) und erzeugt keine eigene Adresse. Danach geht es auf `/de/geraete` weiter.
 
 ## 4. Grundregeln für Adressen
 1. **Eine veröffentlichte Adresse ändert sich nie ohne 301** und einen Eintrag in der Weiterleitungsliste (Abschnitt 8). Veröffentlicht ist eine Adresse, sobald sie auf `surface.love` erreichbar ist.
-2. **Slugs kommen aus den Daten.** Modellseiten aus `modelle.json`, Produktseiten aus `seiten` in `bausteine.json`, Stories aus Sanity. Jede Änderung eines Slugs dort ist eine Adressänderung und braucht Regel 4.1.
+2. **Slugs kommen aus den Daten.** Modellseiten aus `modelle.json`, Produktseiten aus `seiten` in `bausteine.json`, Zubehör aus `data/zubehoer-slugs.json` im Shop-Repo, Stories aus Sanity. Jede Änderung eines Slugs dort ist eine Adressänderung und braucht Regel 4.1.
 3. **Form:** Kleinbuchstaben, Ziffern und Bindestrich, höchstens 96 Zeichen, Umlaute als ae, oe, ue und ss.
 4. **Parameter tragen Zustand, nie eigenen Inhalt.** Bekannt sind `reihe`, `m`, `pos` und, mit F-43, `v`. Eine Seite mit Parametern kanonisiert auf die Adresse ohne Parameter oder ist noindex.
 5. **Interne Links zeigen nie auf eine Adresse, die weiterleitet.** Navigation, Kopf, Fuß und Stories verlinken das Ziel selbst.
@@ -111,7 +132,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 - **Drin:** alle Adressen mit „Sitemap: ja“ aus den Abschnitten 2 und 3.
 - **Nicht drin:** alle noindex-Seiten, Adressen mit Parametern, `/de/api/…`, `/de/bausteine`, Weiterleitungen und Fehlerseiten.
 - **Stand 25.11.2026:** 26 Adressen. Startseite, Geräteübersicht, 15 Modellseiten, Stories-Übersicht, 4 Kategorien, 4 Rechtstexte.
-- **Zuwachs:** 5 Produktseiten mit W6, die Beiträge der Stories mit E-167, Punkt 5, 2 Reihenseiten mit E-217, eine dritte mit E-254 nach dem Abschnitt „Reihenseite Surface Laptop Ultra“. `lastmod` der Reihenseite kommt aus `content/de/reihen/{reihe}.json`.
+- **Zuwachs:** 5 Produktseiten mit W6, die Beiträge der Stories mit E-167, Punkt 5, 2 Reihenseiten mit E-217, eine dritte mit E-254 nach dem Abschnitt „Reihenseite Surface Laptop Ultra“. `lastmod` der Reihenseite kommt aus `content/de/reihen/{reihe}.json`. Mit dem Zubehör (E-286) kommen die Übersicht und je Detailseite eine Adresse dazu, ihr `lastmod` kommt aus `content/de/zubehoer.json`.
 - `lastmod` nennt die letzte inhaltliche Änderung der Seite, nicht den Zeitpunkt des Abrufs. `changefreq` und `priority` sind erlaubt, Suchmaschinen werten sie kaum.
 
 ## 7. robots.txt
@@ -148,8 +169,8 @@ Fertig gestellt am 27.11.2026 nach dem Vertragstext von CC-SEO (SEO05, 8138). Gr
 | `/de/konfigurator/{reihe-generation}` | die Reihenseite: `surface-pro…` auf `/de/geraete/surface-pro`, `surface-laptop…` auf `/de/geraete/surface-laptop`. Bis die Reihenseiten live sind, `/de/geraete` | 301 | Muster | Shop, `proxy.ts` |
 | `/de/ausstattung` ohne Parameter | `/de/geraete` | 308 | einzeln | Shop, Seite `ausstattung` |
 | `/{kultur}/{markt}/` und `/{kultur}/` | `/de` | 301 | pauschal auf die Startseite | Shop, `proxy.ts` |
-| Zubehör: `…/{boutique/accessoires, shop/zubehoer, store/accessories, winkel/accessoires, butik/tilbehoer, tienda/accesorios}/…`, auch Filter und Detailseiten | `/de/geraete` | 301 | pauschal, gilt nur bis zum Bau von W8. Danach zeigen die Regeln auf die Zubehörseiten (E-215) | Shop, `proxy.ts` |
-| Zubehör unter der alten Produktliste: `…/{shop/produkte, store/products, shop/geraete, store/devices, boutique/appareils}/…/{name}`, wenn der Name kein Gerät ist | `/de/geraete` | 301 | pauschal, gilt nur bis zum Bau von W8. Danach zeigen die Regeln auf die Zubehörseiten (E-215) | Shop, `proxy.ts` |
+| Zubehör: `…/{boutique/accessoires, shop/zubehoer, store/accessories, winkel/accessoires, butik/tilbehoer, tienda/accesorios}/…`, auch Filter und Detailseiten | `/de/zubehoer`, bis die Seite live ist `/de/geraete` | 301 | pauschal auf die Übersicht (E-215, E-286) | Shop, `proxy.ts` |
+| Zubehör unter der alten Produktliste: `…/{shop/produkte, store/products, shop/geraete, store/devices, boutique/appareils}/…/{name}`, wenn der Name kein Gerät ist | `/de/zubehoer`, bis die Seite live ist `/de/geraete` | 301 | pauschal auf die Übersicht (E-215, E-286) | Shop, `proxy.ts` |
 | Gerät Surface Pro: Name `surface_pro{zahl}` oder `surface_pro_x` | `/de/geraete/surface-pro`, bis dahin `/de/geraete` | 301 | Muster | Shop, `proxy.ts` |
 | Gerät Surface Laptop: Name `surface_laptop…` | `/de/geraete/surface-laptop`, bis dahin `/de/geraete` | 301 | Muster | Shop, `proxy.ts` |
 | Gerät ohne Angebot: `surface_go…`, `surface_studio…`, `surface_book…`, `surface_duo…` | `/de/geraete` | 301 | pauschal | Shop, `proxy.ts` |
@@ -207,10 +228,15 @@ Die Liste ist damit fertig. Die Zeilen der Fassung 1 mit „seit“ stehen in de
 | Geräteübersicht | `content/de/devices.json`, `modelle.uebersicht.title` | eigener Schlüssel in `devices.json` |
 | Reihenseite | `meta.titel` in `content/de/reihen/{reihe}.json` | `meta.beschreibung` dort |
 | Modellseite | `meta.titel` in `content/de/modelle/{key}.json`, fehlt er, `title` aus `modelle.json` | `meta.beschreibung` dort, fehlt sie, die Einleitung ohne Fußnoten, gekürzt auf 155 Zeichen am Wortende |
-| Produktseite | `meta.titel` in `content/de/bausteine/{seite}.json` | `meta.beschreibung` dort |
+| Produktseite, außer Managed Workplace | `meta.titel` in `content/de/bausteine/{seite}.json` | `meta.beschreibung` dort |
+| Produktseite Managed Workplace (`managed`) | `meta.titel` in `content/de/leistungen/managed-workplace.json`, siehe „Textquelle“ unten | `meta.beschreibung` dort |
+| Zubehör-Übersicht | `uebersicht.meta.titel` in `content/de/zubehoer.json` | `uebersicht.meta.beschreibung` dort |
+| Zubehör-Detailseite | `teile.{slug}.meta.titel` in `content/de/zubehoer.json` | `teile.{slug}.meta.beschreibung` dort |
 | Stories, Kategorie, Beitrag | Sanity, Felder der Seite | Sanity |
 | Rechtstexte, Impressum | Titel des Texts | eigener Schlüssel in `content/de/recht.json` |
 | noindex-Seiten | Schlüssel der Seite | keine Pflicht |
+
+**Textquelle der Seite Managed Workplace (8320).** `content/de/leistungen/managed-workplace.json` ist die eine Textquelle der Seite `/de/leistungen/managed-workplace`, auch für Überschriften, FAQ und den Namen „Managed Workplace“. Sie gilt, sobald der Umbau der Seite live ist, bis dahin liest die Seite `content/de/bausteine/managed.json`. Adresse, Slug aus `seiten` in `bausteine.json`, Index, Kanonik und Sitemap bleiben unverändert (Abschnitt 3).
 
 **Strukturierte Daten, Product-Block der Modellseiten (E-230):**
 - `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rateFrom.net` des Shops. Nie ein anderes Minimum, nie von Hand gesetzt (E-029, E-030, E-099). Dazu eine `UnitPriceSpecification` mit Monat und Laufzeit.

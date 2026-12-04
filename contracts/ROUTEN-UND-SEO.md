@@ -89,7 +89,7 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 
 - **Welche Teile eine Seite haben:** Das Teil steht in `data/zubehoer-slugs.json`, hat Texte in `content/de/zubehoer.json`, und sein Artikel in `products.json` trägt `category` `"zubehoer"`, `fits` und nicht `listed: false` (DATA-CONTRACT.md). Fremde Tastaturbelegungen, fremde Netzstecker und Zubehör ohne passendes Gerät bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
 - **Unbekannter oder nie veröffentlichter Slug:** 404.
-- **Teil fällt aus dem Angebot:** Für eine schon veröffentlichte Detailseite gilt Regel 4.1, sie verschwindet nicht ohne Eintrag in Abschnitt 8. Das Ziel ist noch nicht entschieden und wird vor dem ersten Fall hier eingetragen.
+- **Teil fällt aus dem Angebot:** Erfüllt ein Teil mit veröffentlichter Detailseite die Bedingungen oben nicht mehr, leitet seine Adresse mit 301 auf die Übersicht `/de/zubehoer`, nie 404, und fällt aus der Sitemap (Abschnitt 8). Sein Eintrag in `data/zubehoer-slugs.json` bleibt stehen, damit der Shop die Adresse weiter kennt.
 - **Product-Block:** `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rate_from.net` des Artikels (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Ohne Rate kein `AggregateOffer`. Der Block ist abschaltbar wie bei den Modellseiten. Weitere Typen, auch FAQPage für die Fragen eines Teils, sind nicht festgelegt.
 - **Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7). „Hinzufügen“ erzeugt keine eigene Adresse.
 - **Verweise:** Die Teaser in den sandfarbenen Bereichen („Passt dazu“, Zubehör-Abschnitt der Reihenseiten) zeigen auf die Detailseite, sobald sie live ist (Regel 4.5).
@@ -166,6 +166,7 @@ Fertig gestellt am 27.11.2026 nach dem Vertragstext von CC-SEO (SEO05, 8138). Gr
 | `/de/katalog` | `/de/geraete` | 308 | einzeln | Shop, `proxy.ts` |
 | `/de/konfigurator` | `/de/geraete` | 301 | einzeln | Shop, `proxy.ts` |
 | `/de/geraete/{reihe}`, wenn die Reihe kein aktuelles Modell mehr hat oder ihre Texte fehlen (MODELLE.md, Reihen) | `/de/geraete` | 301 | Muster. Die Seite fällt aus der Sitemap, kein 404 (SL SEO 16177375) | Shop, Route der Reihenseite |
+| `/de/zubehoer/{slug}` eines veröffentlichten Teils, das aus dem Angebot gefallen ist (Abschnitt 2, Zubehörseiten) | `/de/zubehoer` | 301 | Muster. Die Seite fällt aus der Sitemap, kein 404 (8319) | Shop, Route der Zubehörseite |
 | `/de/konfigurator/{reihe-generation}` | die Reihenseite: `surface-pro…` auf `/de/geraete/surface-pro`, `surface-laptop…` auf `/de/geraete/surface-laptop`. Bis die Reihenseiten live sind, `/de/geraete` | 301 | Muster | Shop, `proxy.ts` |
 | `/de/ausstattung` ohne Parameter | `/de/geraete` | 308 | einzeln | Shop, Seite `ausstattung` |
 | `/{kultur}/{markt}/` und `/{kultur}/` | `/de` | 301 | pauschal auf die Startseite | Shop, `proxy.ts` |

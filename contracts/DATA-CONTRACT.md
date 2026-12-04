@@ -1,6 +1,6 @@
 # Datenvertrag products.json
 
-Stand 28.11.2026, angeglichen nach B2 (Board 7875) und P08, Begleitdateien der Reihenseiten nach E-217, E-238 (R1b, 8163) und E-244 (R8, 8170). Erzeugt von der Preis-Pipeline, Herkunft und Ausgabe in contracts/PRICING.md. Kanonischer Dateiname im Bucket: products.json, siehe INFRA.md. Beispiel zum Bauen: data/products.sample.json, die Raten darin sind erfunden.
+Stand 04.12.2026, angeglichen nach B2 (Board 7875) und P08, Begleitdateien der Reihenseiten nach E-217, E-238 (R1b, 8163) und E-244 (R8, 8170), Zubehör nach E-286 (H1, 8319). Erzeugt von der Preis-Pipeline, Herkunft und Ausgabe in contracts/PRICING.md. Kanonischer Dateiname im Bucket: products.json, siehe INFRA.md. Beispiel zum Bauen: data/products.sample.json, die Raten darin sind erfunden.
 
 Die Laufzeiten 24, 36 und 48 sowie `rate_from` über 48 Monate gelten ab dem ersten Pipeline-Lauf nach P08, also ab dem Nachtlauf am 25.11.2026. Bis dahin trägt die Datei noch 60 und 72 Monate und `rate_from` über 36 Monate.
 
@@ -38,7 +38,7 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
 ### Optional
 - `category`, einer von `"geraet"`, `"zubehoer"`, `"ersatzteil"`. Fehlt, wenn die Zuordnung unsicher ist.
 - `size_inch`, `os`, `is_5g`, `without_charger`, aus dem Rohtitel.
-- `listed`, wahr für die Standardausführung: mit Netzteil, bei Laptops mit deutschem Tastaturlayout. Varianten ohne Netzteil oder mit anderem Layout sind kuratierte Dubletten, bleiben in der Datei mit `listed: false` und sind auf Anfrage erhältlich (SICHTBARKEIT.md). Der Shop listet nur `listed: true`. Fehlt das Feld, gilt der Artikel als gelistet.
+- `listed`, wahr für die Standardausführung: mit Netzteil, bei Laptops mit deutschem Tastaturlayout. Varianten ohne Netzteil oder mit anderem Layout sind kuratierte Dubletten, bleiben in der Datei mit `listed: false` und sind auf Anfrage erhältlich (SICHTBARKEIT.md). Der Shop listet nur `listed: true`. Fehlt das Feld, gilt der Artikel als gelistet. Beim Zubehör heißt `listed: false`: fremde Tastaturbelegung oder fremder Netzstecker. Der Shop zeigt den Artikel nicht, auch nicht als Variante (E-286).
 - `availability { status, stock }`, `status` in `in_stock`, `incoming`, `out_of_stock`. `stock` ist optional und öffentlich nur als weiche Stufe anzuzeigen. Ist der Status unbekannt, fehlt das Feld, der Shop zeigt dann „auf Anfrage“.
 - `display_name`, gepflegter Anzeigename.
 - `specs`, nur bei `category` `"geraet"`. Jeder Schlüssel steht nur mit sicherem Wert da:
@@ -57,7 +57,10 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
   - `screen_inch`, nur aus der gepflegten Zuordnung
 
   Gepflegte Werte je MSKU gehen dem Parser vor. Angereichert wird nur in der Pipeline, nie im Browser.
-- `fits`, nur bei `category` `"zubehoer"`: Liste der Geräteschlüssel, zu denen der Artikel passt, etwa `surface-pro-11-13` (E-106). Fehlt die Liste, bietet der Shop den Artikel nicht an. Regeln und Schlüssel in BAUSTEINE.md.
+- `fits`, nur bei `category` `"zubehoer"`: Liste der Geräteschlüssel, zu denen der Artikel passt, etwa `surface-pro-11-13` (E-106). `["*"]` heißt allgemein nutzbar, etwa Mäuse, Docks, Netzteile, Hubs und die Bluetooth-Tastatur (E-286). Regeln und Schlüssel in BAUSTEINE.md.
+  - **Rangfolge der Passung (8319, U11b):** Zuerst gilt `passt_zu` des Teils in `data/zubehoer-slugs.json` im Shop-Repo, mit denselben Schlüsseln wie `fits`. `fits` gilt nur, wo `passt_zu` leer ist oder der Artikel nicht in der Datei steht. Beide Listen werden nie vereinigt, sonst hebt ein pauschales `["*"]` die engere Angabe auf.
+  - **Teile in der Slug-Datei werden immer angeboten,** auch ohne `fits`. Ist `passt_zu` leer und nennt auch `fits` nichts, gibt es das Teil nur ohne Gerät. `category` und `listed` gelten weiter.
+  - Ein Artikel, der nicht in der Slug-Datei steht und keine Liste `fits` hat, wird nicht angeboten.
 - `art`, nur bei `category` `"zubehoer"`: Art des Zubehörs, einer von `pen`, `tastatur`, `dock`, `maus`, `tasche`, `netzteil`, `sonstiges`. Der Shop wählt damit Titel und Nutzensatz aus dem Copy-Baukasten. Fehlt `art`, zeigt der Shop nur `display_name` ohne Nutzensatz.
 
 ## Nicht in products.json
@@ -68,7 +71,32 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
 ## Vertragsarten und Laufzeiten
 Nur Leasing, 24, 36 und 48 Monate (E-099). Was der Shop wählbar macht und bewirbt, steht in PRICING.md Abschnitt 6.
 
+## zubehoer.json
+Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline (E-286, Punkt 2). Sie trägt die technischen Angaben zu den Zubehörseiten (ROUTEN-UND-SEO.md, Abschnitt „Zubehörseiten“). **Keine Raten:** Die stehen nur am Artikel in products.json, verbunden über `msku` (E-099).
+
+```
+{ "meta": { "generated_at", "count" },
+  "items": [ { "msku", "slug", "name", "art", "fits", "technik", "quellen": [ { "url", "stand" } ] } ] }
+```
+
+| Feld | Pflicht | Inhalt | Quelle |
+|---|---|---|---|
+| `meta.generated_at` | ja | Bauzeitpunkt mit Zeitzone, ISO 8601 | Lauf |
+| `meta.count` | ja | Zahl der Einträge in `items` | Lauf |
+| `msku` | ja | Artikelnummer wie in products.json | Lauf |
+| `slug` | ja | gleich dem Eintrag der MSKU in `data/zubehoer-slugs.json` im Shop-Repo. Diese Datei führt, der Slug wird nie aus dem Feedtitel gebildet | gepflegt |
+| `name` | ja | bereinigter Name auf Deutsch, nie `title_raw` | gepflegt |
+| `art` | ja | wie `art` in products.json | Lauf |
+| `fits` | ja, nie leer | wie `fits` in products.json | Lauf |
+| `technik` | ja, darf leer sein (`{}`) | Objekt Merkmal zu Wert. Keine Angabe ohne Quelle, fehlt eine Angabe, fehlt das Merkmal. Eine feste Merkmalliste je `art` ist noch nicht festgelegt | gepflegt, Herstellerseiten auf microsoft.com/de-de |
+| `quellen` | ja, leer nur bei leerem `technik` | je Quelle `url`, beginnt mit `https://www.microsoft.com/de-de/`, und `stand` als Datum JJJJ-MM-TT | gepflegt |
+
+- **Aufgenommen** werden nur gepflegte Artikel mit `category` `"zubehoer"`, mit `fits` und ohne `listed: false`.
+- **Keine Varianten nach Belegung oder Stecker.** Fremde Ausführungen werden ausgefiltert (E-286, Punkt 3), das im Bericht P18 (8102) vorgeschlagene Feld `varianten` entfällt.
+- **Die Datei ist optional.** Solange sie fehlt oder ein Teil in ihr fehlt, bauen die Seiten aus products.json, `data/zubehoer-slugs.json` und `content/de/zubehoer.json`. Eine leere Datei wird nicht veröffentlicht. Liegt ein nicht leeres `technik` vor, ersetzt es das `technik` aus den Texten.
+
 ## Begleitdateien
+- zubehoer.json           Angaben der Zubehörseiten ohne Raten, siehe Abschnitt „zubehoer.json“
 - product-overrides.json  handgepflegt: featured, badge, priority, marketing je MSKU
 - images.json             version 2, maßgebliche Bildschicht (models plus map), siehe IMAGES.md
 - bausteine.json          Lizenzen, Garantie und Managed Workplace mit Raten, siehe BAUSTEINE.md
@@ -77,4 +105,7 @@ Nur Leasing, 24, 36 und 48 Monate (E-099). Was der Shop wählbar macht und bewir
 - media/reihen/{reihe}/medien.json  Medien der Reihenseite mit Feld `box` je Medium und dem Medium der Lizenzkarte, siehe IMAGES.md, Nachtrag Reihenseiten
 - media/geraete/kacheln.json        Bilder der Kacheln der Geräteübersicht, siehe IMAGES.md, Nachtrag Reihenseiten, Punkt 7
 
-Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099).
+Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099). Ebenso liegen die Zubehörtexte (`content/de/zubehoer.json`) und die Slugs (`data/zubehoer-slugs.json`) im Shop.
+
+## Abgelöst am 04.12.2026 (8319, H1c)
+Bisher galt beim Feld `fits` (E-106, H1): „Fehlt die Liste, bietet der Shop den Artikel nicht an.“ Für Artikel, die nicht in `data/zubehoer-slugs.json` stehen, gilt das weiter. Für Teile in der Datei gilt die Rangfolge beim Feld `fits`.

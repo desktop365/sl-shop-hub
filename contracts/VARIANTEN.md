@@ -1,6 +1,7 @@
 # VARIANTEN, Reihe, Modell, Ausführung
 
-Stand 03.12.2026, Abschnitt „Frei konfigurierbar“ nach E-281. Grundfassung
+Stand 04.12.2026, Abschnitt „Frei konfigurierbar“ nach E-281, Passung bei „Wird
+oft dazubestellt“ nach H1d (8319). Grundfassung
 24.11.2026, E-161 (Sascha) und E-162 (Master). Ersetzt das zweistufige
 Modell und die kuratierten Ausstattungsstufen vom 24.08.2026, siehe unten.
 
@@ -36,9 +37,11 @@ Zubehör bleibt einstufig.
 
 ### Wird oft dazubestellt (E-281)
 - Bereich im Konfigurator mit Zubehör zum gewählten Gerät. Er zeigt nur
-  Artikel, die laut `fits` zum Geräteschlüssel der gewählten Ausführung
-  passen. Ist noch keine Ausführung gewählt, gilt der Geräteschlüssel des
-  Modells (BAUSTEINE.md, E-106). Ohne `fits` erscheint ein Artikel nicht.
+  Artikel, deren Passung den Geräteschlüssel der gewählten Ausführung nennt.
+  Ist noch keine Ausführung gewählt, gilt der Geräteschlüssel des Modells
+  (BAUSTEINE.md, E-106). Die Passung kommt aus derselben Quelle wie bei den
+  Zubehörseiten, nach der Rangfolge in DATA-CONTRACT.md, Feld `fits`. Ein
+  Artikel ohne Passung zum Gerät erscheint nicht.
 - Jeder Artikel zeigt seine eigene Monatsrate unverändert aus products.json
   zur gewählten Laufzeit (E-099). Hat er zu dieser Laufzeit keine Rate,
   erscheint er bei dieser Laufzeit nicht, wie bei den Bausteinen.
@@ -73,6 +76,11 @@ der Shop ordnet nur an und rechnet nie (E-099).
   wie ein Aufpreis, war aber ein Unterschied der Ausstattung.
 - Zubehör nur auf der Ausstattungsseite (Entscheidung vom 31.08.2026).
 - S41 (8275) ist verworfen.
+
+## Abgelöst am 04.12.2026 (8319, H1d)
+Bisher galt bei „Wird oft dazubestellt“ (E-281): „Er zeigt nur Artikel, die laut
+`fits` zum Geräteschlüssel der gewählten Ausführung passen. Ohne `fits` erscheint
+ein Artikel nicht.“ Seit H1d gilt die Rangfolge in DATA-CONTRACT.md, Feld `fits`.
 
 ## Garantie-Bausteine (E-103, 07.11.2026)
 Bausteine für neue Geräte. Rate und Artikel kommen aus dem Katalog, der Shop

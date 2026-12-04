@@ -1,12 +1,12 @@
 # Bausteine der Ausstattung (bausteine.json)
 
-Stand 03.12.2026, F-49, W6 (8100) und S46 (8302). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst.
+Stand 04.12.2026, F-49, W6 (8100), S46 (8302), H1 und H1d (8319). Grundlage: Checkout-Baukasten bk1 (Treppe), E-065, E-076, E-099, E-105, E-106, E-156, E-157, E-182, E-183, E-185, E-186, E-187, E-283, E-286. E-103 ist für die Empfehlung der Garantie durch E-283 abgelöst, die Gerätepflicht aus E-182 für Zubehör durch E-286.
 
 ## Zweck
 Die Ausstattungsseite zwischen Gerät und Anfrage bietet in fester Reihenfolge an: Zubehör, Lizenzen, Garantie, Managed Workplace. Alle Raten kommen fertig aus der Preis-Pipeline, der Shop rechnet nicht (E-099). Der Shop zeigt nur Bausteine, die zur gewählten Laufzeit eine Rate in den Daten haben.
 
 ## Quellen
-- **Zubehör:** Artikel mit `category: "zubehoer"` in products.json. Die Passung steht in `fits`, einer Liste von Geräteschlüsseln (E-106). Ohne `fits` wird der Artikel nicht angeboten. Das Feld `art` (DATA-CONTRACT) ordnet ihm Titel und Nutzensatz aus dem Copy-Baukasten zu.
+- **Zubehör:** Artikel mit `category: "zubehoer"` in products.json. Die Passung ist eine Liste von Geräteschlüsseln (E-106). Woher sie kommt und wann ein Artikel angeboten wird, regelt die Rangfolge in DATA-CONTRACT.md, Feld `fits`. Das Feld `art` (DATA-CONTRACT) ordnet ihm Titel und Nutzensatz aus dem Copy-Baukasten zu.
 - **Lizenzen, Garantie, Managed Workplace:** bausteine.json im Bucket neben products.json, jede Nacht von der Preis-Pipeline geschrieben.
 
 ## Geräteschlüssel
@@ -47,8 +47,9 @@ Fehlt eine Rate zur gewählten Laufzeit, erscheint der Baustein bei dieser Laufz
 - Lizenzen werden auf volle Jahre gerechnet (E-076) und stecken in der Rate (E-065). Die Pipeline bildet daraus die Raten je Laufzeit.
 - `lizenz_copilot` setzt `lizenz_m365_standard` oder `lizenz_m365_premium` voraus.
 - Managed Workplace setzt `lizenz_m365_premium` voraus. Wählt der Kunde Managed, wählt der Shop Premium sichtbar mit. Wählt er Premium ab, entfällt Managed, mit Hinweiszeile (bk1, Zustand 6).
-- Bausteine gibt es nur an einem Gerät (E-182). Lizenzen, Garantie, Managed Workplace und Zubehör hängen immer an genau einem Gerät der Anfrage, eine Anfrage ohne Gerät gibt es nicht. Wird etwas ohne Wahl eines Geräts dazugebucht, hängt es am ersten Gerät im Warenkorb.
-- Wird ein Gerät aus dem Warenkorb entfernt, entfallen seine Bausteine mit ihm. Vorher zeigt der Shop einen deutlichen Hinweis, was mit entfernt wird, danach gibt es Rückgängig (E-182).
+- Lizenzen, Garantie und Managed Workplace gibt es nur an einem Gerät (E-182). Sie hängen immer an genau einem Gerät der Anfrage. Wird eines davon ohne Wahl eines Geräts dazugebucht, hängt es am ersten Gerät im Warenkorb.
+- **Zubehör ohne Gerät ist erlaubt (E-286, Punkt 7).** Zubehör kommt zu einem gewählten Gerät oder ohne Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb. Zu einem gewählten Gerät hängt es an diesem Gerät, ohne gewähltes Gerät hängt es an keinem. Auch eine Anfrage nur mit Zubehör ist erlaubt. Das gilt mit dem Bau der Zubehörseiten (ROUTEN-UND-SEO.md, Abschnitt „Zubehörseiten“).
+- Wird ein Gerät aus dem Warenkorb entfernt, entfallen seine Bausteine mit ihm. Vorher zeigt der Shop einen deutlichen Hinweis, was mit entfernt wird, danach gibt es Rückgängig (E-182). Zubehör ohne Gerät bleibt dabei im Warenkorb.
 - Nichts ist vorausgewählt (bk1, rote Linie 1), mit einer Ausnahme (E-183): Bei einem Gerät mit `copilot_plus` aus modelle.json sind `lizenz_copilot` und als Voraussetzung `lizenz_m365_premium` vorausgewählt. Das gilt auf jedem Weg, auf dem ein Copilot+ PC in den Warenkorb kommt. Geräte ohne `copilot_plus` haben keine Vorauswahl. „Komplett ausstatten“ wählt die empfohlenen Bausteine, jede Zeile bleibt einzeln abwählbar.
 - Beide vorausgewählten Lizenzen bleiben abwählbar, in der Ausstattung und im Warenkorb. Wer `lizenz_copilot` an einem Copilot+ PC abwählt, bekommt vorher einen deutlichen Hinweis, dass es ein Copilot+ PC ist und die Lizenz dazu sinnvoll ist. Wird `lizenz_m365_premium` abgewählt und keine andere Basislizenz gewählt, entfällt `lizenz_copilot` mit Hinweiszeile, wie bei Managed Workplace (E-183).
 - Die Raten auf Geräte- und Modellseiten bleiben reine Geräteraten, ohne vorausgewählte Lizenzen (E-183).
@@ -59,7 +60,7 @@ Fehlt eine Rate zur gewählten Laufzeit, erscheint der Baustein bei dieser Laufz
   - Die Vormerkung wird gelöscht, sobald sie an einem Gerät hängt oder der Kunde sie verwirft. Garantie bleibt an Neugeräte gebunden (F-37): Kommt zuerst ein geprüftes Gerät in den Warenkorb, bleibt die Garantie vorgemerkt und die Leiste sagt das.
 
 ## In der Anfrage
-Jeder Baustein ist eine eigene Position direkt hinter seinem Gerät, mit derselben Laufzeit (E-105, E-182). In HubSpot wird er eine Deal-Position mit dem Schlüssel `baustein` und der Menge. Im Warenkorb sind die Mengen der Bausteine nur lesbar, geändert werden sie über „Bearbeiten“ in der Ausstattung. Einzelne Bausteine lassen sich im Warenkorb direkt entfernen, mit Rückgängig (E-182).
+Jeder Baustein ist eine eigene Position direkt hinter seinem Gerät, mit derselben Laufzeit (E-105, E-182). In HubSpot wird er eine Deal-Position mit dem Schlüssel `baustein` und der Menge. Im Warenkorb sind die Mengen der Bausteine nur lesbar, geändert werden sie über „Bearbeiten“ in der Ausstattung. Einzelne Bausteine lassen sich im Warenkorb direkt entfernen, mit Rückgängig (E-182). Zubehör ohne Gerät ist eine eigene Position ohne Gerät, mit der Laufzeit des Warenkorbs (E-286). Beim Zubehör ohne Gerät ist die Menge im Warenkorb änderbar.
 
 ## Produktseiten (W6, P15, D-C13, M06)
 Fünf Seiten nach einer Vorlage: `m365-standard`, `m365-premium`, `copilot`, `managed`, `garantie`. Die Adressen stehen in ROUTEN-UND-SEO.md, Abschnitt 3 (W3).
@@ -84,6 +85,12 @@ Regeln der Seiten:
 
 ## Nicht in bausteine.json
 Keine EK-, VK- oder Faktorwerte (E-092). Keine Texte außer `name`.
+
+## Abgelöst am 04.12.2026 (8319, H1d)
+Bisher galt unter „Quellen“ beim Zubehör (E-106): „Die Passung steht in `fits`, einer Liste von Geräteschlüsseln. Ohne `fits` wird der Artikel nicht angeboten.“ Seit H1d gilt die Rangfolge in DATA-CONTRACT.md, Feld `fits`.
+
+## Abgelöst am 04.12.2026 (E-286)
+Bisher galt (E-182): „Bausteine gibt es nur an einem Gerät. Lizenzen, Garantie, Managed Workplace und Zubehör hängen immer an genau einem Gerät der Anfrage, eine Anfrage ohne Gerät gibt es nicht.“ Für Lizenzen, Garantie und Managed Workplace gilt das weiter, für Zubehör nicht mehr.
 
 ## Abgelöst am 03.12.2026 (E-283)
 Bisher galt (E-103): „Empfohlen ist `garantie_2` bei 36 Monaten und `garantie_3` bei 48 Monaten, bei 24 Monaten gibt es keine Empfehlung. Die Plus-Varianten tragen keine Empfehlung.“ Auf beta stand damit bei 48 Monaten die Garantie ohne Vorabaustausch als Empfohlen oben, die mit Vorabaustausch eingeklappt unter „Weitere Optionen“. Seit E-283 ist die passende Garantie mit Vorabaustausch empfohlen, die Plus-Varianten können also das Etikett tragen.

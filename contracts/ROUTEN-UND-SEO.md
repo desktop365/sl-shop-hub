@@ -1,6 +1,6 @@
 # Routen und SEO (surface.love)
 
-Fassung 2, Stand 04.12.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254), die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183), H1 Route Zubehör (8319, E-286) und die Textquelle der Seite Managed Workplace (8320). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, E-286, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
+Fassung 2, Stand 04.12.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254), die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183), H1 Route Zubehör (8319, E-286), H1e SEO-Vorgaben der Zubehörseiten (8319) und die Textquelle der Seite Managed Workplace (8320). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, E-286, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
 Fassung 1 vom 25.11.2026, W3 (8097), abgeglichen gegen Shop-`main` `0786e2e`, den Zweig `s17-warenkorb` und `https://surface.love/sitemap.xml` (26 Adressen) am 25.11.2026.
 
 ## 0. Geltung
@@ -44,7 +44,7 @@ Jede öffentliche Adresse trägt die Sprache als erstes Segment. Aktiv ist nur `
 | `/de/lizenzen/{slug}`, `/de/leistungen/{slug}` | Produktseiten der Bausteine, Abschnitt 3 | ja | selbst | ja | `slug` in `seiten` von `bausteine.json` |
 | `/de/lizenzen`, `/de/leistungen` | noch keine Seite (Stufe 2) | 404 | keine | nein | |
 | `/de/zubehoer` | Zubehör-Übersicht, geplant (E-286). Werte im Abschnitt „Zubehörseiten“ unten | ja | selbst | ja | |
-| `/de/zubehoer/{slug}` | Zubehör-Detailseite, geplant (E-286). Werte wie oben | ja | selbst | ja | `data/zubehoer-slugs.json` im Shop-Repo |
+| `/de/zubehoer/{slug}` | Zubehör-Detailseite, geplant (E-286). Werte wie oben | ja, dünne Seiten `noindex, follow` | Hauptfarbe des Modells, dünne Seiten keine | nur indexierbare Hauptfarben | `data/zubehoer-slugs.json` im Shop-Repo |
 | `/de/bausteine` | Bausteintafel, nur intern | nein, nofollow | keine | nein | |
 | `/de/api/…` | Schnittstellen | nein | keine | nein | |
 | jeder andere Pfad unter `/de/` | Fehlerseite | 404 | keine | nein | |
@@ -79,19 +79,21 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 
 | Feld | Übersicht | Detailseite |
 |---|---|---|
-| Index | ja | ja |
-| Kanonik | auf sich selbst | auf sich selbst, auch bei Teilen, die sich nur in der Farbe unterscheiden |
-| Sitemap | ja, sobald live | ja, sobald live, je Teil eine Adresse |
+| Index | ja | ja, dünne Seiten `noindex, follow` (siehe unten) |
+| Kanonik | auf sich selbst | auf die Adresse der Hauptfarbe des Modells (siehe „Farben eines Modells“), dünne Seiten ohne Kanonik |
+| Sitemap | ja, sobald live | sobald live, je Modell nur die Hauptfarbe, dünne Seiten nicht |
 | Slug | fest | je MSKU einmal festgelegt in `data/zubehoer-slugs.json` im Shop-Repo, Form nach Regel 4.3, nie aus dem Feedtitel (Regel 4.1) |
 | Brotkrume | Start › Zubehör | Start › Zubehör › {Teil} |
-| Strukturierte Daten | BreadcrumbList, kein Product, keine Rate | BreadcrumbList, dazu Product wie bei den Modellseiten (Abschnitt 9, E-230) |
+| Strukturierte Daten | BreadcrumbList, kein Product, keine Rate | BreadcrumbList. Product wie bei den Modellseiten (Abschnitt 9, E-230) nur auf indexierbaren Seiten mit sichtbarer Rate |
 | Texte | `uebersicht` in `content/de/zubehoer.json` | `teile.{slug}` dort |
 
 - **Welche Teile eine Seite haben:** Jedes Teil in `data/zubehoer-slugs.json` hat eine Seite. Dazu gehören Texte in `content/de/zubehoer.json` und ein Artikel in `products.json` mit `category` `"zubehoer"` und nicht `listed: false` (DATA-CONTRACT.md). `fits` ist keine Bedingung. Fremde Tastaturbelegungen und fremde Netzstecker bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).
+- **Farben eines Modells:** Jede Farbe hat ihre eigene Adresse, für die Suche zählt je Modell eine. Die Kanonik aller Farben zeigt auf die Hauptfarbe, die Hauptfarbe auf sich selbst, und nur sie steht in der Sitemap. Die weiteren Farben sind deshalb nicht `noindex`. Modell, Farbe und Rang der Farben stehen fest in `data/zubehoer-slugs.json`, nie aus Rate oder Bestand berechnet. Fällt die Hauptfarbe aus dem Angebot, rückt die nächste angebotene Farbe nach. Eine Kanonik zeigt nie auf eine Adresse, die weiterleitet.
+- **Dünne Seiten:** Eine Detailseite ohne technische Angabe außer „Treiber und Firmware“ ist `noindex, follow`, ohne Kanonik und nicht in der Sitemap. Das gilt für die ganze Farbgruppe des Modells. Maßgeblich ist das wirksame `technik`, aus `zubehoer.json` (DATA-CONTRACT.md), sonst aus den Texten. Der Shop berechnet das, mit belegten Angaben wird die Seite von selbst indexierbar. Dünne Seiten bleiben erreichbar und von der Übersicht verlinkt.
 - **„Passt zu“:** Ist `passt_zu` des Teils in `data/zubehoer-slugs.json` leer, steht die Seite ohne den Abschnitt „Passt zu“ (8319, U11b). Die Rangfolge von `passt_zu` und `fits` steht in DATA-CONTRACT.md.
 - **Unbekannter oder nie veröffentlichter Slug:** 404.
-- **Teil fällt aus dem Angebot:** Erfüllt ein Teil mit veröffentlichter Detailseite die Bedingungen oben nicht mehr, leitet seine Adresse mit 301 auf die Übersicht `/de/zubehoer`, nie 404, und fällt aus der Sitemap (Abschnitt 8). Sein Eintrag in `data/zubehoer-slugs.json` bleibt stehen, damit der Shop die Adresse weiter kennt.
-- **Product-Block:** `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rate_from.net` des Artikels (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Ohne Rate kein `AggregateOffer`. Der Block ist abschaltbar wie bei den Modellseiten. Weitere Typen, auch FAQPage für die Fragen eines Teils, sind nicht festgelegt.
+- **Teil fällt aus dem Angebot:** Erfüllt ein Teil mit veröffentlichter Detailseite die Bedingungen oben nicht mehr, leitet seine Adresse dauerhaft, mit 301 oder 308, auf die Übersicht `/de/zubehoer`, nie 404, und fällt aus der Sitemap (Abschnitt 8). Sein Eintrag in `data/zubehoer-slugs.json` bleibt stehen, damit der Shop die Adresse weiter kennt.
+- **Product-Block:** Nur auf indexierbaren Seiten mit sichtbarer Rate, ohne Rate kein `Product`. `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite bei 48 Monaten, „ab … netto im Monat“ (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Der Block ist abschaltbar wie bei den Modellseiten. Auf den Zubehörseiten gibt es kein `FAQPage`, auch nicht bei Teilen mit Fragen.
 - **Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7). „Hinzufügen“ erzeugt keine eigene Adresse.
 - **Verweise:** Die Teaser in den sandfarbenen Bereichen („Passt dazu“, Zubehör-Abschnitt der Reihenseiten) zeigen auf die Detailseite, sobald sie live ist (Regel 4.5).
 
@@ -122,7 +124,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 6. **Eine neue Seite steht hier, bevor sie gebaut wird** (E-180). Der Shop-PR nennt den Abschnitt dieses Vertrags.
 
 ## 5. Kanonik und hreflang
-- **Indexierte Seite:** absolute, selbstbezogene Kanonik auf `https://surface.love` plus Pfad, ohne Parameter.
+- **Indexierte Seite:** absolute, selbstbezogene Kanonik auf `https://surface.love` plus Pfad, ohne Parameter. Ausnahme sind die weiteren Farben eines Zubehörmodells, ihre Kanonik zeigt auf die Hauptfarbe (Abschnitt 2, „Zubehörseiten“).
 - **noindex-Seite:** keine Kanonik. noindex und ein Verweis auf eine andere Adresse widersprechen sich.
 - **Testdomain und unbekannter Host:** noindex, keine Kanonik auf `surface.love`.
 - **Das Layout setzt keine Kanonik.** Jede Seite setzt ihre eigene, damit keine Unterseite still die Kanonik der Startseite erbt.
@@ -133,7 +135,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 - **Drin:** alle Adressen mit „Sitemap: ja“ aus den Abschnitten 2 und 3.
 - **Nicht drin:** alle noindex-Seiten, Adressen mit Parametern, `/de/api/…`, `/de/bausteine`, Weiterleitungen und Fehlerseiten.
 - **Stand 25.11.2026:** 26 Adressen. Startseite, Geräteübersicht, 15 Modellseiten, Stories-Übersicht, 4 Kategorien, 4 Rechtstexte.
-- **Zuwachs:** 5 Produktseiten mit W6, die Beiträge der Stories mit E-167, Punkt 5, 2 Reihenseiten mit E-217, eine dritte mit E-254 nach dem Abschnitt „Reihenseite Surface Laptop Ultra“. `lastmod` der Reihenseite kommt aus `content/de/reihen/{reihe}.json`. Mit dem Zubehör (E-286) kommen die Übersicht und je Detailseite eine Adresse dazu, ihr `lastmod` kommt aus `content/de/zubehoer.json`.
+- **Zuwachs:** 5 Produktseiten mit W6, die Beiträge der Stories mit E-167, Punkt 5, 2 Reihenseiten mit E-217, eine dritte mit E-254 nach dem Abschnitt „Reihenseite Surface Laptop Ultra“. `lastmod` der Reihenseite kommt aus `content/de/reihen/{reihe}.json`. Mit dem Zubehör (E-286) kommen die Übersicht und je indexierbarem Modell die Adresse der Hauptfarbe dazu (Abschnitt 2, „Zubehörseiten“), ihr `lastmod` kommt aus `content/de/zubehoer.json`.
 - `lastmod` nennt die letzte inhaltliche Änderung der Seite, nicht den Zeitpunkt des Abrufs. `changefreq` und `priority` sind erlaubt, Suchmaschinen werten sie kaum.
 
 ## 7. robots.txt
@@ -167,7 +169,7 @@ Fertig gestellt am 27.11.2026 nach dem Vertragstext von CC-SEO (SEO05, 8138). Gr
 | `/de/katalog` | `/de/geraete` | 308 | einzeln | Shop, `proxy.ts` |
 | `/de/konfigurator` | `/de/geraete` | 301 | einzeln | Shop, `proxy.ts` |
 | `/de/geraete/{reihe}`, wenn die Reihe kein aktuelles Modell mehr hat oder ihre Texte fehlen (MODELLE.md, Reihen) | `/de/geraete` | 301 | Muster. Die Seite fällt aus der Sitemap, kein 404 (SL SEO 16177375) | Shop, Route der Reihenseite |
-| `/de/zubehoer/{slug}` eines veröffentlichten Teils, das aus dem Angebot gefallen ist (Abschnitt 2, Zubehörseiten) | `/de/zubehoer` | 301 | Muster. Die Seite fällt aus der Sitemap, kein 404 (8319) | Shop, Route der Zubehörseite |
+| `/de/zubehoer/{slug}` eines veröffentlichten Teils, das aus dem Angebot gefallen ist (Abschnitt 2, Zubehörseiten) | `/de/zubehoer` | 301 oder 308 | Muster. Die Seite fällt aus der Sitemap, kein 404 (8319) | Shop, Route der Zubehörseite |
 | `/de/konfigurator/{reihe-generation}` | die Reihenseite: `surface-pro…` auf `/de/geraete/surface-pro`, `surface-laptop…` auf `/de/geraete/surface-laptop`. Bis die Reihenseiten live sind, `/de/geraete` | 301 | Muster | Shop, `proxy.ts` |
 | `/de/ausstattung` ohne Parameter | `/de/geraete` | 308 | einzeln | Shop, Seite `ausstattung` |
 | `/{kultur}/{markt}/` und `/{kultur}/` | `/de` | 301 | pauschal auf die Startseite | Shop, `proxy.ts` |
@@ -269,6 +271,15 @@ Abgleich gegen Shop-`main` `0786e2e` und die Live-Seiten. Behoben werden sie mit
 - Änderungen nur per Hub-PR mit Eintrag im CHANGELOG.
 - Neue Seiten, Slugs und Weiterleitungen kommen vor dem Bau hierher (Regel 4.6).
 - Der Master gleicht den Vertrag nach jedem Release mit neuen Adressen gegen die Live-Sitemap ab.
+
+## Abgelöst am 04.12.2026 (8319, H1e)
+Bisher galt (H1 bis H1d):
+
+- Abschnitt 2, Zeile `/de/zubehoer/{slug}`: Index „ja“, Kanonik „selbst“, Sitemap „ja“.
+- Abschnitt „Zubehörseiten“, Detailseite: Index „ja“. Kanonik „auf sich selbst, auch bei Teilen, die sich nur in der Farbe unterscheiden“. Sitemap „ja, sobald live, je Teil eine Adresse“. Strukturierte Daten „BreadcrumbList, dazu Product wie bei den Modellseiten (Abschnitt 9, E-230)“.
+- Abschnitt „Zubehörseiten“, „Teil fällt aus dem Angebot“ und Abschnitt 8, Zeile `/de/zubehoer/{slug}`: „301“.
+- Abschnitt „Zubehörseiten“: „**Product-Block:** `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rate_from.net` des Artikels (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Ohne Rate kein `AggregateOffer`. Der Block ist abschaltbar wie bei den Modellseiten. Weitere Typen, auch FAQPage für die Fragen eines Teils, sind nicht festgelegt.“
+- Abschnitt 6, „Zuwachs“: „Mit dem Zubehör (E-286) kommen die Übersicht und je Detailseite eine Adresse dazu“.
 
 ## Abgelöst am 04.12.2026 (8319, H1c)
 Bisher galt im Abschnitt „Zubehörseiten“ (H1): „**Welche Teile eine Seite haben:** Das Teil steht in `data/zubehoer-slugs.json`, hat Texte in `content/de/zubehoer.json`, und sein Artikel in `products.json` trägt `category` `"zubehoer"`, `fits` und nicht `listed: false` (DATA-CONTRACT.md). Fremde Tastaturbelegungen, fremde Netzstecker und Zubehör ohne passendes Gerät bekommen keine Seite und erscheinen nicht als Variante (E-286, Punkte 3 und 4).“

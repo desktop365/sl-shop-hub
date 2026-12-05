@@ -9,7 +9,7 @@ Stand 25.11.2026: Der Endpunkt ist als Next.js-API-Route gebaut (B4, 7877) und l
 Der Neu-Zweig verkauft nicht, er nimmt eine unverbindliche Anfrage entgegen. Aus einer Anfrage entsteht ein Deal in HubSpot und eine Mail an Sales. Der Warenkorb ist eine eigene Seite mit Schritten wie bei einem Kauf (E-179), rechtlich bleibt es eine unverbindliche Anfrage. Keine Zahlung, kein Kundenkonto.
 
 ## 2. Ablauf des Endpunkts /api/anfrage
-1. Eingaben validieren. Unter den Positionen muss mindestens ein Gerät sein, sonst 400 `positionen` (E-182). Bausteine und Zubehör gibt es nur zusammen mit einem Gerät, siehe BAUSTEINE.md.
+1. Eingaben validieren. Unter den Positionen muss immer mindestens ein Gerät sein, sonst 400 `positionen` (E-182, E-287 Punkt 1). Zubehör, Lizenzen und Leistungen sind nur Zusätze zu einem Gerät, eine Anfrage nur mit Zubehör oder nur mit Lizenzen ist nicht möglich, siehe BAUSTEINE.md. Artikel mit `listed: false` bietet der Shop nicht an, darunter der Surface Business Pen 2 (IVD-00001) und die Type Cover Pro 8/9 mit CH/Lux- und mit Eng/NL/PL-Belegung (E-287 Punkte 7 und 8, DATA-CONTRACT.md, Feld `listed`).
 2. Turnstile serverseitig prüfen, bei Fehlschlag 400. Das Widget steht auf der Seite „Prüfen“ direkt vor dem Absenden. Nach einem Fehlschlag setzt die Seite es zurück, damit ein neuer Versuch ein neues Zeichen hat (E-182).
 3. HubSpot, nur wenn aktiviert, Kontakt upserten und Deal anlegen, Fehler nur loggen.
 4. Mail über Microsoft Graph, nur wenn aktiviert, Token holen, sendMail an das interne Ziel.
@@ -46,3 +46,9 @@ Reply-To der Antwortmails ist sales@surface.love, siehe DETAILS.md.
 - HubSpot-Private-App im Portal 145452563 anlegen oder prüfen, Token setzen.
 - Graph-App-Registrierung für shop@surface.love prüfen oder anlegen, App-only-Berechtigung Mail.Send, Zustimmung erteilen.
 - Turnstile-Widget prüfen, Hostnamen um worklove.shop und surface.love ergänzen. Erledigt am 03.11.2026: Widget SLSHOP im SL-Cloudflare-Konto, Sitekey 0x4AAAAAADmruW75S_EfYCVr, Modus managed, ohne Pre-Clearance, Hostnamen jetzt beta.surface.love, worklove.shop, surface.love und die alte Cloud-Run-Adresse. Ablage des Secrets siehe Vorgang 7877.
+
+## Abgelöst am 04.12.2026 (E-287)
+Bisher galt in Abschnitt 2, Punkt 1 (E-286 Punkt 7, H1b): „Unter den Positionen muss mindestens ein Gerät oder ein Zubehörteil sein, sonst 400 `positionen`. Eine Anfrage nur mit Zubehör ist erlaubt (E-286, Punkt 7). Beim Zubehör ohne Gerät ist die Menge je Teil frei, die Laufzeit ist die des Warenkorbs. Lizenzen, Garantie und Managed Workplace gibt es weiter nur zusammen mit einem Gerät (E-182).“ Diese Fassung ging nicht live. Damit ist auch der Abschnitt „Abgelöst am 04.12.2026 (E-286)“ unten überholt, die Gerätepflicht aus E-182 gilt wieder auch für Zubehör.
+
+## Abgelöst am 04.12.2026 (E-286)
+Bisher galt in Abschnitt 2, Punkt 1 (E-182): „Unter den Positionen muss mindestens ein Gerät sein, sonst 400 `positionen`. Bausteine und Zubehör gibt es nur zusammen mit einem Gerät.“ Für Lizenzen, Garantie und Managed Workplace gilt das weiter, für Zubehör nicht mehr.

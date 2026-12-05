@@ -1,6 +1,6 @@
 # Routen und SEO (surface.love)
 
-Fassung 2, Stand 04.12.2026, R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254), die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183), H1 Route Zubehör (8319, E-286), H1e SEO-Vorgaben der Zubehörseiten (8319) und die Textquelle der Seite Managed Workplace (8320). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, E-286, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
+Fassung 2, Stand 05.12.2026, SEO20 leere Story-Kategorien (8335), R1 (8152), SEO10 Teil 2 (8143), R1b (8163), R13 (8183, E-254), die Werte von SL SEO zur Reihenseite Surface Laptop Ultra (16182566 an 8183), H1 Route Zubehör (8319, E-286), H1e SEO-Vorgaben der Zubehörseiten (8319) und die Textquelle der Seite Managed Workplace (8320). Grundlage: E-174, E-176, E-180, E-186, E-215, E-217, E-219, E-228, E-230, E-231, E-234, E-238, E-240, E-242, E-243, E-286, S14 (C9), S16 (Livegang), S17 (Warenkorb), Vertragstext von CC-SEO (SEO05, 8138).
 Fassung 1 vom 25.11.2026, W3 (8097), abgeglichen gegen Shop-`main` `0786e2e`, den Zweig `s17-warenkorb` und `https://surface.love/sitemap.xml` (26 Adressen) am 25.11.2026.
 
 ## 0. Geltung
@@ -37,7 +37,7 @@ Jede öffentliche Adresse trägt die Sprache als erstes Segment. Aktiv ist nur `
 | `/de/anfrage` mit `?pos=` | Warenkorb (E-179) | nein, nofollow | keine | nein | |
 | `/de/anfrage/kontakt`, `/de/anfrage/pruefen`, `/de/anfrage/danke` | Anfrage-Schritte und Danke-Seite (S17) | nein, nofollow | keine | nein | |
 | `/de/stories` | Surface Stories, Übersicht | ja | selbst | ja | |
-| `/de/stories/kategorie/{slug}` | Kategorie | ja | selbst | ja | Sanity |
+| `/de/stories/kategorie/{slug}` | Kategorie. Ohne veröffentlichten Beitrag siehe „Stories-Kategorien“ unten | ja, ohne Beitrag `noindex, follow` | selbst, ohne Beitrag keine | ja, ohne Beitrag nein | Sanity |
 | `/de/stories/{slug}` | Beitrag | ja | selbst | ab E-167, Punkt 5 | Sanity |
 | `/de/impressum`, `/de/datenschutz`, `/de/agb`, `/de/widerruf` | Rechtstexte | ja | selbst | ja | |
 | `/de/device-as-a-service` | Zielseite „Device as a Service“, geplant (E-228, E-234) | ja | selbst | ja | |
@@ -50,6 +50,8 @@ Jede öffentliche Adresse trägt die Sprache als erstes Segment. Aktiv ist nur `
 | jeder andere Pfad unter `/de/` | Fehlerseite | 404 | keine | nein | |
 
 Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vorbereitet und leitet bis zur Freigabe des Markts auf die deutsche Fassung.
+
+**Stories-Kategorien (SEO20, 8335).** Kategorie ohne veröffentlichten Beitrag: `noindex, follow`, ohne Kanonik, nicht in der Sitemap. Die Seite bleibt erreichbar und antwortet mit 200. Ab dem ersten veröffentlichten Beitrag ist sie von selbst wieder indexiert, mit Kanonik auf sich selbst und Eintrag in der Sitemap. Gezählt werden nur veröffentlichte Beiträge. Ist Sanity nicht lesbar, schaltet die Seite nicht auf `noindex`. Die Regel gilt weder für die Übersicht `/de/stories` noch für Beiträge. Auf Testdomains und unbekannten Hosts gilt weiter Abschnitt 1.
 
 **Reihe und Modell teilen sich das Segment `/de/geraete/`.** Ein Reihenschlüssel ist nie zugleich ein Modellschlüssel. Ein neuer Modellschlüssel in `modelle.json` darf keinem Reihenschlüssel gleichen, und umgekehrt (MODELLE.md, Abschnitt Reihen). Die 12- und 13-Zoll-Modelle gehören zu `surface-pro` und `surface-laptop`. Surface Laptop Ultra hat seit E-254 eine eigene Reihe `surface-laptop-ultra` und steht zusätzlich als Gruppe auf der Seite `surface-laptop` (MODELLE.md, Zuordnung). Reihenschlüssel `surface-laptop-ultra` und Modellschlüssel `surface-laptop-ultra-1-nvidia` sind verschieden, die Regel oben ist erfüllt.
 

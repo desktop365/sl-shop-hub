@@ -2831,6 +2831,132 @@ Nur an vier Stellen: Hauptknopf im Titel, Kategorie als warme Pille, kurzer Stri
 ### Text
 „Real Life Stories“ bleibt als Name. Dass die Figuren erfunden sind, steht in der Fußnote des Blogs, als Text im HTML. Keine Auszeichnung als Bewertung oder Kundenstimme (E-291 Punkt 6).
 
+## Zubehörseiten (E-286, E-287, E-290, E-294)
+
+Übersicht `/de/zubehoer` und Detailseite `/de/zubehoer/{slug}`. Grundlage ist die Design-Vorgabe Zubehörseiten v1 von Claude Design vom 04.12.2026 mit den vom Master angenommenen Abweichungen 1 (ohne Bild kein Symbol) und 3 (US-Hinweis entfällt bei kleinen Bildern) und den fünf Festlegungen aus der Design-FREIGABE (8319). Dieser Abschnitt regelt das Aussehen. Adressen, Index, Kanonik, Sitemap und strukturierte Daten stehen in `contracts/ROUTEN-UND-SEO.md`, Abschnitt „Zubehörseiten“, die Daten in `contracts/DATA-CONTRACT.md`.
+
+Kein neuer Baustein, kein neues Token. Die Seiten setzen Bausteine zusammen, die es im Shop schon gibt. Maße, die es dort noch nicht gab (Farbpunkte, Abstände am Bildhinweis, 24 unter der H2 einer Gruppe, 720 für den Kopf ohne Bild), kommen aus dem 4er Raster, feste Werte, kein Token. Nur die Gewichte 300, 400 und 600, nichts unter 12 px Schrift, Trefferflächen mindestens 44.
+
+### Übersicht
+
+| Von oben | Baustein | Festlegung |
+|---|---|---|
+| Brotkrume | `nav.wrap.pk-krumen` | Start, Zubehör |
+| Seitenkopf | `header.wrap.sl-seitenkopf` | H1 `.h1`, 16 darunter die Einleitung als `p.lead`, Breite wie auf `/de/geraete`. Kein Bild, keine Fläche, kein Etikett über der H1 |
+| Sprungleiste | `nav.wrap` mit `ul.famswitch.sl-reiter` | die Gruppen als Sprungmarken, kein Filter, kein gewählter Zustand. Am Handy seitlich wischbar |
+| Gruppe, je Art | `section.wrap` | H2 `.h2`, 24 darunter das Raster. Eine leere Gruppe entfällt |
+| Raster | `ul.sl-mk-raster` | drei Spalten ab 1024, zwei ab 768, darunter eine. In jeder Gruppe stehen Karten mit Bild vor Karten ohne Bild |
+| Seitenende | Fußnoten, `.ftr-band`, Fuß | nach E-269. **56 zwischen der letzten Textzeile und dem Slogan-Band, auf jeder Breite** |
+
+Keine Fläche in Sand oder Blau, kein Aufmacher, kein Apricot.
+
+### Zubehörkarte (`.sl-mk`, Übersicht und „Auch passend“)
+
+Die Modellkarte ohne Fakten und ohne Knöpfe. Ihre Teile sind Spuren einer Reihe (W1), die Linien halten über die Reihe, auch neben einer Karte ohne Bild.
+
+| Von oben | Festlegung |
+|---|---|
+| Bildfeld `.sl-mk-bild` | 5:4, Fläche `surface-raised`, Bild mittig mit `object-fit: contain`, kein Innenrand, kein Rahmen, kein Schatten |
+| Bildhinweis | nur bei US-Bildern, siehe „Hinweise“ |
+| Name | `h3.title` mit Link, 18/24, Gewicht 600, 20 unter dem Bildfeld |
+| Farbpunkte | nur bei mehr als einer Farbe: Quadrate 16 mal 16, Radius 4, Rand 1 px `control-border`, Abstand 8, 12 unter dem Namen. Anzeige, kein Bedienelement, die Farbnamen stehen als Text für Screenreader dabei |
+| Rate im Fuß | `.price` 16/24 „ab … im Monat“, darunter `.micro` mit der Einheit wie auf der Modellkarte. Die kleinste Rate über die Farben (E-287 Punkt 4) |
+
+Kein Knopf, kein Pfeilfeld, kein Etikett, kein Beschreibungssatz. Bild und Name führen zum Teil. Zeiger und Fokus wie bei der Modellkarte, keine eigene Bewegung.
+
+### Detailseite
+
+| Von oben | Baustein | Festlegung |
+|---|---|---|
+| Brotkrume | `nav.wrap.pk-krumen` | Start, Zubehör, Teil |
+| Kaufblock | `section.wrap.sl-kauf` | ab 1024 zwei Spalten, links Bild, rechts Text, der Text klebt wie auf der Modellseite. Darunter einspaltig, Bild zuerst |
+| Bildspalte | `.sl-kauf-galerie` | Bühne `.sl-kauf-buehne` 1:1 auf `surface-raised`, Bildhinweis darunter. Blätterpfeile und Daumen nur ab zwei Ansichten. Farbwahl `.sw` 44 mal 44 als echte Links, nur bei mehr als einer Farbe |
+| Textspalte | `.sl-kauf-text` | H1 `.h1`, Kurzsatz als `p.lead`, Rate als `.figure-xl` „ab …“ mit der Einheit in `.small`, dann Knopf und Hinweise. Kein Etikett über der H1 |
+| Das Wichtigste | `section.wrap.sl-pd-abschnitt` | H2 `.h1`. Langtext als Lesetext, höchstens 720 breit. Merkmale mit Titel und Satz als `ul.sl-vorteile`, einzelne Zeilen als schlichte Liste in der Lesespalte |
+| Technische Daten | `table.sl-dbl` | eine Tabelle, höchstens 720 breit, Aufbau wie auf der Modellseite. Nur mit Inhalt |
+| Passt zu | `ul.sl-passt-reihe` mit `a.sl-passt-karte` | je Modell eine Kachel: Name, Rate, Bild des Modells, Wegweiser zur Modellseite. Passt das Teil zu allen, steht statt der Kacheln ein Satz mit `.lnk` zu `/de/geraete`. Ohne Passungsangabe entfällt der Abschnitt (`contracts/ROUTEN-UND-SEO.md`) |
+| Häufige Fragen | `ul.sl-faq` mit `li.exp` | höchstens 720 breit. „Alle aufklappen“ erst ab drei Fragen |
+| Auch passend | `ul.sl-mk-raster` | Zubehörkarten, höchstens drei |
+| Seitenende | Fußnoten, `.ftr-band`, Fuß | nach E-269 |
+
+Keine Kapitelleiste. Auf der Seite steht genau ein Knopf in Apricot, der im Kaufblock.
+
+### Knopf im Kaufblock („Mit Gerät anfragen“)
+
+`.btn.primary`, 48 hoch, Breite nach Inhalt, linksbündig, auch am Handy. Er steht unter der Rate und in jedem Zustand an derselben Stelle. Zubehör gibt es nur an einem Gerät (E-287), die Regeln zu Weg und Vorwahl stehen in `contracts/BAUSTEINE.md`.
+
+| Zustand | Auslöser | Aussehen |
+|---|---|---|
+| Ein Modell oder passt zu allen | kein passendes Gerät im Warenkorb | Der Knopf ist ein Link mit Wegweiser-Pfeil. Darüber das Hinweisfeld `.pk-note`: Fläche `surface-raised`, Polster 16, Symbol 20, Satz in `.small`, 12 Abstand zum Knopf. Ohne Satz in den Texten entfällt das Feld |
+| Mehrere Modelle | kein passendes Gerät im Warenkorb | Hinweisfeld wie oben. Der Knopf trägt einen Winkel statt des Pfeils und `aria-expanded` und klappt darunter die Liste „Zu welchem Gerät?“ auf: Breite der Textspalte, je Modell eine Zeile mit mindestens 56 Höhe, feine Linie, Name 14/20 mit Gewicht 600 links, Pfeil rechts. Sie schiebt den Inhalt darunter, kein Dialog, keine Abdunklung, Bewegung wie bei `.exp` |
+| Passendes Gerät im Warenkorb | Warenkorb | „In den Warenkorb“ legt das Teil zu diesem Gerät. Statt `.pk-note` eine Zeile `.small`, zu welchem Gerät es kommt |
+| Hinzugefügt | nach dem Klick | Knopf gesperrt, darunter eine Statuszeile mit `role="status"` und ein `.lnk` zum Warenkorb |
+
+### Hinweise zur US-Tastatur und zu anderen Sprachen
+
+| Hinweis | Gehört zu | Ort und Aussehen |
+|---|---|---|
+| US-Tastatur (`zubehoerSeite.hinweisUs`) | Bild | direkt darunter, linksbündig, nie auf dem Bild, nicht als Etikett, nicht im Alt-Text. Unter der Bühne `p.small` in `ink-muted`, 12 Abstand, vor Daumen und Farbwahl. Unter dem Bildfeld der Karte und in der Kachel „Passt dazu“ `.micro` in `ink-subtle`, 8 Abstand |
+| Andere Sprachen (`zubehoerSeite.andereSprachen`) | Entscheidung | im Kaufblock direkt unter dem Knopf, `p.small` in `ink-muted`, 16 Abstand, ohne Symbol und ohne Kasten. Nur bei Surface Pro Type Covern (E-287 Punkt 8) |
+
+Der US-Hinweis steht überall, wo ein US-Bild ab etwa 160 Kantenlänge zu sehen ist. In der Vorschau im Warenkorb und in Zeilen unter 100 entfällt er (Abweichung 3).
+
+### Bilder
+
+- Nur Produktfotos aus `images.json`: freigestellt, transparent, quadratische Leinwand (`contracts/IMAGES.md`). Gezeigt wird die Leitansicht, die erste vorhandene Ansicht.
+- Die Fläche dahinter ist immer `surface-raised`, auch bei hellen Teilen. Ein Bild mit weißem oder grauem Grund geht nicht live (E-289).
+- Nie beschneiden, hochrechnen, drehen oder spiegeln. Kein Schatten und kein Rahmen aus dem CSS.
+
+| Platz | Feld | Bild bei 1280 | Bild bei 375 | Quellen |
+|---|---|---|---|---|
+| Karte | 5:4 | Feld 365 mal 292, Bild 292 | Feld 335 mal 268, Bild 268 | 160, 400, 800 |
+| Bühne | 1:1 | 635 | 335 | 800, 1200, mehr wo vorhanden. Als Leitbild sofort geladen |
+| Daumen | 1:1 | 64 | 64 | 160 |
+| Kachel „Passt zu“ und „Passt dazu“ | frei | 230 mal 150 | wie die Kachel im Shop | 160, 400, 800 |
+
+### Ohne Bild (Abweichung 1, E-294)
+
+**Die Bildfläche bleibt leer: kein Symbol, kein Ersatzbild.** Nie das Bild einer anderen Farbe oder eines anderen Teils, auch eine Zweitfarbe ohne eigenes Bild zeigt keines. Ein geerbtes Bild, das nicht den Lieferumfang zeigt, etwa ohne den beiliegenden Stift, zählt als kein Bild.
+
+| Platz | Aussehen |
+|---|---|
+| Karte und Kachel | Das Bildfeld bleibt, flach in `surface-raised`, ohne Etikett, ohne Symbol und ohne Text (`.slot-leer`, `DESIGN.md`) |
+| Detailseite | Die Bildspalte entfällt ganz, keine leere Bühne. Der Kopf steht einspaltig, Textspalte links, höchstens 720 breit, gleiche Folge und Abstände. Die Farbwahl rückt unter den Kurzsatz |
+| Warenkorb und Zeilen | Zubehör-Symbol als Platzhalter (E-287 Punkt 5), nur hier |
+
+### Rhythmus und Abstände
+
+| Maß | 1280 | 1024 | 768 | 375 |
+|---|---|---|---|---|
+| Seitenrand | 40 | 40 | 32 | 20 |
+| Seitenkopf oben, unten | 64, 64 | 64, 64 | 48, 64 | 32, 64 |
+| H1 | 44/52 | 44/52 | 39/46 | 32/38 |
+| H2 der Gruppe | 32/40 | 30/37 | 28/34 | 24/30 |
+| Über jeder Gruppe | 64 | 64 | 48 | 32 |
+| Spalten, Kartenbreite | 3, 365 | 3, 288 | 2, 328 | 1, 335 |
+| Spaltenabstand | 32 | 32 | 32 | entfällt |
+| Unter jeder Karte | 40 | 40 | 40 | 40 |
+| Seitenende der Übersicht bis Slogan-Band | 56 | 56 | 56 | 56 |
+| Kaufblock oben, unten | 32, 56 | 32, 56 | 32, 56 | 32, 56 |
+| Kaufblock Spalten | 635 und 453, Abstand 72 | 500 und 357, Abstand 72 | eine, Abstand 64 | eine, Abstand 64 |
+| Abschnitt der Detailseite oben | 56 mit feiner Linie | 56 | 56 | 56 |
+
+Unter der H2 eines Abschnitts der Detailseite 32. In der Textspalte: 16 zwischen H1 und Kurzsatz, 24 über der Rate, 16 bis zum Hinweisfeld oder Knopf, 16 unter dem Knopf.
+
+### Reihenfolge in Kacheln und Listen
+
+**Teile mit ausdrücklicher Passung zum Modell stehen vor Teilen, die zu allen passen.** Ausdrücklich heißt, die Passung des Teils nennt das Modell (Rangfolge von `passt_zu` und `fits` in `contracts/DATA-CONTRACT.md`), nicht „alle“. Das gilt für die Kacheln „Passt dazu“ der Modellseiten, für „Wird oft dazubestellt“ (innerhalb jeder Art) und für die Zubehör-Links der Reihenseite. Gibt es kein ausdrücklich passendes Teil, steht eines, das zu allen passt. Ob ein Teil ein Bild hat, ändert die Auswahl nicht (E-294).
+
+### Nachbarstellen
+
+| Stelle | Festlegung |
+|---|---|
+| „Wird oft dazubestellt“ im Konfigurator (`contracts/VARIANTEN.md`) | Zeilen ohne Bilder, sechs Teile sichtbar, darunter der Ausklapper als Zeile in voller Breite der Gruppe, 56 hoch, 14/20 mit Gewicht 600, Winkel rechts, kein Knopf in Apricot, keine Pille. Ein vorgewähltes Teil kündigt eine Hinweiszeile über der Liste an, gebaut wie `.bst-note` |
+| „Details“ in diesen Zeilen | Textlink in eigener Zeile unter dem Teilenamen, wählt nichts an. **Trefferfläche 44, darunter 12 bis zur Trennlinie, ohne Überlappung mit der Zeile des Hakens.** Die 12 zählen ab der Trefferfläche, nicht ab dem sichtbaren Text |
+| Zubehörabschnitt der Reihenseite | **„Alles Zubehör ansehen“ zuerst und allein in seiner Zeile. Darunter die Links der Teile, je 44 hoch ohne Überlappung, 32 Abstand in der Zeile** |
+| Warenkorb | Zubehörbild freigestellt auf `surface-raised`, so groß wie das Gerätebild |
+| Kachel „Passt dazu“ der Modellseiten | wie die übrigen Kacheln, ein US-Bild mit Bildhinweis |
+
 ## Sammelzeilen
 
 Prototyp-Hülle, kein Baustein: `.bar`, `.bar-title`, `.barlbl`, `.tabs`, `.tab`, `#stage`, `.devlabel`, `.phone`, `.frame`, `.desk`, `.browserbar`, `.wdots`, `.url`.

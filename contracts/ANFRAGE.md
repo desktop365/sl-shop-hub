@@ -23,6 +23,7 @@ Anfrage-ID-Format, SL-JJJJMMTT-XXXXXX, sechs hexadezimale Großbuchstaben, siehe
 - **Bedeutung:** Für dieses Gerät hat das Unternehmen Microsoft 365 Business Premium oder Microsoft 365 Enterprise schon. Die Angabe stammt vom Kunden.
 - **Voraussetzung:** Managed Workplace gibt es an einem Gerät nur mit der Position `lizenz_m365_premium` am selben Gerät oder mit `lizenzVorhanden: true`. Für `lizenz_copilot` genügt `lizenz_m365_standard`, `lizenz_m365_premium` oder `lizenzVorhanden: true`. Die Regeln der Wahl stehen in BAUSTEINE.md.
 - **Keine Lizenzposition:** Mit `lizenzVorhanden: true` trägt das Gerät keine Position `lizenz_m365_premium`, es entsteht keine Lizenzrate.
+- **Antwort 400 ohne Voraussetzung:** Fehlt die Voraussetzung am Gerät, steht also Managed Workplace dort ohne `lizenz_m365_premium` und ohne `lizenzVorhanden: true`, oder `lizenz_copilot` ohne `lizenz_m365_standard`, ohne `lizenz_m365_premium` und ohne `lizenzVorhanden: true`, antwortet der Endpunkt mit 400, `fehler` ist `positionen`, das Feld `abgelehnt` nennt die abgelehnten Positionen. Abgelehnt wird die ganze Anfrage, nichts wird zugestellt. Dieselbe Antwort gibt es für jede andere abgelehnte Position und für eine Anfrage ohne Gerät.
 - **Weitergabe:** Die Deal-Position des Geräts in HubSpot und die Mail an Sales nennen die Angabe.
 
 ## 3. HubSpot, zwei Zugänge

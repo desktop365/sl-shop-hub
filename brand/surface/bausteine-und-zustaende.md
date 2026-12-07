@@ -2957,6 +2957,89 @@ Unter der H2 eines Abschnitts der Detailseite 32. In der Textspalte: 16 zwischen
 | Warenkorb | Zubehörbild freigestellt auf `surface-raised`, so groß wie das Gerätebild |
 | Kachel „Passt dazu“ der Modellseiten | wie die übrigen Kacheln, ein US-Bild mit Bildhinweis |
 
+## Seite Managed Workplace und „Lizenz vorhanden“ (E-288, E-289, E-295)
+
+Stand 07.12.2026, abgelesen aus dem Shop auf `main` nach U10, U10b und U10c (8320). Grundlage sind die Design-FREIGABEN 16229870 und 16233899 an 8320. Dieser Abschnitt regelt Aussehen und Zustände. Wann was wählbar ist, steht in `contracts/BAUSTEINE.md`, das Feld und die Antwort des Endpunkts in `contracts/ANFRAGE.md`, Abschnitt 2.1. Texte kommen aus den Inhaltsdateien des Shops, nie aus dem Code. Kein neues Token.
+
+### Seite `/de/leistungen/managed-workplace`
+
+Nach dem Kopf der Produktseite in fester Folge: Problem, Ablauf, „Wir und Sie“, Zwei Wege, Sicherheit, Updates, Team, Voraussetzungen, Warum, Fragen, Abschluss als dunkles Stück des Seitenendes (`.sl-abschluss`, E-269) mit einem Knopf in Apricot. Jeder Abschnitt hat eine H2, Karten, Schritte und die beiden Modelle haben H3. Alle Texte stehen im ersten HTML, die Schaubilder sind HTML-Text, ihre Linien und Kreise sind reine Gestaltung. Keine eigene Bewegung.
+
+### Ablauf in Schritten (`ol.sl-mw-ablauf`)
+
+Eine geordnete Liste auf Sand. Je Schritt eine Nummer im Kreis (40 mal 40, 1 px `--sf-ink`, für Screenreader ausgeblendet), H3, Satz in `--sf-ink` und, wo es ein Ziel gibt, ein `.lnk` mit mindestens 44 Trefferfläche. Die Linie zwischen den Kreisen ist 1 px in `--sf-ink`.
+
+| Breite | Aussehen |
+|---|---|
+| unter 1200 | untereinander, Kreis links, Text rechts, 16 Abstand dazwischen, 32 unter jedem Schritt, die Linie läuft senkrecht |
+| ab 1200 | fünf Spalten nebeneinander, Kreis über dem Text, die Linie läuft waagerecht |
+
+Die Schwelle 1200 ist das Soll aus der Design-FREIGABE 16229870. Am 07.12.2026 stehen die Schritte im Shop schon ab 1024 nebeneinander, die Umstellung ist U10d (8348).
+
+### Tabelle „Wir und Sie“ (`table.sl-mw-tab`)
+
+Eine echte Tabelle mit den Spalten Aufgabe, Wir und Sie, dieselbe für alle Breiten. Spalten- und Zeilenköpfe bleiben auch dann Tabellenköpfe, wenn die Anzeige gestapelt ist. Text 14/20, die Aufgabe als Zeilenkopf 16 groß, Köpfe mit Gewicht 600.
+
+| Breite | Aussehen |
+|---|---|
+| ab 768 | Spalten 28, 36 und 36 Prozent, 2 px `--sf-ink` unter der Kopfzeile, 1 px `--line` unter jeder Zeile, 16 oben und unten |
+| unter 768 | je Aufgabe ein Block mit 1 px `--line` darüber und 16 Innenabstand. Die Aufgabe steht als Titel mit Gewicht 600, darunter „Wir“ und „Sie“ als Zeilen, der Spaltenname in `--ink-muted` in 40 Breite davor. Die Kopfzeile ist nur für Screenreader da |
+
+### Schaubild „Zwei Wege“ (`.sl-mw-wurzel`, `ul.sl-mw-wege`)
+
+Oben die Wurzel als Feld in `--surface-deep` mit Schrift `--on-deep`, 14/20, Gewicht 600, so breit wie ihr Text. Darunter je Modell ein Kasten mit 1 px `--sf-ink`, 24 Innenabstand, H3 und Satz. Kein Link, kein Knopf, nichts wählbar.
+
+| Breite | Aussehen |
+|---|---|
+| unter 768 | Kästen untereinander, 32 eingerückt, 16 Abstand. Die Linie läuft links hinunter, ein Stich führt zu jedem Kasten |
+| ab 768 | Wurzel mittig, die Linie verzweigt sich zu zwei Kästen nebeneinander |
+
+### Angabe „Lizenz vorhanden“ (`.bst-lizenz`, Ausstattung)
+
+Eine Checkbox direkt in der Zeile Microsoft 365 Business Premium, eingerückt um 36, mit dem Wort „Lizenz vorhanden“ in `.small`, mindestens 44 hoch. Darunter eine Erklärung in `.micro`, `--ink-muted`, höchstens 60 Zeichen breit, sie nennt Managed Workplace oder, ohne Managed Workplace, Copilot. Die Checkbox ist über `aria-describedby` mit der Erklärung verbunden, Fokus mit `--focus-ring`.
+
+| Zustand | Auslöser | Aussehen |
+|---|---|---|
+| Nicht angeboten | an diesem Gerät braucht nichts Gewähltes die Lizenz und die Angabe ist nicht gesetzt | die Checkbox fehlt ganz |
+| Angeboten | Managed Workplace gewählt, oder Copilot ohne Business Standard | Checkbox leer, nie vorausgewählt |
+| Gesetzt | Klick | Haken, Business Premium ist abgewählt, Managed Workplace und Copilot bleiben gewählt. Es entsteht keine Lizenzrate |
+| Zurückgenommen | Klick auf die gesetzte Checkbox | braucht noch etwas die Lizenz, wählt der Shop Business Premium wieder mit (E-187) |
+| Entfallen | Business Premium wird gewählt, oder weder Managed Workplace noch Copilot ist mehr gewählt | die Angabe ist weg |
+
+Wo die gesetzte Angabe danach steht, immer an der Geräteposition:
+
+| Ort | Aussehen |
+|---|---|
+| „Ihre Auswahl“ in der Ausstattung | Zeile in `.micro`, `--ink-muted`, unter dem Gerätenamen |
+| Warenkorb, Kontaktdaten, Schnellansicht | `.lizenz-hinweis`: Haken 16, 6 Abstand, kurzer Satz in `.micro`, `--ink-muted`, 4 darüber |
+| Prüfen und Bestätigung | `.lizenz-hinweis` mit dem Satz zur Anfrage |
+
+In der Schnellansicht nach dem Hinzufügen von Managed Workplace oder Copilot steht „Lizenz vorhanden“ als Textknopf (`.lnk`) bei der mitgewählten Lizenz und im Hinweis nach deren Abwählen. Nach dem Klick geht der Fokus auf den Titel der Schnellansicht.
+
+### Zustand „Wahl entfallen“ (`.bst`, `.bst-cond`)
+
+Wird die Lizenz abgewählt, die Managed Workplace oder Copilot voraussetzen, und ist „Lizenz vorhanden“ nicht gesetzt, entfallen diese Zeilen.
+
+| Teil | Aussehen |
+|---|---|
+| Entfallene Zeile | wie nicht gewählt: Kästchen leer, kein Rahmen in `--sf-accent`, keine Fläche `--surface-raised`, keine Mengenwahl. Kein eigenes Aussehen für „entfallen“ |
+| Hinweiszeile | an der abgewählten Lizenzzeile, `.micro`, `--ink-muted`, `role="status"`, eingerückt um 36, ab 768 um 56 |
+| „Lizenz vorhanden“ in der Hinweiszeile | Textknopf (`.lnk`). Er stellt die entfallene Wahl wieder her, setzt die Angabe, die Lizenz bleibt abgewählt, der Fokus geht auf die Checkbox |
+
+Rahmen und Fläche wechseln mit der Bewegung der Bausteinzeile (`--sf-dur-base`), bei reduzierter Bewegung sofort. Beurteilt wird der Zustand nach dem Ende der Bewegung.
+
+### Bild statt Symbol bei Lizenzen und Leistungen (E-295)
+
+**In „Ihre Auswahl“, im Warenkorb und auf „Prüfen“ steht zuerst das Hauptbild des Bausteins aus `images.json` (Block `bausteine`, `contracts/IMAGES.md`). Das Symbol der Art ist nur der Ersatz, wenn die Zuordnung fehlt.** Das Kästchen behält Größe und Platz, die Textkante bleibt, das Bild steht mit `object-fit: contain` auf `--surface-raised` und trägt keinen Alt-Text, der Name steht daneben.
+
+| Ort | Kästchen | Ersatz |
+|---|---|---|
+| „Ihre Auswahl“ in der Ausstattung | 32 mal 32 | Symbol 16 |
+| Kontaktdaten, Prüfen und Bestätigung | 32 mal 32 | Symbol 16 |
+| Zusatzzeile im Warenkorb | 40 mal 40 | Symbol der Art |
+
+E-295 nennt 32. Im Warenkorb ist das Kästchen im Shop 40 groß und war es schon vor dem Bild (live gemessen am 07.12.2026, 16234211 an 8320).
+
 ## Sammelzeilen
 
 Prototyp-Hülle, kein Baustein: `.bar`, `.bar-title`, `.barlbl`, `.tabs`, `.tab`, `#stage`, `.devlabel`, `.phone`, `.frame`, `.desk`, `.browserbar`, `.wdots`, `.url`.

@@ -815,6 +815,10 @@ Außerhalb der Bestandsliste wird „Lizenz vorhanden“ in der Schnellansicht u
 
 Alle übrigen `.lnk` bleiben Link nach R3, etwa „Details“ und Rücklink im Konfigurator, „Mehr erfahren“ und „Ändern“ in der Ausstattung und die Verweise am Ende eines Textes oder im Kopf eines Abschnitts mit Karten. Den Wortlaut neuer Knöpfe liefert CC-Marketing.
 
+**Pfeile** (Design-Abnahme 16239696 an 8357, N4): Knöpfe nach R1 und R2 tragen keinen Pfeil. Pfeile stehen nur an Wegweisern, nicht an jeder Aktion (`DESIGN.md`).
+
+**Startseite, Abschnitt Schutz und Leiste zu Copilot** (N4): Stehen die beiden Ziele nebeneinander, stehen ihre Knöpfe unten bündig auf einer Linie, wie im Band der Reihenseiten. Stehen sie untereinander, folgt der Knopf mit 16 Abstand auf seinen Text.
+
 Suche (E-223): Wo aus einem Link ein Knopf wird, der auf eine Seite führt, bleibt er ein `a` mit `href`.
 
 Trefferflächen: mindestens 44.
@@ -1790,30 +1794,36 @@ Desktop: gemessen 150 px plus 3 x 337 px.
 
 Bewegung: keine.
 
-### Vergleichstabellen (`table.sl-cmp`, E-297, T1 bis T8)
+### Vergleichstabellen (`table.sl-cmp`, E-297 und E-299, T1 bis T8)
 Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8, Abschnitt 3 (16237925 an 8357), umgesetzt mit 8360. Der Block „Vergleich“ darüber beschreibt den Prototyp, wo beide sich unterscheiden, gilt diese Regel.
 
 | Nr | Regel |
 |---|---|
-| T1 | Alle Modellspalten gleich breit (`table-layout: fixed`), die Spalte der Merkmale 160 |
+| T1 | Alle Wertspalten gleich breit (`table-layout: fixed`). Die Spalte der Merkmale ist ab 1024 Breite 160 breit, darunter 120 und dort ohne Innenabstand rechts (E-299) |
 | T2 | Im Kopf der Name in 18/24 mit Gewicht 600, darunter in eigener Zeile die Plattform in 14/20, Gewicht 400, `--ink-muted`. Gilt für jede Tabelle, nicht nur ab vier Modellen |
 | T3 | Kopfzellen unten bündig auf der Linie von 2 px `--sf-ink`. Plattform und Linie liegen in allen Spalten auf einer Höhe, auch wenn ein Name umbricht |
 | T4 | Der Link im Kopf wird nicht in 44 Höhe zentriert, die Trefferfläche bleibt über den Innenabstand mindestens 44. Kein Unterstrich |
 | T5 | Jede Zeile oben bündig, alle Zellen 14/20 mit Innenabstand 16. Fußnotenziffern ändern die Zeilenhöhe nicht |
 | T6 | Mehrzeilige Namen und Werte brechen ausgeglichen um (`text-wrap: balance`) |
 | T7 | Die Aktion ist `.btn.primary`, links bündig mit den Werten, alle Knöpfe auf einer Linie. Die Zeile hat oben die übliche Linie, Innenabstand oben 16, unten 0. „Konfigurieren“ bleibt ein `a` mit `href` |
-| T8 | Unter 768 Breite wischen mit fester Merkmalspalte. Mindestbreite der Tabelle: 160 für die Merkmale, je Modell 160 bis drei Modelle und 200 ab vier. Fünf Modelle stehen ab 1280 nebeneinander, darunter wischt man (E-244) |
+| T8 | Passt eine Tabelle nicht in ihren Rahmen, wird sie gewischt, bei jeder Breite mit fester Merkmalspalte auf `--sf-surface`. Wertspalten sind mindestens 160 breit, ab vier Wertspalten und ab 768 Breite je 176. Fünf Modelle stehen damit ab 1120 Breite nebeneinander, vier ab 888 (E-299, ändert für 1120 bis 1279 die frühere Grenze von 1280) |
 
 | Wo | Gilt |
 |---|---|
 | Reihenseiten, Geräteübersicht, Modellseiten bei „… im Vergleich“ | T1 bis T8. Auf der Modellseite bleibt die Spalte des gezeigten Modells ohne Link |
 | Abschnitt Prozessoren auf der Modellseite | T1 bis T8, ohne Zeile mit Knöpfen |
 | `/de/geraete/vergleich` | nur T2 und T3 |
+| Erweiterte Garantie, „Die Stufen im Vergleich“ | T1, T3, T5 und T6. T2, T4, T7 und T8 nicht, siehe unten |
 | Datenblatt `table.sl-dbl` | unverändert, die Regel gilt dort nicht |
 
-Offen bei Claude Design (16237984 an 8358): ob die Tabelle der Seite Erweiterte Garantie, auch eine `table.sl-cmp`, unter die Regel fällt, und ob von 768 bis 1279 bei vier und fünf Modellen das Wischen ohne feste Merkmalspalte bleibt.
+**Erweiterte Garantie** (Design-Abnahme 16239696 an 8357, N1):
 
-Tokens: `--sf-ink`, `--ink-muted`. 160, 200 und die Schriftmaße fester Wert, kein Token.
+- Die Tabelle wird nie gewischt.
+- Ab 1024 Breite `table-layout: fixed`, Breite 100 %, keine Mindestbreite, Merkmalspalte 160.
+- Unter 1024 Breite steht statt der Tabelle die gestapelte Form `.pk-vgl-gestapelt`. Der Umbruch von `.pk-vgl-tabelle` liegt bei 1024.
+- Die Kopfzellen haben rechts 8 statt 16 Innenabstand, damit lange Stufennamen bei 1024 Platz haben.
+
+Tokens: `--sf-ink`, `--ink-muted`, `--sf-surface`. 120, 160, 176 und die Schriftmaße fester Wert, kein Token.
 
 Bewegung: keine.
 
@@ -1921,7 +1931,7 @@ Grundlage ist die Design-Vorgabe G8, Abschnitt 4, Entwurf A und B (8361). Die We
 
 - **Zeile (A):** in jeder Option der Gruppe „Prozessor“ eine Zeile zwischen Name und vorhandenem Satz (`prozessorZeilen`, `contracts/MODELLE.md`) mit Kernen und höchstem Takt, 12/16 (`--sf-fs-micro`), `--sf-ink`, Tabellenziffern, 2 Abstand nach oben. Der Satz darunter bleibt in `--ink-subtle`.
 - **Fehlt ein Wert** (Kerne oder Takt), entfällt die Zeile für diesen Prozessor. Nichts wird geschätzt.
-- **Verweis (B):** rechts im Kopf der Gruppe ein `.lnk.small` zum Abschnitt „Prozessoren“ der Modellseite (R3). Wortlaut von CC-Marketing. Ohne Abschnitt kein Verweis.
+- **Verweis (B):** „Prozessoren vergleichen“ steht am Ende der Gruppe, nicht im Kopf: nach der letzten Zeile, links bündig mit der Gruppe, 16 Abstand, als `.lnk.small` in der Farbe der anderen Verweise, zum Abschnitt „Prozessoren“ der Modellseite (R3, Design-Abnahme 16239696 an 8357, N3). Der Kopf bleibt wie in jeder Gruppe: links „Prozessor“, rechts die Wahl, eine Zeile. Wortlaut von CC-Marketing. Ohne Abschnitt kein Verweis.
 
 ### Abschnitt „Prozessoren“ (E-297, Modellseite)
 Entwurf B aus Blatt 4, auf allen Modellseiten mit belegten Werten, von Sascha zusätzlich zu A gewählt (8361).
@@ -1933,9 +1943,9 @@ Entwurf B aus Blatt 4, auf allen Modellseiten mit belegten Werten, von Sascha zu
 | Platz | zwischen „Technische Daten“ und „… im Vergleich“ |
 | Überschrift | `h2` in `.h1` |
 | Satz | `.lead` |
-| Tabelle | `table.sl-cmp` nach T1 bis T8, die angebotenen Prozessoren des Modells als Spalten (E-298, `contracts/MODELLE.md`), keine Zeile mit Knöpfen. Ab fünf Prozessoren wischt sie |
+| Tabelle | `table.sl-cmp` nach T1 bis T8, die angebotenen Prozessoren des Modells als Spalten (E-298, `contracts/MODELLE.md`), keine Zeile mit Knöpfen. Passt sie nicht in ihren Rahmen, wird sie gewischt (T8) |
 | Zeilen | Kerne, Threads, Takt bis, NPU, Arbeitsspeicher bis, nur aus belegten Herstellerangaben. Darunter als letzte Zeile „Passt für“ (E-298) mit dem Text je Prozessor aus `passtFuer` (`contracts/MODELLE.md`) |
-| Erklärungen | drei kurze als `dl`: Titel 18/24 mit Gewicht 600, Text 14/20 in `--ink-muted`, ab 1024 drei Spalten mit `--sf-gap-split` |
+| Erklärungen | bis zu drei kurze als `dl`, nur zu Zeilen, die in der Tabelle stehen (Design-Abnahme 16239696 an 8357, N5): Titel 18/24 mit Gewicht 600, Text 14/20 in `--ink-muted`, ab 1024 drei Spalten mit `--sf-gap-split` |
 
 - Prozessoren, die das Modell im Shop nicht anbietet, erscheinen nicht, auch wenn sie im Datenblatt stehen. Einleitungssätze nennen keine anderen Prozessoren (E-298).
 - Eine Zeile ohne Wert bei allen Prozessoren entfällt. Fehlt der Wert nur bei einzelnen, steht dort nichts ohne Beleg, wie beim Vergleich der Modelle (E-244).

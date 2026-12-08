@@ -794,12 +794,13 @@ Eine Regel für alle Seiten des Shops. Grundlage ist die Design-Vorgabe G8 von C
 
 Prüffrage beim Bau, in dieser Reihenfolge: Überschrift oder Kartentitel, dann R4. Führt der Klick zur Anfrage oder einen Schritt dorthin, dann R1. Ist es das Ziel des Abschnitts oder ändert der Klick etwas auf der Seite, dann R2. Vier oder mehr gleiche Ziele, dann R5. Sonst R3.
 
-Stellen, die sich mit E-297 ändern (Zeilennummern der Vorgabe):
+Stellen, die sich mit E-297 und E-298 ändern (Zeilennummern der Vorgabe):
 
 | Zeile | Seite und Stelle | Form |
 |---|---|---|
 | 1 | Reihenseiten, Band „Auf Wunsch in derselben Monatsrate“ | R4 und R2a, siehe „Reihenseite“ |
 | 2 | Vergleichstabellen, „Konfigurieren“ | R1, siehe „Vergleichstabellen“, T7 |
+| 3 | Startseite, Hero, „Geräte ansehen“ | R1 (E-298) |
 | 4 | Startseite, Leiste zu Copilot, „Copilot ansehen“ | R2a auf dunkel |
 | 5 | Startseite, „Garantie ansehen“ und „Managed Workplace ansehen“ | R2b auf dunkel |
 | 6 | Reihenseiten, „Im Rampenlicht“, Link mit dem Modellnamen | R2a auf dunkel |
@@ -808,7 +809,9 @@ Stellen, die sich mit E-297 ändern (Zeilennummern der Vorgabe):
 | 9 | Reihenseite Surface Pro, „Alles Zubehör ansehen“ und die Namen der Teile | Knopf R2a, die Namen als Liste R5 |
 | 10 | Lizenzseiten, „Alle … Dienste anzeigen“ | R2c, `.btn.text` |
 
-**Zeile 3 ist ausgenommen (E-297):** „Geräte ansehen“ im Hero der Startseite bleibt, wie es ist, bis Sascha entscheidet.
+Zeile 3 war mit E-297 ausgenommen, seit E-298 gilt für sie der Vorschlag der Vorgabe.
+
+Außerhalb der Bestandsliste wird „Lizenz vorhanden“ in der Schnellansicht und in der Hinweiszeile ein Knopf der zweiten Stufe (R2c, E-298), siehe „Seite Managed Workplace und Lizenz vorhanden“.
 
 Alle übrigen `.lnk` bleiben Link nach R3, etwa „Details“ und Rücklink im Konfigurator, „Mehr erfahren“ und „Ändern“ in der Ausstattung und die Verweise am Ende eines Textes oder im Kopf eines Abschnitts mit Karten. Den Wortlaut neuer Knöpfe liefert CC-Marketing.
 
@@ -1916,28 +1919,29 @@ Bewegung: Fläche und Rand wechseln in `--sf-dur-instant` mit `--sf-ease-out`.
 ### Prozessor, Zeile in der Wahl und Verweis (`.opt`, E-297, Konfigurator)
 Grundlage ist die Design-Vorgabe G8, Abschnitt 4, Entwurf A und B (8361). Die Werte kommen aus `prozessoren` in `modelle.json` (`contracts/MODELLE.md`), nie aus Code oder Texten.
 
-- **Zeile (A):** in jeder Option der Gruppe „Prozessor“ eine Zeile zwischen Name und vorhandenem Satz mit Kernen und höchstem Takt, 12/16 (`--sf-fs-micro`), `--sf-ink`, Tabellenziffern, 2 Abstand nach oben. Der Satz darunter bleibt in `--ink-subtle`.
+- **Zeile (A):** in jeder Option der Gruppe „Prozessor“ eine Zeile zwischen Name und vorhandenem Satz (`prozessorZeilen`, `contracts/MODELLE.md`) mit Kernen und höchstem Takt, 12/16 (`--sf-fs-micro`), `--sf-ink`, Tabellenziffern, 2 Abstand nach oben. Der Satz darunter bleibt in `--ink-subtle`.
 - **Fehlt ein Wert** (Kerne oder Takt), entfällt die Zeile für diesen Prozessor. Nichts wird geschätzt.
 - **Verweis (B):** rechts im Kopf der Gruppe ein `.lnk.small` zum Abschnitt „Prozessoren“ der Modellseite (R3). Wortlaut von CC-Marketing. Ohne Abschnitt kein Verweis.
 
 ### Abschnitt „Prozessoren“ (E-297, Modellseite)
 Entwurf B aus Blatt 4, auf allen Modellseiten mit belegten Werten, von Sascha zusätzlich zu A gewählt (8361).
 
-**Modell ohne belegte Werte** (ANTWORT 16238129 an 8364, nach E-297 „was nicht belegt ist, bleibt weg“): Hat kein Prozessor des Modells einen Wert für eine der Zeilen unten, oder fehlt `prozessoren`, entfallen dort der Abschnitt, sein Eintrag in der Kapitelleiste und der Verweis im Konfigurator. Eine Tabelle nur mit Namen gibt es nicht.
+**Modell ohne belegte Werte** (ANTWORT 16238129 an 8364, nach E-297 „was nicht belegt ist, bleibt weg“): Hat kein angebotener Prozessor des Modells einen Wert für eine der fünf Wertzeilen (Kerne bis Arbeitsspeicher bis, „Passt für“ zählt nicht), oder fehlt `prozessoren`, entfallen dort der Abschnitt, sein Eintrag in der Kapitelleiste und der Verweis im Konfigurator. Eine Tabelle nur mit Namen gibt es nicht.
 
 | Von oben | Festlegung |
 |---|---|
 | Platz | zwischen „Technische Daten“ und „… im Vergleich“ |
 | Überschrift | `h2` in `.h1` |
 | Satz | `.lead` |
-| Tabelle | `table.sl-cmp` nach T1 bis T8, die Prozessoren des Modells als Spalten, keine Zeile mit Knöpfen. Ab fünf Prozessoren wischt sie |
-| Zeilen | Kerne, Threads, Takt bis, NPU, Arbeitsspeicher bis, nur aus belegten Herstellerangaben |
+| Tabelle | `table.sl-cmp` nach T1 bis T8, die angebotenen Prozessoren des Modells als Spalten (E-298, `contracts/MODELLE.md`), keine Zeile mit Knöpfen. Ab fünf Prozessoren wischt sie |
+| Zeilen | Kerne, Threads, Takt bis, NPU, Arbeitsspeicher bis, nur aus belegten Herstellerangaben. Darunter als letzte Zeile „Passt für“ (E-298) mit dem Text je Prozessor aus `prozessorZeilen` |
 | Erklärungen | drei kurze als `dl`: Titel 18/24 mit Gewicht 600, Text 14/20 in `--ink-muted`, ab 1024 drei Spalten mit `--sf-gap-split` |
 
+- Prozessoren, die das Modell im Shop nicht anbietet, erscheinen nicht, auch wenn sie im Datenblatt stehen. Einleitungssätze nennen keine anderen Prozessoren (E-298).
 - Eine Zeile ohne Wert bei allen Prozessoren entfällt. Fehlt der Wert nur bei einzelnen, steht dort nichts ohne Beleg, wie beim Vergleich der Modelle (E-244).
 - „Arbeitsspeicher bis“ meint, was das Surface-Modell anbietet (`ram_bis_gb`).
 - Der Abschnitt ist ein Sprungziel mit Eintrag in der Kapitelleiste, zwischen „Technische Daten“ und „Vergleich“.
-- Überschrift, Eintrag, Satz und Erklärungen kommen von CC-Marketing. Alle Texte und Werte stehen im ersten HTML (E-223), der neue Inhalt geht durch SEO16.
+- Überschrift, Eintrag, Satz, Erklärungen, die Beschriftung „Passt für“ und die Texte der Zeile kommen von CC-Marketing, aus `content/` des Shops. Alle Texte und Werte stehen im ersten HTML (E-223), der neue Inhalt geht durch SEO16.
 
 ### Farbe (`.swrow`, `.sw`, `recompute()`, `screenKonfig()`, Konfigurator)
 Farbfelder aus dem Bildfeed.
@@ -3151,7 +3155,7 @@ Wo die gesetzte Angabe danach steht, immer an der Geräteposition:
 | Warenkorb, Kontaktdaten, Schnellansicht | `.lizenz-hinweis`: Haken 16, 6 Abstand, kurzer Satz in `.micro`, `--ink-muted`, 4 darüber |
 | Prüfen und Bestätigung | `.lizenz-hinweis` mit dem Satz zur Anfrage |
 
-In der Schnellansicht nach dem Hinzufügen von Managed Workplace oder Copilot steht „Lizenz vorhanden“ als Textknopf (`.lnk`) bei der mitgewählten Lizenz und im Hinweis nach deren Abwählen. Nach dem Klick geht der Fokus auf den Titel der Schnellansicht.
+In der Schnellansicht nach dem Hinzufügen von Managed Workplace oder Copilot steht „Lizenz vorhanden“ als Knopf der zweiten Stufe (`.btn.secondary`, R2c, E-298) bei der mitgewählten Lizenz und im Hinweis nach deren Abwählen. Nach dem Klick geht der Fokus auf den Titel der Schnellansicht.
 
 ### Zustand „Wahl entfallen“ (`.bst`, `.bst-cond`)
 
@@ -3161,7 +3165,7 @@ Wird die Lizenz abgewählt, die Managed Workplace oder Copilot voraussetzen, und
 |---|---|
 | Entfallene Zeile | wie nicht gewählt: Kästchen leer, kein Rahmen in `--sf-accent`, keine Fläche `--surface-raised`, keine Mengenwahl. Kein eigenes Aussehen für „entfallen“ |
 | Hinweiszeile | an der abgewählten Lizenzzeile, `.micro`, `--ink-muted`, `role="status"`, eingerückt um 36, ab 768 um 56 |
-| „Lizenz vorhanden“ in der Hinweiszeile | Textknopf (`.lnk`). Er stellt die entfallene Wahl wieder her, setzt die Angabe, die Lizenz bleibt abgewählt, der Fokus geht auf die Checkbox |
+| „Lizenz vorhanden“ in der Hinweiszeile | Knopf der zweiten Stufe (`.btn.secondary`, R2c, E-298), mindestens 44 Trefferfläche. Er stellt die entfallene Wahl wieder her, setzt die Angabe, die Lizenz bleibt abgewählt, der Fokus geht auf die Checkbox |
 
 Rahmen und Fläche wechseln mit der Bewegung der Bausteinzeile (`--sf-dur-base`), bei reduzierter Bewegung sofort. Beurteilt wird der Zustand nach dem Ende der Bewegung.
 

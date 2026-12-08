@@ -1910,7 +1910,7 @@ Je Größe ein Feld mit Rahmen, die Felder nebeneinander. Grundlage ist die Desi
 |---|---|
 | Ruhe | wie oben |
 | Zeiger darauf | Rand `--sf-ink` |
-| Gewählt | wie `.kfg-karte.kfg-gewaehlt`: Fläche `--chip-cool`, links 2 px `--surface-deep`. Wert in Gewicht 600, Zeile in `--on-chip-cool`. Der Inhalt springt nicht, Innenabstand links 15 statt 16 |
+| Gewählt | wie `.kfg-karte.kfg-gewaehlt`: Fläche `--chip-cool`, links 2 px `--surface-deep`, Rand der drei anderen Seiten dunkel in `--sf-ink` (Design-Abnahme 16239696 an 8357, Frage b). Wert in Gewicht 600, Zeile in `--on-chip-cool`. Der Inhalt springt nicht, Innenabstand links 15 statt 16 |
 | Fokus | `--focus-ring` |
 | Nicht lieferbar | `aria-disabled="true"`, Deckkraft 0,4 |
 | Nichts gewählt | alle Felder in Ruhe, der Rahmen zeigt die Wählbarkeit |
@@ -1919,8 +1919,6 @@ Je Größe ein Feld mit Rahmen, die Felder nebeneinander. Grundlage ist die Desi
 Verhalten bleibt (`contracts/VARIANTEN.md`): `role="radiogroup"` und `role="radio"` mit `aria-checked`, Pfeiltasten, ein zweiter Klick wählt ab. Rechts im Kopf der Gruppe steht die Wahl.
 
 Breiten: ab 375 zwei nebeneinander, bei 320 untereinander, ab drei Größen Umbruch, kein Feld schmaler als 140.
-
-Offen bei Claude Design (16237984 an 8358): ob der Rand des gewählten Felds auf den drei anderen Seiten dunkel oder grau ist.
 
 Tokens: `--space-3`, `--sf-border-strong`, `--sf-radius-btn`, `--sf-surface`, `--sf-ink`, `--ink-muted`, `--chip-cool`, `--surface-deep`, `--on-chip-cool`, `--focus-ring`, `--sf-dur-instant`, `--sf-ease-out`. 140 fester Wert, kein Token.
 
@@ -3104,7 +3102,7 @@ Unter der H2 eines Abschnitts der Detailseite 32. In der Textspalte: 16 zwischen
 |---|---|
 | „Wird oft dazubestellt“ im Konfigurator (`contracts/VARIANTEN.md`) | Zeilen ohne Bilder, sechs Teile sichtbar, darunter der Ausklapper als Zeile in voller Breite der Gruppe, 56 hoch, 14/20 mit Gewicht 600, Winkel rechts, kein Knopf in Apricot, keine Pille. Ein vorgewähltes Teil kündigt eine Hinweiszeile über der Liste an, gebaut wie `.bst-note` |
 | „Details“ in diesen Zeilen | Textlink in eigener Zeile unter dem Teilenamen, wählt nichts an. **Trefferfläche 44, darunter 12 bis zur Trennlinie, ohne Überlappung mit der Zeile des Hakens.** Die 12 zählen ab der Trefferfläche, nicht ab dem sichtbaren Text |
-| Zubehörabschnitt der Reihenseite | **„Alles Zubehör ansehen“ zuerst und allein in seiner Zeile. Darunter die Links der Teile, je 44 hoch ohne Überlappung, 32 Abstand in der Zeile.** Seit E-297 ist „Alles Zubehör ansehen“ ein Knopf der zweiten Stufe und die Links der Teile stehen als Liste ohne Unterstrich („Knopf oder Link“, R2a und R5). Reihenfolge, Höhe und Abstand bleiben |
+| Zubehörabschnitt der Reihenseite | **„Alles Zubehör ansehen“ zuerst und allein in seiner Zeile. Darunter die Links der Teile, je 44 hoch ohne Überlappung, 32 Abstand in der Zeile.** Seit E-297 ist „Alles Zubehör ansehen“ ein Knopf der zweiten Stufe und die Links der Teile stehen als Liste ohne Unterstrich („Knopf oder Link“, R2a und R5). Reihenfolge, Höhe und Abstand bleiben. Die Namen der Teile stehen links bündig mit Überschrift und Knopf, dafür wird der linke Innenabstand von `.btn.text` ausgeglichen (Design-Abnahme 16239696 an 8357, N6) |
 | Warenkorb | Zubehörbild freigestellt auf `surface-raised`, so groß wie das Gerätebild |
 | Kachel „Passt dazu“ der Modellseiten | wie die übrigen Kacheln, ein US-Bild mit Bildhinweis |
 

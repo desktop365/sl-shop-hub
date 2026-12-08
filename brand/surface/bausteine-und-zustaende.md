@@ -1819,9 +1819,9 @@ Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8
 **Erweiterte Garantie** (Design-Abnahme 16239696 an 8357, N1):
 
 - Die Tabelle wird nie gewischt.
-- Ab 1024 Breite `table-layout: fixed`, Breite 100 %, keine Mindestbreite, Merkmalspalte 160.
-- Unter 1024 Breite steht statt der Tabelle die gestapelte Form `.pk-vgl-gestapelt`. Der Umbruch von `.pk-vgl-tabelle` liegt bei 1024.
-- Die Kopfzellen haben rechts 8 statt 16 Innenabstand, damit lange Stufennamen bei 1024 Platz haben.
+- Ab 1120 Breite `table-layout: fixed`, Breite 100 %, keine Mindestbreite, Merkmalspalte 160.
+- Unter 1120 Breite steht statt der Tabelle die gestapelte Form `.pk-vgl-gestapelt`. Der Umbruch von `.pk-vgl-tabelle` liegt bei 1120.
+- Die Kopfzellen haben rechts 8 statt 16 Innenabstand, damit lange Stufennamen bei 1120 Platz haben.
 
 Tokens: `--sf-ink`, `--ink-muted`, `--sf-surface`. 120, 160, 176 und die Schriftmaße fester Wert, kein Token.
 

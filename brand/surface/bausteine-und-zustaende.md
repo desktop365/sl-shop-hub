@@ -1921,7 +1921,9 @@ Grundlage ist die Design-Vorgabe G8, Abschnitt 4, Entwurf A und B (8361). Die We
 - **Verweis (B):** rechts im Kopf der Gruppe ein `.lnk.small` zum Abschnitt „Prozessoren“ der Modellseite (R3). Wortlaut von CC-Marketing. Ohne Abschnitt kein Verweis.
 
 ### Abschnitt „Prozessoren“ (E-297, Modellseite)
-Entwurf B aus Blatt 4, auf allen Modellseiten, von Sascha zusätzlich zu A gewählt (8361).
+Entwurf B aus Blatt 4, auf allen Modellseiten mit belegten Werten, von Sascha zusätzlich zu A gewählt (8361).
+
+**Modell ohne belegte Werte** (ANTWORT 16238129 an 8364, nach E-297 „was nicht belegt ist, bleibt weg“): Hat kein Prozessor des Modells einen Wert für eine der Zeilen unten, oder fehlt `prozessoren`, entfallen dort der Abschnitt, sein Eintrag in der Kapitelleiste und der Verweis im Konfigurator. Eine Tabelle nur mit Namen gibt es nicht.
 
 | Von oben | Festlegung |
 |---|---|

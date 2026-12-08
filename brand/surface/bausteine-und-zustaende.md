@@ -1934,7 +1934,7 @@ Entwurf B aus Blatt 4, auf allen Modellseiten mit belegten Werten, von Sascha zu
 | Überschrift | `h2` in `.h1` |
 | Satz | `.lead` |
 | Tabelle | `table.sl-cmp` nach T1 bis T8, die angebotenen Prozessoren des Modells als Spalten (E-298, `contracts/MODELLE.md`), keine Zeile mit Knöpfen. Ab fünf Prozessoren wischt sie |
-| Zeilen | Kerne, Threads, Takt bis, NPU, Arbeitsspeicher bis, nur aus belegten Herstellerangaben. Darunter als letzte Zeile „Passt für“ (E-298) mit dem Text je Prozessor aus `prozessorZeilen` |
+| Zeilen | Kerne, Threads, Takt bis, NPU, Arbeitsspeicher bis, nur aus belegten Herstellerangaben. Darunter als letzte Zeile „Passt für“ (E-298) mit dem Text je Prozessor aus `passtFuer` (`contracts/MODELLE.md`) |
 | Erklärungen | drei kurze als `dl`: Titel 18/24 mit Gewicht 600, Text 14/20 in `--ink-muted`, ab 1024 drei Spalten mit `--sf-gap-split` |
 
 - Prozessoren, die das Modell im Shop nicht anbietet, erscheinen nicht, auch wenn sie im Datenblatt stehen. Einleitungssätze nennen keine anderen Prozessoren (E-298).

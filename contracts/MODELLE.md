@@ -120,14 +120,15 @@ angebotenem Prozessor.
 
 | Was | Festlegung |
 |---|---|
-| Feld | `prozessorZeilen` in `content/de/modelle/{schluessel}.json` im Shop |
-| Form | Objekt, Schlüssel zeichengleich mit `specs.cpu` aus products.json, Wert ist der Text |
-| Länge | höchstens 60 Zeichen je Text |
+| Feld | `passtFuer`, eigenes Feld in `content/de/modelle/{schluessel}.json` im Shop |
+| Form | Objekt `passtFuer["<cpu>"]`, Schlüssel zeichengleich mit `specs.cpu` aus products.json wie in `prozessorZeilen`, Wert ist der Text |
+| Länge | höchstens sechs Wörter je Text |
 | Herkunft | CC-Marketing schreibt nur auf Grundlage der Herstellerangaben, nichts wird erfunden |
 
-- **Ein Feld für zwei Stellen:** Derselbe Text steht im Konfigurator als Satz
-  an der Option und in der Tabelle in der Zeile „Passt für“. Ein zweites Feld
-  gibt es nicht.
+- **Zwei Felder für zwei Stellen:** `passtFuer` speist nur die Zeile „Passt
+  für“ der Tabelle. `prozessorZeilen` bleibt der Satz an der Option im
+  Konfigurator, ein reiner Text je Prozessor. Die Tabelle liest
+  `prozessorZeilen` nicht, auch nicht als Ersatz.
 - Der Text kommt aus `content/`, nie aus `modelle.json` und nie aus dem Code.
 - Fehlt der Text bei einzelnen angebotenen Prozessoren, gilt dort dieselbe
   Regel wie bei fehlenden Werten. Fehlt er bei allen, entfällt die Zeile.

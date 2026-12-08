@@ -224,6 +224,8 @@ Zustände:
 | `.micro` | Klasse | `--sf-text-micro`, Zeilenhöhe 16 px, `--ink-subtle` |
 | `.num` | Klasse | `font-variant-numeric:tabular-nums` |
 
+Auf `--surface-deep` gelten statt der Farben oben die Rollen aus `DESIGN.md`, Schrift auf dunklem Grund (E-302): Fließtext (`.lead`, Text, `.small`, auch die Ratenzeile) in `--on-deep`. `--on-deep-muted` steht nur an Micro, an Einheit und Beschriftung einer Kennzahl, an Zählern und im Fuß.
+
 Tokens: `--sf-text-display`, `--sf-text-h1`, `--sf-text-h2`, `--sf-text-small`, `--sf-text-micro`, `--sf-w-display`, `--sf-w-h2`, `--sf-tracking-display`, `--ink-muted`, `--ink-subtle`, `--sf-text-2`. `.lead` 18/28 px und die Zeilenhöhen 1.18, 1.25 fester Wert, kein Token.
 
 Handy: Größe über `cqw`, siehe Tabelle.
@@ -1641,9 +1643,9 @@ Zustände:
 
 | Zustand | Auslöser | Aussehen |
 |---|---|---|
-| Ruhe | | Fläche `--surface-deep`, Text `--on-deep`, `.lead` `--on-deep-muted`. Karte `--surface`, `padding:var(--space-6)`, `b` 18/26 px `--heading`, `p` 14/20 px `--ink-muted`, Icon 32 px hoch |
+| Ruhe | | Fläche `--surface-deep`, Text `--on-deep`, `.lead` `--on-deep` (E-302, `DESIGN.md`, Schrift auf dunklem Grund). Karte `--surface`, `padding:var(--space-6)`, `b` 18/26 px `--heading`, `p` 14/20 px `--ink-muted`, Icon 32 px hoch |
 
-Tokens: `--surface-deep`, `--on-deep`, `--on-deep-muted`, `--on-deep-accent`, `--surface`, `--ink`, `--heading`, `--ink-muted`, `--space-4`, `--space-5`, `--space-6`. 18/26 px, 14/20 px, 32 px, `margin-top:clamp(32px,5cqw,64px)` fester Wert, kein Token.
+Tokens: `--surface-deep`, `--on-deep`, `--on-deep-accent`, `--surface`, `--ink`, `--heading`, `--ink-muted`, `--space-4`, `--space-5`, `--space-6`. 18/26 px, 14/20 px, 32 px, `margin-top:clamp(32px,5cqw,64px)` fester Wert, kein Token.
 
 Handy: unter 820 px 1 Spalte, `gap:var(--space-5)`.
 
@@ -2833,6 +2835,7 @@ Kleine Fläche in `--surface-deep` mit Schrift `--on-deep`, unten am Seitenraste
 - **Hero:** H1, `erster_satz`, zwei Knöpfe („Modell wählen“ zu `#modelle`, „Modelle vergleichen“ zu `#tabelle`). Die Box steht immer links. Die Rate steht nicht im Hero, sondern im Band darunter (`rate_satz`).
 - **Kapitel:** H2, Satz, Kennzahl mit Zeile, Knopf aus `kapitel_knopf` zu `#modelle`.
 - **Sicherheit:** dieselbe Box, sie läuft durch die vier Punkte, das Motiv wechselt je Punkt über Deckkraft. Ein Knopf in `--action`.
+- Steht in der Box im Hero eine Ratenzeile, dann in `--on-deep` wie der übrige Text, nie in `--on-deep-muted` (E-302, `DESIGN.md`, Schrift auf dunklem Grund).
 - Kein Schatten, keine Rundung, kein Verlauf an der Box. Abstand der Teile 12 px (`--space-3`).
 - Gemessen von Claude Design: 10,7 : 1 bei jedem Bild, 1024 bis 1920 Breite.
 
@@ -2842,10 +2845,11 @@ Text frei auf Bild und Film, darunter `--sf-schleier-reihe`.
 - Das Element des Schleiers reicht von der Unterkante der Fläche bis 96 px über die Oberkante des Textblocks. Der Verlauf deckt bis 96 px unter seiner Oberkante mit 94 %, darüber läuft er auf 0 aus.
 - Die Höhe folgt dem Text, nicht dem Bild. Längerer Text macht den Schleier höher.
 - Gilt im Hero und in den Kapiteln. Die Sicherheit steht am Handy als vier Kacheln 4:3 zum Wischen, ohne Schleier.
+- Der Text auf dem Schleier steht in `--on-deep`, im Hero auch die Ratenzeile. `--on-deep-muted` steht nie auf Bild oder Film (E-302).
 - Gemessen von Claude Design: 8,8 bis 11,4 : 1 bei 390 und 768 Breite.
 
 ### Abschlussband (Reihenseite)
-Band in `--surface-deep` nach den Fußnoten und dem Slogan-Band, direkt vor dem Fuß (E-269, Abschnitt Seitenende), Schrift `--on-deep`. H2 aus `abschluss.h2`, eine Zeile aus `abschluss.zeile` mit der Rate, Knopf aus `abschluss.knopf` in `--action` zu `#modelle`. Fehlt der Block `abschluss`, steht kein Band. Fehlt die Rate, entfällt die Zeile.
+Band in `--surface-deep` nach den Fußnoten und dem Slogan-Band, direkt vor dem Fuß (E-269, Abschnitt Seitenende), Schrift `--on-deep`. H2 aus `abschluss.h2`, eine Zeile aus `abschluss.zeile` mit der Rate, ebenfalls in `--on-deep` (E-302, `DESIGN.md`, Schrift auf dunklem Grund), Knopf aus `abschluss.knopf` in `--action` zu `#modelle`. Fehlt der Block `abschluss`, steht kein Band. Fehlt die Rate, entfällt die Zeile.
 
 ### H1 im Hero (E-244, Bauvorgabe Surface Pro v2.2)
 Die H1 aus `hero.h1` ist ein einziges Element. Sie darf am Handy und in der Box in zwei Zeilen stehen und bricht nur nach dem Namen der Reihe um.

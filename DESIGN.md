@@ -32,6 +32,25 @@ Nicht mehr maßgeblich für surface.love: `brand/DESIGN-V2.md`, `brand/tokens.cs
 - `marker` nur auf `surface`, `surface-sand` und `surface-deep`. Einzige Ausnahme ist das Vorschaubild beim Teilen: Dort darf `marker` als Fläche eines Etiketts auf `surface-brand` stehen, mit Schrift in `ink` (E-224). Sonst nirgends.
 - Status immer mit Wort, nie in Akzentfarbe: `success`, `warning`, `ink-subtle`.
 
+### Schrift auf dunklem Grund (E-302)
+Für jede Schrift auf `surface-deep`. Bauvorgabe G9-10 von Claude Design (8379), die Ratenzeile in Weiß hat Sascha am Bild gewählt.
+
+| Schrift auf `surface-deep` (#124163) | Rolle | Kontrast |
+|---|---|---|
+| Überschrift, Titel, Kennzahl, Knopf, Link | `on-deep` (#FFFFFF) | 10,7 : 1 |
+| Fließtext: Lead, Text 16/24, Klein 14/20, auch die Ratenzeile | `on-deep` (#FFFFFF) | 10,7 : 1 |
+| Micro 12/16, Einheit und Beschriftung an einer Kennzahl, Zähler | `on-deep-muted` (#BDE2F0) | 7,8 : 1 |
+| Fuß: Hinweiszeile, Links, Grundzeile, „Einwilligung ändern“ | `on-deep-muted` (#BDE2F0) | 7,8 : 1 |
+| Dachzeile | `on-deep-accent` (#FECE91) | 7,4 : 1 |
+
+1. Fließtext ist jeder Satz, den jemand lesen soll, von einer Zeile bis zum Absatz.
+2. `on-deep-muted` trägt nie einen Absatz und steht nie auf Bild oder Film.
+3. Auf dunklem Grund gibt es genau diese drei Schriftfarben. Keine Deckkraft, kein Mischwert, keine vierte Farbe.
+4. Die Gewichte bleiben wie gebaut, mit einer Ausnahme: Die Einleitung im Band Leistungen der Startseite (`.sl-schutz-tx .lead`) steht ab 1024 Breite in Gewicht 400 (`--sf-w-body`) statt 300, in 16/24. Sonst wäre sie schwächer als der Kartentext darunter.
+
+- Unter 1024 Breite steht der Text im Hero der Reihenseite auf dem Schleier über dem Bild. Auch dort gilt `on-deep`, für die Ratenzeile ebenso, gemessen 8,8 bis 11,4 : 1.
+- Neue dunkle Bänder folgen der Rolle, ohne Rückfrage. Kein neues Token.
+
 ### Verläufe
 - Es gelten nur die vier Verläufe aus den Tokens: `gradient-tiefe`, `gradient-himmel`, `gradient-lagune`, `gradient-glut`. Blau wird nie in Apricot, Koralle oder Violett überblendet.
 - Über Fotos und Filmen liegt keine Markenfarbe. Steht Text darauf, wird nur in neutralem Schwarz abgedunkelt, mit `schatten-text`, `abdunklung-hoch` oder `abdunklung-fuss` (`ink` mit Deckkraft, E-225). Der Kontrast hängt damit am Bild: Abgenommen wird an der hellsten Stelle hinter jedem Text, mindestens 4,5 : 1.

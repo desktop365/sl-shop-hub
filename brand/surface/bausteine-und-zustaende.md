@@ -1822,7 +1822,7 @@ Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8
 
 - Je Angabe ein Block: `dl`, je Angabe ein `div` mit `dt` und `dd`. Zwischen den Blöcken 8 Abstand.
 - Die Beschriftung bis zum Doppelpunkt steht in `--ink-muted`, Gewicht 400.
-- Der Wert steht in Textfarbe und bricht nie um.
+- Der Wert steht in Textfarbe. Der Wert bleibt zusammen, solange er in die Spalte passt. Ist er breiter als die Spalte, bricht er normal um, statt in die Nachbarzelle zu laufen (Design-FREIGABE 16243694 an 8369, Abweichung 1).
 - Passen Beschriftung und Wert in eine Zeile, bleibt es eine Zeile. Sonst rückt der Wert als Ganzes in die nächste.
 - Angaben ohne Doppelpunkt haben keine graue Beschriftung und brechen normal um.
 - In diesen Zellen `text-wrap: wrap` statt `balance`. Das muss auch am `dd` greifen, weil `shop-basis.css` dort `pretty` setzt.

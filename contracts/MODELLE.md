@@ -1,6 +1,6 @@
 # Modelle (modelle.json)
 
-Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364). Erzeugt von der Preis-Pipeline aus einer
+Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
 ## Begriffe
@@ -98,6 +98,45 @@ der Preis-Pipeline (8362).
 - Der Shop rechnet und ergänzt nichts.
 - Quellen und Abrufdatum stehen nicht in `modelle.json`, sie bleiben im Repo
   der Pipeline.
+
+### Angebotene Prozessoren (E-298)
+- **Angeboten** ist ein Prozessor, wenn mindestens eine gelistete Ausführung
+  (`listed`) des Modells ihn als `specs.cpu` trägt.
+- **Spalten der Prozessortabelle sind nur die angebotenen Prozessoren.** Ein
+  Eintrag in `prozessoren` oder im Datenblatt, den der Shop für das Modell
+  nicht anbietet, erscheint nicht. Ein angebotener Prozessor ohne Eintrag in
+  `prozessoren` bleibt eine Spalte, ohne Werte ohne Beleg.
+- `prozessoren` darf mehr Prozessoren führen, als angeboten werden. Die
+  Auswahl trifft der Shop, die Pipeline kürzt die Liste dafür nicht.
+- **Einleitungssätze nennen keine anderen Prozessoren** und kündigen keine
+  Auswahl an, die die Tabelle nicht zeigt. Das gilt für den Satz des
+  Abschnitts (`prozessorenSatz` in `content/de/modelle/{schluessel}.json`).
+  Weil sich das Angebot mit dem Katalog ändern kann, sind Sätze ohne Namen
+  einzelner Prozessoren haltbarer.
+
+### Zeile „Passt für“ (E-298)
+Die Prozessortabelle hat eine Zeile „Passt für“ mit einem kurzen Text je
+angebotenem Prozessor.
+
+| Was | Festlegung |
+|---|---|
+| Feld | `passtFuer`, eigenes Feld in `content/de/modelle/{schluessel}.json` im Shop |
+| Form | Objekt `passtFuer["<cpu>"]`, Schlüssel zeichengleich mit `specs.cpu` aus products.json wie in `prozessorZeilen`, Wert ist der Text |
+| Länge | höchstens sechs Wörter je Text |
+| Herkunft | CC-Marketing schreibt nur auf Grundlage der Herstellerangaben, nichts wird erfunden |
+
+- **Zwei Felder für zwei Stellen:** `passtFuer` speist nur die Zeile „Passt
+  für“ der Tabelle. `prozessorZeilen` bleibt der Satz an der Option im
+  Konfigurator, ein reiner Text je Prozessor. Die Tabelle liest
+  `prozessorZeilen` nicht, auch nicht als Ersatz.
+- Der Text kommt aus `content/`, nie aus `modelle.json` und nie aus dem Code.
+- Fehlt der Text bei einzelnen angebotenen Prozessoren, gilt dort dieselbe
+  Regel wie bei fehlenden Werten. Fehlt er bei allen, entfällt die Zeile.
+- „Passt für“ zählt nicht als belegter Wert: Ob es den Abschnitt
+  „Prozessoren“ gibt, entscheiden allein die Werte aus `prozessoren`.
+- Einträge für Prozessoren, die nicht angeboten werden, liest die Tabelle
+  nicht.
+- Der Text steht im HTML der ersten Antwort (E-223).
 
 ## Reihen (E-217)
 Die Reihenseiten `/de/geraete/{reihe}` lesen den Block `reihen` in

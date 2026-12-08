@@ -100,7 +100,7 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 - product-overrides.json  handgepflegt: featured, badge, priority, marketing je MSKU
 - images.json             version 2, maßgebliche Bildschicht (models plus map), siehe IMAGES.md
 - bausteine.json          Lizenzen, Garantie und Managed Workplace mit Raten, siehe BAUSTEINE.md
-- modelle.json            Modelle mit Schlüssel, Titel, Edition, Plattform, Größen und Gruppe, dazu die Reihen der Reihenseiten mit den Gruppen der Modellwahl, siehe MODELLE.md
+- modelle.json            Modelle mit Schlüssel, Titel, Edition, Plattform, Größen, Gruppe und Prozessorangaben, dazu die Reihen der Reihenseiten mit den Gruppen der Modellwahl, siehe MODELLE.md
 - specs.json              Datenblatt und Funktionen je Modellschlüssel, siehe SPECS.md
 - media/reihen/{reihe}/medien.json  Medien der Reihenseite mit Feld `box` je Medium und dem Medium der Lizenzkarte, siehe IMAGES.md, Nachtrag Reihenseiten
 - media/geraete/kacheln.json        Bilder der Kacheln der Geräteübersicht, siehe IMAGES.md, Nachtrag Reihenseiten, Punkt 7

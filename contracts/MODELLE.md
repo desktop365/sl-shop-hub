@@ -1,6 +1,6 @@
 # Modelle (modelle.json)
 
-Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183). Erzeugt von der Preis-Pipeline aus einer
+Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
 ## Begriffe
@@ -68,6 +68,36 @@ Der Shop bildet ihn nie selbst, er liest ihn aus `specs.model`.
 - `gruppe` (E-244): optional, Schlüssel einer Gruppe aus `gruppen` der Reihe,
   in der das Modell steht. Nur für Reihen mit Gruppen, siehe Abschnitt Reihen.
 - Ein Modell ohne gelistete Ausführung (`listed`) erscheint nicht.
+- `prozessoren` (E-297): optional, die technischen Angaben je Prozessor des
+  Modells, siehe unten.
+
+## Prozessoren je Modell (E-297)
+Jedes Modell in `items` bekommt eine Liste `prozessoren`. Der Shop zeigt damit
+die Zeile in der Prozessorwahl und den Abschnitt „Prozessoren“ der Modellseite
+(`brand/surface/bausteine-und-zustaende.md`). Die Daten liefert CC-Pricing mit
+der Preis-Pipeline (8362).
+
+```
+"prozessoren": [
+  { "cpu", "kerne", "threads", "takt_bis_ghz",
+    "npu_tops", "npu_bis_zu", "ram_bis_gb" } ]
+```
+
+| Feld | Typ | Bedeutung |
+|---|---|---|
+| `cpu` | Text, Pflicht | Name des Prozessors, zeichengleich mit `specs.cpu` der Ausführungen in products.json (DATA-CONTRACT.md). Darüber ordnet der Shop zu |
+| `kerne` | ganze Zahl | Zahl der Kerne |
+| `threads` | ganze Zahl | Zahl der Threads |
+| `takt_bis_ghz` | Zahl | höchster Takt in GHz |
+| `npu_tops` | Zahl | Leistung der NPU in TOPS |
+| `npu_bis_zu` | wahr oder falsch | wahr, wenn der Hersteller `npu_tops` nur als „bis zu“ angibt. Die Anzeige übernimmt das |
+| `ram_bis_gb` | ganze Zahl | größter Arbeitsspeicher in GB, den das Surface-Modell mit diesem Prozessor laut Microsoft anbietet, nicht das Maximum des Prozessors |
+
+- Alle Felder außer `cpu` sind optional. Was nicht belegt ist, fehlt als Feld,
+  ohne Ersatzwert, ohne `null` und ohne Schätzung.
+- Der Shop rechnet und ergänzt nichts.
+- Quellen und Abrufdatum stehen nicht in `modelle.json`, sie bleiben im Repo
+  der Pipeline.
 
 ## Reihen (E-217)
 Die Reihenseiten `/de/geraete/{reihe}` lesen den Block `reihen` in

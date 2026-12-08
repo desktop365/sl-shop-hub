@@ -711,7 +711,7 @@ Desktop: gleich, in `.sl-rateband-in` ab 900 px als dritte Spalte.
 Bewegung: keine.
 
 ### Knopf (`.btn`, `.primary`, `.ghost`, `.ghostw`, `.block`, `.loading`, Markup, alle Seiten)
-Einziger Aktionsknopf, drei Varianten.
+Einziger Aktionsknopf, drei Varianten. Wann im Shop ein Knopf steht und wann ein Link, regelt der Abschnitt „Knopf oder Link“ (E-297).
 
 Zustände:
 
@@ -739,7 +739,7 @@ Desktop: gleich.
 Bewegung: Hover effect, `background`, 150 ms, `--sf-ease`, Verzögerung 0 (gemessen). Farbwechsel bei `.ghostw` springt. Press / Tap feedback gibt es nicht.
 
 ### Textlink (`.lnk`, `.onw`, Markup, Startseite, Geräte, Konfigurator, Ausstattung, Anfrage-Blatt, Geprüftes Gerät, Kasse)
-Unterstrichener Link mit Pfeil.
+Unterstrichener Link mit Pfeil. Im Shop nur als Zusatzweg, siehe „Knopf oder Link“, R3 (E-297).
 
 Zustände:
 
@@ -779,6 +779,42 @@ Handy: gleich.
 Desktop: gleich.
 
 Bewegung: Hover effect mit Translate, `transform` translateX(4px) am `svg`, 150 ms, `--sf-ease`, Verzögerung 0 (gemessen).
+
+### Knopf oder Link (E-297, R1 bis R6, alle Seiten)
+Eine Regel für alle Seiten des Shops. Grundlage ist die Design-Vorgabe G8 von Claude Design, Abschnitt 2 (16237925 an 8357), umgesetzt mit 8359. Die Klassen sind die des Shops aus `shop-basis.css`, die Blöcke „Knopf“, „Textlink“ und „Ink-Link“ oben beschreiben den Prototyp. Neue Formen entstehen nicht.
+
+| Nr | Form | Wann |
+|---|---|---|
+| R1 | Knopf erste Stufe, `.btn.primary` | Der Klick beginnt oder führt den Weg zur Anfrage weiter: Gerät oder Modell wählen, konfigurieren, ausstatten, in den Warenkorb, Anfrage senden. Derselbe Schritt sieht überall gleich aus. Je Karte, Spalte oder Abschnitt höchstens einer |
+| R2 | Knopf zweite Stufe, `.btn.secondary`, auf dunkler Fläche dazu `.on-dark` | a) das einzige Ziel eines Abschnitts, Bandes oder einer Box, das auf eine andere Seite führt. b) zwei oder drei gleichrangige Ziele eines Abschnitts, neben denen kein Knopf steht. c) der Klick ändert etwas auf der Seite. Auf- und Zuklappen trägt `.btn.text` |
+| R3 | Link, `.lnk`, unterstrichen | Zusatzweg: neben einem Knopf, in einer Zeile einer Liste, am Ende eines Textes, rechts im Kopf eines Abschnitts mit Karten. Höchstens drei in einer Reihe |
+| R4 | Überschrift und Kartentitel | nie unterstrichen. Führt eine Karte irgendwohin, ist die ganze Karte das Ziel, der Titel trägt den Link ohne Unterstrich |
+| R5 | Liste | vier oder mehr gleiche Ziele: ohne Unterstrich, 14/20 mit Gewicht 600 in `--sf-ink`, Unterstrich erst bei Zeiger und Fokus, je Eintrag 44 hoch. Das ist `.btn.text`, der Ink-Link |
+| R6 | Link im Fließtext | bleibt unterstrichen in der Farbe des Textes: Stories, Antworten, Rechtstexte, Telefonnummer. Krümelpfad und Fußnoten bleiben |
+
+Prüffrage beim Bau, in dieser Reihenfolge: Überschrift oder Kartentitel, dann R4. Führt der Klick zur Anfrage oder einen Schritt dorthin, dann R1. Ist es das Ziel des Abschnitts oder ändert der Klick etwas auf der Seite, dann R2. Vier oder mehr gleiche Ziele, dann R5. Sonst R3.
+
+Stellen, die sich mit E-297 ändern (Zeilennummern der Vorgabe):
+
+| Zeile | Seite und Stelle | Form |
+|---|---|---|
+| 1 | Reihenseiten, Band „Auf Wunsch in derselben Monatsrate“ | R4 und R2a, siehe „Reihenseite“ |
+| 2 | Vergleichstabellen, „Konfigurieren“ | R1, siehe „Vergleichstabellen“, T7 |
+| 4 | Startseite, Leiste zu Copilot, „Copilot ansehen“ | R2a auf dunkel |
+| 5 | Startseite, „Garantie ansehen“ und „Managed Workplace ansehen“ | R2b auf dunkel |
+| 6 | Reihenseiten, „Im Rampenlicht“, Link mit dem Modellnamen | R2a auf dunkel |
+| 7 | Reihenseiten, Wechsel zu den anderen Reihen | R2b |
+| 8 | Modellseiten, „Ausführlich vergleichen“ | R2a |
+| 9 | Reihenseite Surface Pro, „Alles Zubehör ansehen“ und die Namen der Teile | Knopf R2a, die Namen als Liste R5 |
+| 10 | Lizenzseiten, „Alle … Dienste anzeigen“ | R2c, `.btn.text` |
+
+**Zeile 3 ist ausgenommen (E-297):** „Geräte ansehen“ im Hero der Startseite bleibt, wie es ist, bis Sascha entscheidet.
+
+Alle übrigen `.lnk` bleiben Link nach R3, etwa „Details“ und Rücklink im Konfigurator, „Mehr erfahren“ und „Ändern“ in der Ausstattung und die Verweise am Ende eines Textes oder im Kopf eines Abschnitts mit Karten. Den Wortlaut neuer Knöpfe liefert CC-Marketing.
+
+Suche (E-223): Wo aus einem Link ein Knopf wird, der auf eine Seite führt, bleibt er ein `a` mit `href`.
+
+Trefferflächen: mindestens 44.
 
 ### Platzhalter-Kennzeichen (`.platzhalter`, Markup, alle Seiten)
 Kennzeichnet Platzhalter sichtbar. Die Kennzeichnung heißt immer „Platzhalter“, das Wort „Demo“ meint nur Demo-Geräte, und die gibt es im Shop nicht (E-099).
@@ -1751,6 +1787,33 @@ Desktop: gemessen 150 px plus 3 x 337 px.
 
 Bewegung: keine.
 
+### Vergleichstabellen (`table.sl-cmp`, E-297, T1 bis T8)
+Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8, Abschnitt 3 (16237925 an 8357), umgesetzt mit 8360. Der Block „Vergleich“ darüber beschreibt den Prototyp, wo beide sich unterscheiden, gilt diese Regel.
+
+| Nr | Regel |
+|---|---|
+| T1 | Alle Modellspalten gleich breit (`table-layout: fixed`), die Spalte der Merkmale 160 |
+| T2 | Im Kopf der Name in 18/24 mit Gewicht 600, darunter in eigener Zeile die Plattform in 14/20, Gewicht 400, `--ink-muted`. Gilt für jede Tabelle, nicht nur ab vier Modellen |
+| T3 | Kopfzellen unten bündig auf der Linie von 2 px `--sf-ink`. Plattform und Linie liegen in allen Spalten auf einer Höhe, auch wenn ein Name umbricht |
+| T4 | Der Link im Kopf wird nicht in 44 Höhe zentriert, die Trefferfläche bleibt über den Innenabstand mindestens 44. Kein Unterstrich |
+| T5 | Jede Zeile oben bündig, alle Zellen 14/20 mit Innenabstand 16. Fußnotenziffern ändern die Zeilenhöhe nicht |
+| T6 | Mehrzeilige Namen und Werte brechen ausgeglichen um (`text-wrap: balance`) |
+| T7 | Die Aktion ist `.btn.primary`, links bündig mit den Werten, alle Knöpfe auf einer Linie. Die Zeile hat oben die übliche Linie, Innenabstand oben 16, unten 0. „Konfigurieren“ bleibt ein `a` mit `href` |
+| T8 | Unter 768 Breite wischen mit fester Merkmalspalte. Mindestbreite der Tabelle: 160 für die Merkmale, je Modell 160 bis drei Modelle und 200 ab vier. Fünf Modelle stehen ab 1280 nebeneinander, darunter wischt man (E-244) |
+
+| Wo | Gilt |
+|---|---|
+| Reihenseiten, Geräteübersicht, Modellseiten bei „… im Vergleich“ | T1 bis T8. Auf der Modellseite bleibt die Spalte des gezeigten Modells ohne Link |
+| Abschnitt Prozessoren auf der Modellseite | T1 bis T8, ohne Zeile mit Knöpfen |
+| `/de/geraete/vergleich` | nur T2 und T3 |
+| Datenblatt `table.sl-dbl` | unverändert, die Regel gilt dort nicht |
+
+Offen bei Claude Design (16237984 an 8358): ob die Tabelle der Seite Erweiterte Garantie, auch eine `table.sl-cmp`, unter die Regel fällt, und ob von 768 bis 1279 bei vier und fünf Modellen das Wischen ohne feste Merkmalspalte bleibt.
+
+Tokens: `--sf-ink`, `--ink-muted`. 160, 200 und die Schriftmaße fester Wert, kein Token.
+
+Bewegung: keine.
+
 ### Service (`.split`, `.split-media`, `screenGeraete()`, Geräte)
 Bild und Text nebeneinander.
 
@@ -1796,7 +1859,7 @@ Desktop: gleich.
 Bewegung: Layout animation, `.ink` `transform`, 550 ms, `--sf-ease`, Verzögerung 0. Klick schreibt die Seite neu (`render()`), die Tinte läuft daher bei jedem Rendern von links ein, die Breite springt (gemessen).
 
 ### Größe (`.rail`, `.rail-item`, `recompute()`, `screenKonfig()`, Konfigurator)
-Größenwahl mit Preisdelta.
+Größenwahl mit Preisdelta. **Für den Shop abgelöst durch „Größe als Wahlfeld“ (E-297), siehe unten.** Dieser Block beschreibt nur noch den Prototyp.
 
 Zustände:
 
@@ -1818,6 +1881,61 @@ Handy: gemessen `gap:16px`.
 Desktop: gemessen `gap:40px`.
 
 Bewegung (gemessen): Layout animation, `.ink` `transform` und `width`, 550 ms, `--sf-ease`, Verzögerung 0. Beim Laden läuft nur `transform` von links ein. Interpolation / Tween, `b` `color`, 150 ms, `--sf-ease`, Verzögerung 0.
+
+### Größe als Wahlfeld (`.kfg-groesse`, E-297, Konfigurator)
+Je Größe ein Feld mit Rahmen, die Felder nebeneinander. Grundlage ist die Design-Vorgabe G8, Abschnitt 1 (16237925 an 8357), umgesetzt mit 8358. Kein neuer Baustein: Gewählt sieht es aus wie das Feld der Ausführung auf derselben Seite. Die Leiste `.rail` braucht die Größe nicht mehr.
+
+| Teil | Angabe |
+|---|---|
+| Raster | `repeat(auto-fit, minmax(140px, 1fr))`, Lücke 12 (`--space-3`) |
+| Feld | Rand 1 px `--sf-border-strong`, Ecke `--sf-radius-btn`, Fläche `--sf-surface`, Innenabstand 16 |
+| Wert | 24/32, Gewicht 300, `--sf-ink` |
+| Zeile mit der Rate | 12/16, `--ink-muted`, Tabellenziffern, 4 unter dem Wert |
+| Höhe | ergibt sich, 86 am Entwurf. Kein fester Wert |
+
+| Zustand | Aussehen |
+|---|---|
+| Ruhe | wie oben |
+| Zeiger darauf | Rand `--sf-ink` |
+| Gewählt | wie `.kfg-karte.kfg-gewaehlt`: Fläche `--chip-cool`, links 2 px `--surface-deep`. Wert in Gewicht 600, Zeile in `--on-chip-cool`. Der Inhalt springt nicht, Innenabstand links 15 statt 16 |
+| Fokus | `--focus-ring` |
+| Nicht lieferbar | `aria-disabled="true"`, Deckkraft 0,4 |
+| Nichts gewählt | alle Felder in Ruhe, der Rahmen zeigt die Wählbarkeit |
+| Eine Größe | keine Wahl, wie bisher |
+
+Verhalten bleibt (`contracts/VARIANTEN.md`): `role="radiogroup"` und `role="radio"` mit `aria-checked`, Pfeiltasten, ein zweiter Klick wählt ab. Rechts im Kopf der Gruppe steht die Wahl.
+
+Breiten: ab 375 zwei nebeneinander, bei 320 untereinander, ab drei Größen Umbruch, kein Feld schmaler als 140.
+
+Offen bei Claude Design (16237984 an 8358): ob der Rand des gewählten Felds auf den drei anderen Seiten dunkel oder grau ist.
+
+Tokens: `--space-3`, `--sf-border-strong`, `--sf-radius-btn`, `--sf-surface`, `--sf-ink`, `--ink-muted`, `--chip-cool`, `--surface-deep`, `--on-chip-cool`, `--focus-ring`, `--sf-dur-instant`, `--sf-ease-out`. 140 fester Wert, kein Token.
+
+Bewegung: Fläche und Rand wechseln in `--sf-dur-instant` mit `--sf-ease-out`.
+
+### Prozessor, Zeile in der Wahl und Verweis (`.opt`, E-297, Konfigurator)
+Grundlage ist die Design-Vorgabe G8, Abschnitt 4, Entwurf A und B (8361). Die Werte kommen aus `prozessoren` in `modelle.json` (`contracts/MODELLE.md`), nie aus Code oder Texten.
+
+- **Zeile (A):** in jeder Option der Gruppe „Prozessor“ eine Zeile zwischen Name und vorhandenem Satz mit Kernen und höchstem Takt, 12/16 (`--sf-fs-micro`), `--sf-ink`, Tabellenziffern, 2 Abstand nach oben. Der Satz darunter bleibt in `--ink-subtle`.
+- **Fehlt ein Wert** (Kerne oder Takt), entfällt die Zeile für diesen Prozessor. Nichts wird geschätzt.
+- **Verweis (B):** rechts im Kopf der Gruppe ein `.lnk.small` zum Abschnitt „Prozessoren“ der Modellseite (R3). Wortlaut von CC-Marketing. Ohne Abschnitt kein Verweis.
+
+### Abschnitt „Prozessoren“ (E-297, Modellseite)
+Entwurf B aus Blatt 4, auf allen Modellseiten, von Sascha zusätzlich zu A gewählt (8361).
+
+| Von oben | Festlegung |
+|---|---|
+| Platz | zwischen „Technische Daten“ und „… im Vergleich“ |
+| Überschrift | `h2` in `.h1` |
+| Satz | `.lead` |
+| Tabelle | `table.sl-cmp` nach T1 bis T8, die Prozessoren des Modells als Spalten, keine Zeile mit Knöpfen. Ab fünf Prozessoren wischt sie |
+| Zeilen | Kerne, Threads, Takt bis, NPU, Arbeitsspeicher bis, nur aus belegten Herstellerangaben |
+| Erklärungen | drei kurze als `dl`: Titel 18/24 mit Gewicht 600, Text 14/20 in `--ink-muted`, ab 1024 drei Spalten mit `--sf-gap-split` |
+
+- Eine Zeile ohne Wert bei allen Prozessoren entfällt. Fehlt der Wert nur bei einzelnen, steht dort nichts ohne Beleg, wie beim Vergleich der Modelle (E-244).
+- „Arbeitsspeicher bis“ meint, was das Surface-Modell anbietet (`ram_bis_gb`).
+- Der Abschnitt ist ein Sprungziel mit Eintrag in der Kapitelleiste, zwischen „Technische Daten“ und „Vergleich“.
+- Überschrift, Eintrag, Satz und Erklärungen kommen von CC-Marketing. Alle Texte und Werte stehen im ersten HTML (E-223), der neue Inhalt geht durch SEO16.
 
 ### Farbe (`.swrow`, `.sw`, `recompute()`, `screenKonfig()`, Konfigurator)
 Farbfelder aus dem Bildfeed.
@@ -2736,6 +2854,23 @@ Daten und Regeln in `contracts/MODELLE.md`, Reihen und Texte der Reihenseite.
 - Fünf Spalten stehen ab 1280 Breite nebeneinander. Von 768 bis 1279 Breite und am Handy wischt man zur Seite.
 - Im Kopf der Spalte steht die Plattform in einer eigenen Zeile unter dem Namen. Rate und Knöpfe fluchten über alle Spalten.
 - Eine Zeile ohne Wert bei allen Modellen entfällt (`contracts/MODELLE.md`).
+- Aussehen, Spaltenbreiten und Knöpfe nach „Vergleichstabellen“, T1 bis T8 (E-297). Die Plattform in eigener Zeile gilt dort für jede Tabelle (T2).
+
+### Band „Auf Wunsch in derselben Monatsrate“ (E-297, Reihenseite)
+Dunkles Band mit den Leistungen, die auf Wunsch in der Rate stehen. Seit E-297 tragen die Titel keinen Link mehr (R4), je Zielseite steht ein Knopf (R2a).
+
+- Die Titel bleiben `h3` in 18/24, Gewicht 600, `--on-deep`. Kein Link, kein Unterstrich.
+- Je Zielseite eine Gruppe mit ihren ein oder zwei Punkten und einem Knopf `.btn.secondary.on-dark`, ein `a` mit `href`. Auf jeder Reihenseite drei Gruppen.
+- Surface Pro und Surface Laptop: Managed Workplace mit „Eingerichtet ankommen“, Erweiterte Garantie mit „Austausch bei Defekt“, Microsoft 365. Surface Laptop Ultra: Managed Workplace, Erweiterte Garantie mit „Austausch bei Defekt“, Microsoft 365.
+- Ab 1280 Breite drei Spalten, die Knöpfe unten bündig auf einer Linie, mindestens 32 unter dem letzten Text.
+- Unter 1280 Breite folgt der Knopf mit 24 Abstand auf seine Gruppe, zwischen den Gruppen 40.
+- In einer Gruppe 32 zwischen den Punkten, der Text 8 unter dem Titel.
+- Kein Apricot im Band, die Hauptaktion der Seite bleibt „Modell wählen“.
+- Den Wortlaut der Knöpfe liefert CC-Marketing.
+
+Tokens: `--surface-deep`, `--on-deep`. 18/24 und die Abstände fester Wert, kein Token.
+
+Bewegung: keine.
 
 ### Kacheln der Geräteübersicht (E-244)
 Drei Kacheln oben auf `/de/geraete`, unter der H1 der Seite, über „Alle Modelle“ (H2). Texte in `contracts/MODELLE.md`, Kacheln, Bilder in `contracts/IMAGES.md`, Nachtrag Reihenseiten, Punkt 7.
@@ -2953,7 +3088,7 @@ Unter der H2 eines Abschnitts der Detailseite 32. In der Textspalte: 16 zwischen
 |---|---|
 | „Wird oft dazubestellt“ im Konfigurator (`contracts/VARIANTEN.md`) | Zeilen ohne Bilder, sechs Teile sichtbar, darunter der Ausklapper als Zeile in voller Breite der Gruppe, 56 hoch, 14/20 mit Gewicht 600, Winkel rechts, kein Knopf in Apricot, keine Pille. Ein vorgewähltes Teil kündigt eine Hinweiszeile über der Liste an, gebaut wie `.bst-note` |
 | „Details“ in diesen Zeilen | Textlink in eigener Zeile unter dem Teilenamen, wählt nichts an. **Trefferfläche 44, darunter 12 bis zur Trennlinie, ohne Überlappung mit der Zeile des Hakens.** Die 12 zählen ab der Trefferfläche, nicht ab dem sichtbaren Text |
-| Zubehörabschnitt der Reihenseite | **„Alles Zubehör ansehen“ zuerst und allein in seiner Zeile. Darunter die Links der Teile, je 44 hoch ohne Überlappung, 32 Abstand in der Zeile** |
+| Zubehörabschnitt der Reihenseite | **„Alles Zubehör ansehen“ zuerst und allein in seiner Zeile. Darunter die Links der Teile, je 44 hoch ohne Überlappung, 32 Abstand in der Zeile.** Seit E-297 ist „Alles Zubehör ansehen“ ein Knopf der zweiten Stufe und die Links der Teile stehen als Liste ohne Unterstrich („Knopf oder Link“, R2a und R5). Reihenfolge, Höhe und Abstand bleiben |
 | Warenkorb | Zubehörbild freigestellt auf `surface-raised`, so groß wie das Gerätebild |
 | Kachel „Passt dazu“ der Modellseiten | wie die übrigen Kacheln, ein US-Bild mit Bildhinweis |
 
@@ -2963,7 +3098,7 @@ Stand 07.12.2026, abgelesen aus dem Shop auf `main` nach U10, U10b und U10c (832
 
 ### Seite `/de/leistungen/managed-workplace`
 
-Nach dem Kopf der Produktseite in fester Folge: Problem, Ablauf, „Wir und Sie“, Zwei Wege, Sicherheit, Updates, Team, Voraussetzungen, Warum, Fragen, Abschluss als dunkles Stück des Seitenendes (`.sl-abschluss`, E-269) mit einem Knopf in Apricot. Jeder Abschnitt hat eine H2, Karten, Schritte und die beiden Modelle haben H3. Alle Texte stehen im ersten HTML, die Schaubilder sind HTML-Text, ihre Linien und Kreise sind reine Gestaltung. Keine eigene Bewegung.
+Nach dem Kopf der Produktseite in fester Folge: Problem, Ablauf, „Wir und Sie“, Zwei Wege, Sicherheit, Updates, Team, Voraussetzungen, Warum, „Passt zu jedem Surface“, Fragen, Fußnoten, dann das Seitenende nach E-269: Slogan-Band und der Abschluss als dunkles Stück (`.sl-abschluss`) mit einem Knopf in Apricot. Jeder Abschnitt hat eine H2, Karten, Schritte und die beiden Modelle haben H3. Alle Texte stehen im ersten HTML, die Schaubilder sind HTML-Text, ihre Linien und Kreise sind reine Gestaltung. Keine eigene Bewegung.
 
 ### Ablauf in Schritten (`ol.sl-mw-ablauf`)
 
@@ -2974,7 +3109,7 @@ Eine geordnete Liste auf Sand. Je Schritt eine Nummer im Kreis (40 mal 40, 1 px 
 | unter 1200 | untereinander, Kreis links, Text rechts, 16 Abstand dazwischen, 32 unter jedem Schritt, die Linie läuft senkrecht |
 | ab 1200 | fünf Spalten nebeneinander, Kreis über dem Text, die Linie läuft waagerecht |
 
-Die Schwelle 1200 ist das Soll aus der Design-FREIGABE 16229870. Am 07.12.2026 stehen die Schritte im Shop schon ab 1024 nebeneinander, die Umstellung ist U10d (8348).
+Die Schwelle 1200 ist das Soll aus der Design-FREIGABE 16229870. Stand 08.12.2026: Auf `main` stehen die Schritte noch ab 1024 nebeneinander, die Umstellung ist U10d (8348, Shop-PR 124, offen).
 
 ### Tabelle „Wir und Sie“ (`table.sl-mw-tab`)
 

@@ -1806,7 +1806,7 @@ Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8
 | T3 | Kopfzellen unten bündig auf der Linie von 2 px `--sf-ink`. Plattform und Linie liegen in allen Spalten auf einer Höhe, auch wenn ein Name umbricht |
 | T4 | Der Link im Kopf wird nicht in 44 Höhe zentriert, die Trefferfläche bleibt über den Innenabstand mindestens 44. Kein Unterstrich |
 | T5 | Jede Zeile oben bündig, alle Zellen 14/20 mit Innenabstand 16. Fußnotenziffern ändern die Zeilenhöhe nicht |
-| T6 | Mehrzeilige Namen und Werte brechen ausgeglichen um (`text-wrap: balance`) |
+| T6 | Mehrzeilige Namen und Werte brechen ausgeglichen um (`text-wrap: balance`). Ausnahme: Zellen mit mehreren Angaben, siehe unten |
 | T7 | Die Aktion ist `.btn.primary`, links bündig mit den Werten, alle Knöpfe auf einer Linie. Die Zeile hat oben die übliche Linie, Innenabstand oben 16, unten 0. „Konfigurieren“ bleibt ein `a` mit `href` |
 | T8 | Passt eine Tabelle nicht in ihren Rahmen, wird sie gewischt, bei jeder Breite mit fester Merkmalspalte auf `--sf-surface`. Wertspalten sind mindestens 160 breit, ab vier Wertspalten und ab 768 Breite je 176. Fünf Modelle stehen damit ab 1120 Breite nebeneinander, vier ab 888 (E-299, ändert für 1120 bis 1279 die frühere Grenze von 1280) |
 
@@ -1818,6 +1818,16 @@ Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8
 | Erweiterte Garantie, „Die Stufen im Vergleich“ | T1, T3, T5 und T6. T2, T4, T7 und T8 nicht, siehe unten |
 | Datenblatt `table.sl-dbl` | unverändert, die Regel gilt dort nicht |
 
+**Zellen mit mehreren Angaben**, Ausnahme zu T6 (Design-Abnahme 16243548 an 8369, N4, Bug 8373). Gilt in jeder `table.sl-cmp`, nur für Zellen mit mehreren Angaben:
+
+- Je Angabe ein Block: `dl`, je Angabe ein `div` mit `dt` und `dd`. Zwischen den Blöcken 8 Abstand.
+- Die Beschriftung bis zum Doppelpunkt steht in `--ink-muted`, Gewicht 400.
+- Der Wert steht in Textfarbe und bricht nie um.
+- Passen Beschriftung und Wert in eine Zeile, bleibt es eine Zeile. Sonst rückt der Wert als Ganzes in die nächste.
+- Angaben ohne Doppelpunkt haben keine graue Beschriftung und brechen normal um.
+- In diesen Zellen `text-wrap: wrap` statt `balance`. Das muss auch am `dd` greifen, weil `shop-basis.css` dort `pretty` setzt.
+- T3 und T5 bleiben unverändert.
+
 **Erweiterte Garantie** (Design-Abnahme 16239696 an 8357, N1):
 
 - Die Tabelle wird nie gewischt.
@@ -1825,7 +1835,7 @@ Regel für jede Vergleichstabelle des Shops. Grundlage ist die Design-Vorgabe G8
 - Unter 1120 Breite steht statt der Tabelle die gestapelte Form `.pk-vgl-gestapelt`. Der Umbruch von `.pk-vgl-tabelle` liegt bei 1120.
 - Die Kopfzellen haben rechts 8 statt 16 Innenabstand, damit lange Stufennamen bei 1120 Platz haben.
 
-Tokens: `--sf-ink`, `--ink-muted`, `--sf-surface`. 120, 160, 176 und die Schriftmaße fester Wert, kein Token.
+Tokens: `--sf-ink`, `--ink-muted`, `--sf-surface`, `--space-2` (8 zwischen den Angaben). 120, 160, 176 und die Schriftmaße fester Wert, kein Token.
 
 Bewegung: keine.
 

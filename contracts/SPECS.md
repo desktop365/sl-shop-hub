@@ -46,3 +46,19 @@ Größe abweichen, stehen je Größe getrennt (siehe Aufbau).
 - Nur gesicherte Werte. Was die Quellen nicht eindeutig belegen, fehlt.
 - Keine Preise, keine Raten, keine Firmen- oder Lieferantennamen, keine Quellpfade.
 - Fehlt specs.json oder der Schlüssel, blendet der Shop Datenblatt und Funktionen aus.
+
+## Lenovo (E-307, L03, 8409)
+Stand 10.12.2026. Gilt für die Modelle des Storefronts `lenovo`. Alles oben gilt weiter.
+
+- **Quelle je MTM.** Die Spezifikationen kommen je MTM aus der Spezifikationsdatenbank des Herstellers
+  (PSREF), gelesen **in der Pipeline**, nie im Browser und **nie aus dem Feedtitel** des Lieferanten.
+  Der Feedtitel dient höchstens der Zuordnung, nicht als Wertquelle.
+- **Ebene.** Werte, die je Ausführung abweichen, stehen am Artikel in `specs` von `products.json`
+  (DATA-CONTRACT.md, Abschnitt „Lenovo“), je MTM. Was für das ganze Modell gilt, steht in `specs.json` unter
+  dem Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“.
+- **Nur gesicherte Werte.** Was PSREF für die MTM nicht eindeutig belegt, fehlt. Es wird nicht aus dem
+  Titel, aus einer Nachbar-MTM oder aus Erfahrung ergänzt.
+- **Keine Datenblätter im Hub (E-092).** Weder Herstellerdatenblätter noch Auszüge davon liegen im Repo.
+  Die Texte sind eigene Worte, Werte sind Fakten und dürfen übernommen werden.
+- **Bei Widerspruch** zwischen PSREF und Feedtitel gilt PSREF. Der Lauf meldet den Widerspruch im Bericht
+  der Pipeline, er korrigiert ihn nicht still.

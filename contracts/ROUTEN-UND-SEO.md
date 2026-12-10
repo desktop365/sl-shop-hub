@@ -5,7 +5,7 @@ Fassung 1 vom 25.11.2026, W3 (8097), abgeglichen gegen Shop-`main` `0786e2e`, de
 
 ## 0. Geltung
 - Dieser Vertrag ist die Pflichtquelle für die Punkte 1 (Adressen) und 2 (SEO) der Auswirkungsprüfung nach E-180. Jeder Shop-PR, der eine Route, eine Weiterleitung, eine Kanonik oder die Sitemap berührt, prüft gegen ihn.
-- Er gilt für den Storefront `surface` auf `surface.love`. lenovo.online bekommt einen eigenen Abschnitt, wenn es live geht.
+- Er gilt für den Storefront `surface` auf `surface.love`. Für `lenovo` gilt der Abschnitt 13, Stand 10.12.2026 (L03, 8409), solange der Storefront nicht live ist.
 - Die Werte stehen im Shop-Code: `lib/routen.ts`, `lib/stories/paths.ts`, `next.config.mjs`, `proxy.ts`, `lib/seo/`, `config/storefronts/surface.ts`. Weicht der Code von diesem Vertrag ab, ist das ein Fehler im Code oder es braucht zuerst eine Vertragsänderung per Hub-PR.
 
 ## 1. Hosts
@@ -275,6 +275,43 @@ Abgleich gegen Shop-`main` `0786e2e` und die Live-Seiten. Behoben werden sie mit
 - Änderungen nur per Hub-PR mit Eintrag im CHANGELOG.
 - Neue Seiten, Slugs und Weiterleitungen kommen vor dem Bau hierher (Regel 4.6).
 - Der Master gleicht den Vertrag nach jedem Release mit neuen Adressen gegen die Live-Sitemap ab.
+
+## 13. Lenovo (E-306, E-308, E-100, E-223, L03, 8409)
+Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 4 (Grundregeln für Adressen), Abschnitt 5 (Kanonik) und Abschnitt 8 (Weiterleitungen) gelten sinngemäß mit der Domain des Storefronts. Nach Regel 4.6 steht jede Seite hier, bevor sie gebaut wird.
+
+**Hostname bestimmt die Storefront (E-308).** Die App liest den Hostnamen und lädt daraus den Storefront. Ein Build, eine Datenbank, ein Satz Umgebungsvariablen. Ein Host gehört zu genau einem Storefront, nie darf ein Pfad den Storefront wechseln.
+
+| Host | Storefront | Rolle | Index |
+|---|---|---|---|
+| `lenovo.online` | `lenovo` | kanonische Domain, DNS der Produktion erst nach Gate G0 (E-305) | nein bis Gate G3 |
+| `beta.lenovo.online` | `lenovo` | Vorstufe mit Passwort (E-205), `INQUIRY_DRY_RUN` | nein |
+| jeder andere Host | keiner | wie unbekannter Host in Abschnitt 1 | nein |
+
+**Adressen, Deutsch.** Dieselbe Form wie in Abschnitt 2, die Sprache steht als erstes Segment, aktiv ist nur `de`.
+
+| Pfad | Seitentyp | Grundlage |
+|---|---|---|
+| `/de` | Startseite mit vier Leitreihen und „Alle Reihen“ | E-306 |
+| `/de/geraete` | Geräte nach Reihen, ohne Typ-Ebene, höchstens drei Karten je Zeile, höchstens zwei Filter. Ziel von „Alle Reihen“ | E-100, E-306 |
+| `/de/geraete/{reihe}` | Reihenseite | `key` in `reihen` von `modelle.json` |
+| `/de/geraete/{modell}` | Modellseite | `key` in `modelle.json`, Form `{modellreihe}-{generation}-{plattform}` (MODELLE.md, Abschnitt „Lenovo“) |
+| `/de/geraete/{modell}/konfigurieren` | Zusammenstellung mit Ausführungsliste | E-307 |
+
+- **Leitreihen der Startseite (E-306):** ThinkPad X1 und X, ThinkPad T, ThinkPad P, ThinkBook, dazu „Alle Reihen“. Die Kacheln führen auf die Reihenseite. Die Reihenfolge ist Kuration (E-015). Nach Regel 4.5 zeigt eine Kachel erst auf die Reihenseite, wenn sie live ist.
+- **Reihe und Modell teilen sich das Segment `/de/geraete/`.** Ein Reihenschlüssel ist nie zugleich ein Modellschlüssel (Abschnitt 2).
+- **Modellseite:** Pro Modell, also je Plattform eine eigene Seite. `thinkpad-t14-7-intel` und `thinkpad-t14-7-amd` sind zwei Adressen. Die Ausführung (MTM) hat keine eigene Adresse, sie steht in der Ausführungsliste des Konfigurators.
+- **Vorgängermodelle:** Ein Modell mit dem Etikett „Vorgängermodell“ behält seine Adresse, solange Artikel lieferbar sind. Fällt es aus dem Angebot, gilt Regel 4.1: Die Adresse leitet dauerhaft auf die Reihenseite, nie 404.
+- **Kanonik und Index:** Eine indexierbare Seite hat die absolute, selbstbezogene Kanonik auf `https://` plus kanonischer Domain des Storefronts plus Pfad, ohne Parameter. Konfigurator, Vergleich und Anfrage-Schritte sind wie bei Surface `noindex, follow` oder `nofollow` ohne Kanonik (Abschnitt 2).
+- **Parameter** tragen Zustand, nie eigenen Inhalt (Regel 4.4).
+- **Kein Querverkauf:** Eine Lenovo-Seite verlinkt nie auf `surface.love` und umgekehrt (STOREFRONTS.md Abschnitt 5). Keine Kanonik und keine Weiterleitung zwischen den Domains.
+
+**SEO bis Gate G3 (E-223).** `indexable` bleibt `false` bis Gate G3. Solange gilt für jede Seite des Storefronts:
+- meta `noindex, nofollow` und `X-Robots-Tag: noindex, nofollow`, keine Kanonik (Abschnitt 5, noindex-Seite),
+- `robots.txt` mit `Disallow: /`, leere Sitemap.
+
+Dieser Abschnitt enthält **nur Regeln**. Titel, Beschreibungen, Überschriften und Suchbegriffe legt SL SEO in L11 (8407) fest, sie kommen nach G3 hierher. Die Wortwahl folgt E-240, E-246 und E-216, die Raten stehen nur als „ab … netto im Monat“ aus den Daten (E-099), nie ein Kaufpreis. Der Name des Storefronts ist ein Arbeitsname, gelesen aus der Config (STOREFRONTS.md Abschnitt 7), und steht in keinem Titel fest.
+
+**Pflege.** Änderungen nur per Hub-PR mit Eintrag im CHANGELOG (Abschnitt 12). Mit Gate G3 und der Freigabe von SL SEO wird dieser Abschnitt um Hosts mit Index, Sitemap, Titel und Weiterleitungsliste erweitert.
 
 ## Abgelöst am 04.12.2026 (E-287, H1f)
 Bisher galt im Abschnitt „Zubehörseiten“ (H1, H1c): „`fits` ist keine Bedingung.“ ohne Forderung nach einer Passung, und „**Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7).“

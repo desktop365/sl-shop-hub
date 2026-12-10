@@ -107,6 +107,38 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 
 Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099). Ebenso liegen die Zubehörtexte (`content/de/zubehoer.json`) und die Slugs (`data/zubehoer-slugs.json`) im Shop.
 
+## Lenovo (E-307, E-099, L03, 8409)
+Stand 10.12.2026. Gilt für Artikel des Herstellers Lenovo in `products.json` und `modelle.json`, die der
+Storefront `lenovo` zeigt (STOREFRONTS.md). Alles oben gilt weiter, auch die Grundsätze: nur fertige
+Monatsraten, keine EK-, VK- oder Faktorwerte, nie raten. Keine Bestands- oder Artikelzahlen im Hub (E-092).
+
+**Raten nur aus `products.json` (E-099).** Jede Rate und jedes ab-Rate, auch auf Kacheln und Reihenseiten,
+kommt aus `rates` und `rate_from` des Artikels. `modelle.json` und die Texte tragen keine Rate.
+
+**Felder je Lenovo-Artikel in `products.json`.**
+- `manufacturer` ist `"Lenovo"`. Der Hersteller-Filter des Storefronts schneidet den herstellerneutralen
+  Katalog damit zu (STOREFRONTS.md Abschnitt 4).
+- `msku` und `sku` gelten wie oben. Die **MTM**, zehn Zeichen, ist die Ausführung (MODELLE.md, Abschnitt
+  „Lenovo“) und gleicht `hs_sku` in HubSpot.
+- `specs.model` ist der Modellschlüssel `{modellreihe}-{generation}-{plattform}`, etwa `thinkpad-t14-7-amd`.
+- `specs.platform` kennt zusätzlich `amd`. Intel und AMD sind immer getrennte Modelle.
+- `specs.generation` ist die Generation als Zeichenkette.
+- `specs.gpu`: optional, die Grafik der Ausführung, voller Name, nur mit sicherem Wert. Gilt vor allem für
+  Workstations. Die Grafik ist ein Merkmal der Ausführung, kein Plattformwert (MODELLE.md).
+- Die übrigen Felder von `specs` (`cpu`, `ram_gb`, `storage_gb`, `color`, `size_inch` und so weiter) gelten
+  wie oben, jeder Schlüssel nur mit sicherem Wert. Die Werte kommen aus der Spezifikationsdatenbank des
+  Herstellers je MTM (SPECS.md, Abschnitt „Lenovo“), nicht aus dem Feedtitel.
+- Weitere Lenovo-Felder legen die Nachbarn fest: L04 (8401), L05 (8410), L06 (8411).
+
+**Felder in `modelle.json`.** Die Modelle des Storefronts `lenovo` stehen in `items` mit dem Schlüssel nach
+MODELLE.md, Abschnitt „Lenovo“, und den Feldern `generation`, `platform`, `vorgaenger` und `reihenfolge`
+wie bei Surface. Die Reihen für die Startseite und die Reihenseiten stehen im Block `reihen`.
+
+**Zählung vor dem Storefront-Filter.** Das Feld `imKatalog` zählt **vor** dem Storefront-Filter. Welche
+Folgen das für Kacheln und Zahlen der Reihen hat, regelt L05 (8410). Bis dahin zeigt kein Auftritt eine
+Zahl, die er nicht aus den für seinen Storefront sichtbaren Artikeln gebildet hat (E-306: Modellzahl aus
+den Daten, nie geschätzt).
+
 ## Abgelöst am 04.12.2026 (E-287, H1f)
 Bisher galt beim Feld `fits` (H1c): „Teile in der Slug-Datei werden immer angeboten, auch ohne `fits`. Ist `passt_zu` leer und nennt auch `fits` nichts, gibt es das Teil nur ohne Gerät.“ Zubehör ohne Gerät gibt es seit E-287 Punkt 1 nicht.
 

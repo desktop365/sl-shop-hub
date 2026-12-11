@@ -400,8 +400,9 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
 ## Lenovo (E-307, E-306, L03, 8409)
 Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
 und bleiben unverändert. Wo dieser Abschnitt abweicht, gilt er für Lenovo. Er löst für Lenovo die Stufen
-aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos, Datenblätter,
-Bestands- oder Artikelzahlen und keine Preise (E-092).
+aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos,
+Bestands- oder Artikelzahlen und keine Preise (E-092). Ausnahme sind allein die PSREF-Datenblätter (E-323,
+SPECS.md, Abschnitt „Lenovo“).
 
 ### Modellschlüssel
 `{modellreihe}-{generation}-{plattform}`, derselbe Aufbau wie bei Surface, `edition` heißt hier

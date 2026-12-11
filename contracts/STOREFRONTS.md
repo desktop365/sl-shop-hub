@@ -67,9 +67,10 @@ Marke würde den Einmarken-Charakter zerstören.
   Mail-Absender, SEO, alles was der Kunde sieht.
 
 ## 7. Lenovo (E-304, E-305, E-308, E-309, L03, 8409)
-Stand 10.12.2026. Dieser Abschnitt gilt für den Storefront `lenovo`. Er enthält keine Logos, Motive,
-Herstellerfotos, Datenblätter, Bestands- oder Artikelzahlen, Kundennamen und keine EK, VK oder Faktoren
-(E-092).
+Stand 10.12.2026, Nachtrag 11.12.2026 (E-324). Dieser Abschnitt gilt für den Storefront `lenovo`. Er enthält
+keine Logos, Motive, Herstellerfotos, Bestands- oder Artikelzahlen, Kundennamen und keine EK, VK oder
+Faktoren (E-092). Einzige Ausnahme von E-092 sind die PSREF-Datenblätter (E-323, SPECS.md, Abschnitt
+„Lenovo“).
 
 **Marke und Recht (E-305).**
 - Lenovos veröffentlichte Markenregeln untersagen Lenovo-Marken in eigenen Produktnamen und in der
@@ -83,7 +84,34 @@ Herstellerfotos, Datenblätter, Bestands- oder Artikelzahlen, Kundennamen und ke
 - **Kein „Lenovo as a Service“** als Angebotsname. „Device as a Service“ vertreibt Lenovo selbst unter
   TruScale.
 - Ob SL Deutschland ein Partner-Kennzeichen aus Lenovo 360 führen darf, wird in der ersten
-  Partnerportal-Sitzung geprüft.- Keine Rechtsberatung. Vor dem Livegang prüft ein Anwalt Domain, Name und Rechtstexte.
+  Partnerportal-Sitzung geprüft. Bis dahin steht im Hinweis nur „Authorized Reseller“ als Text, kein Logo
+  (E-324 Punkt 4).
+- **Keine Anwaltsprüfung als Livegang-Bedingung (E-324).** Die Prüfung durch einen Anwalt vor dem Livegang
+  entfällt auf Saschas Wort, die Verantwortung liegt bei Sascha. Die Gates bleiben: G0 (schriftliche
+  Zustimmung von Lenovo zu Domain und Wortmarke, E-305) und G3 (SL SEO gibt `indexable` frei), dazu die
+  Release-Genehmigung durch Sascha und der Merge durch den SL Shop Master V3 (E-310, E-253). Ein Gate ändert
+  nur eine eigene ENTSCHEIDUNG, die das Gate im Wortlaut nennt.
+
+**Hinweistexte des Storefronts `lenovo` (E-324).** Pflichtinhalt, nur Text: kein Logo, kein Partner-Kennzeichen,
+keine Wortmarke als Bild (E-324 Punkt 4, E-092). Der Wortlaut ist verbindlich. CC-Shop trägt ihn in
+`content/de/recht.json` ein, je Storefront unter `storefronts.lenovo.hinweis`. Die Texte gehen nicht wortgleich
+in Marketing-Texte ein, werden nicht übersetzt, bevor CC-i18n einen Auftrag hat, und gehören in keine
+Surface-Seite. „Authorized Reseller“ bleibt auch im deutschen Satz so stehen.
+
+| Schlüssel unter `storefronts.lenovo.hinweis` | Wo | Wortlaut |
+|---|---|---|
+| `reseller` | Footer auf jeder Seite, Impressum | Die SL Deutschland GmbH ist Lenovo Authorized Reseller. |
+| `unabhaengig` | Footer direkt hinter `reseller`, Impressum | lenovo.online ist ein Angebot der SL Deutschland GmbH. Die Lenovo Group Limited betreibt diese Website nicht und ist nicht Vertragspartner der hier angefragten Leistungen. |
+| `marken` | Footer, Impressum | Lenovo, ThinkPad und ThinkBook sind Marken oder eingetragene Marken der Lenovo Group Limited oder ihrer Tochtergesellschaften. Intel, AMD, Qualcomm Snapdragon, Microsoft und Windows sind Marken ihrer jeweiligen Inhaber. Alle weiteren genannten Produkt- und Firmennamen können Marken ihrer jeweiligen Inhaber sein. |
+| `quelle` | Modellseite unter den technischen Daten und unter dem Download „Datenblatt“ | Technische Angaben nach Lenovo PSREF und lenovo.com, Stand {datum}. Maßgeblich ist die Ausstattung im Angebot. |
+| `abbildung` | Modellseite und Reihenseite, unter der Bildstrecke | Abbildungen können vom gelieferten Gerät abweichen, etwa in Farbe, Anschlüssen oder Tastaturbelegung. |
+
+- `{datum}` in `quelle` ist das Abrufdatum der Daten aus dem Katalog (SPECS.md), kein fester Text.
+- Die Marken in `marken` stehen nach Fund der Listung: ThinkPad, ThinkBook und Lenovo V, „Lenovo“ deckt V ab.
+  Kommt eine weitere Lenovo-Marke in den Katalog, etwa Yoga oder Legion, wird sie in Satz 1 ergänzt.
+- Die Schlüsselnamen folgen dem Schema von `recht.json` (Blöcke je Bereich, Platzhalter in geschweiften
+  Klammern). Der Wortlaut bleibt, die Namen darf der Bau dem Schema anpassen, wenn der Vertrag nachzieht.
+- Keine Rechtsberatung durch diesen Kontrakt.
 
 **Werte des Storefronts `lenovo`.**
 

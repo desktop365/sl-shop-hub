@@ -58,7 +58,43 @@ Stand 10.12.2026. Gilt für die Modelle des Storefronts `lenovo`. Alles oben gil
   dem Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“.
 - **Nur gesicherte Werte.** Was PSREF für die MTM nicht eindeutig belegt, fehlt. Es wird nicht aus dem
   Titel, aus einer Nachbar-MTM oder aus Erfahrung ergänzt.
-- **Keine Datenblätter im Hub (E-092).** Weder Herstellerdatenblätter noch Auszüge davon liegen im Repo.
-  Die Texte sind eigene Worte, Werte sind Fakten und dürfen übernommen werden.
 - **Bei Widerspruch** zwischen PSREF und Feedtitel gilt PSREF. Der Lauf meldet den Widerspruch im Bericht
   der Pipeline, er korrigiert ihn nicht still.
+
+### Quellen, Fakten und Texte (E-318, Nachtrag 11.12.2026)
+- **Quellen:** die öffentlichen Seiten lenovo.com/de und psref.lenovo.com, gelesen in der Pipeline oder als
+  Rohmaterial außerhalb von Repo und Shop. Ausgenommen sind Preise, Aktionen und Lieferzeiten (E-314).
+- **Fakten und Werte 1:1.** Was eine Tatsache ist, wird wortgleich aus PSREF und lenovo.com/de übernommen:
+  Prozessor, Arbeitsspeicher, Speicher, Display, Anschlüsse, Maße, Gewicht, Akku, Zertifizierungen als Text
+  und andere Zahlen und Bezeichnungen. Nur gesicherte Werte (Regel oben).
+- **Fließtexte in eigenen Worten (E-172).** Feature-Beschreibungen, Einleitungen und alle werblichen Texte
+  stehen **nie wortgleich** im Shop. Sie schreibt CC-Marketing in `content/de/modelle/`. Die wortgleichen
+  Rohtexte bleiben Quellenmaterial außerhalb von Repo und Shop.
+- **`datenblatt` und `funktionen`:** Die Gruppen und die Reihenfolge von `datenblatt` bleiben wie im
+  Abschnitt „Aufbau“ oben, auch für Lenovo. Die Werte darin sind die Fakten nach dem Punkt davor,
+  `funktionen` sind Texte und folgen der Regel zu Fließtexten.
+- **Nicht übernommen** werden Logos, Wortmarken, Siegel und Zertifizierungslogos als Bild, Bewertungen sowie
+  Fragen und Antworten (E-318 Punkt 3).
+- **Stand der Zusage:** mündlich, die schriftliche Bestätigung steht aus. Bis dahin geht nichts live und
+  `indexable` bleibt `false` (E-305, Gates G0 und G3).
+- **Kennzeichnung im Shop:** Der Quellenhinweis zu den Produktangaben steht unter den technischen Daten
+  (STOREFRONTS.md Abschnitt 7, Schlüssel `quelle`, E-324).
+
+### PSREF-Datenblatt als Download (E-323)
+Das PSREF-Datenblatt (PDF) eines Lenovo-Modells darf im Hub liegen und im Shop als Download „Datenblatt“ auf
+der Modellseite stehen. **Das ist die einzige Ausnahme von E-092.** Logos, Wortmarken, Siegel, Herstellerfotos
+und andere Motive bleiben draußen.
+
+- **Feld:** `datenblatt_pdf` je Modellschlüssel in `specs.json` (Feld und Ablageort in DATA-CONTRACT.md,
+  Abschnitt „Lenovo“). Der Wert ist der Dateiname, ohne Pfad. Fehlt das Feld, zeigt die Modellseite keinen
+  Download.
+- **Dateiname:** `{modellschluessel}-datenblatt.pdf`, der Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“,
+  etwa `thinkpad-t14-7-amd-datenblatt.pdf`. Kleinbuchstaben, Ziffern und Bindestriche.
+- **Ablage im Hub:** `datenblaetter/lenovo/`. Die Dateien selbst legt CC-Bilder oder CC-Hub nach der
+  Lieferung des LO Shop Master ab (Quelle `source\lenovo\`), nie in dem PR, der diesen Vertrag ändert.
+- **Hinweis, keine Bedingung:** Der Hub ist öffentlich, jeder kann die Dateien lesen und kopieren. Die Zusage
+  ist mündlich, die schriftliche Bestätigung steht aus. Empfohlen ist, dass sie die Weitergabe der
+  Datenblätter ausdrücklich nennt (E-323 Punkt 3). Ob Dateien schon vor der Bestätigung im Hub liegen,
+  entscheidet der LO Shop Master mit der Lieferung (E-318 Punkt 5).
+- **Anzeige:** Unter dem Download steht der Quellenhinweis (STOREFRONTS.md Abschnitt 7, Schlüssel `quelle`).
+  Wie der Shop die Datei ausliefert, legt der Auftrag an CC-Shop fest.

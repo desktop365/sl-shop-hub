@@ -6,8 +6,26 @@ Gilt vor allen folgenden Abschnitten, wo sie widersprechen. Der Leitsatz
 „Das Sortiment ist immer sichtbar“ gilt nur für Platin, Schwarz und Geräte ohne
 bekannte Farbe.
 
+### 0. Geltung je Storefront (E-320, 11.12.2026)
+Die Farbregel gilt je Storefront (STOREFRONTS.md):
+- **`surface`:** E-195 gilt unverändert, die Punkte 1 bis 4 unten. Nur Platin, Schwarz oder ohne Farbe.
+- **`lenovo`:** Die Farbe blendet **keinen Artikel aus**. Jede Farbe aus PSREF und Feed ist sichtbar, etwa
+  Black, Storm Grey, Luna Grey, Cosmic Blue oder Arctic Grey. Die Tabelle in Punkt 2 und das Ausblenden in
+  Punkt 3 gelten dort nicht.
+  - Die Farbe steht am Artikel in `specs.color` mit dem Wert, den PSREF nennt, nur gesicherte Werte
+    (SPECS.md, Abschnitt „Lenovo“). Fehlt der Wert, ist der Artikel sichtbar, ohne Farbangabe.
+  - Angezeigt wird die Farbe in der Schreibweise aus `specs.color`, nicht auf Platin oder Schwarz
+    zurückgeführt. Der Filter Farbe (VARIANTEN.md) bietet alle Werte an und erscheint weiter nur bei mehr als
+    einem Wert.
+  - Die Rate „ab …“ rechnet sich aus allen sichtbaren Ausführungen, also in jeder Farbe.
+  - Warenkorb, Anfrage, Alternativen im späten Check, Ausstattung und geteilte Links (`?pos=`) lehnen keine
+    Farbe ab. „Andere Farbe“ heißt dort jede andere Farbe desselben Modells.
+  - Bilder: Der Bildmodell-Schlüssel und der Rückfall stehen in IMAGES.md, Nachtrag Lenovo, Punkt 5. Die
+    Erbregel „andere Farbe erbt Platinum“ gilt nicht.
+- Ein weiterer Storefront bekommt hier einen eigenen Eintrag, bevor er eine Farbregel nutzt.
+
 ### 1. Grundsatz
-Der Shop verkauft nur an Unternehmen und zeigt deshalb nur Geräte in **Platin**
+Gilt für `surface`. Der Shop verkauft nur an Unternehmen und zeigt deshalb nur Geräte in **Platin**
 und **Schwarz**. Andere Farben sind Consumer-Geräte und werden ausgeblendet.
 Ein Artikel ohne bekannte Farbe bleibt sichtbar, ohne Farbangabe.
 

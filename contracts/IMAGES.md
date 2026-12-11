@@ -844,3 +844,25 @@ Die Reihenfolge der Anzeige folgt den Texten.
 - **Unbekannte `id`:** wird nicht gezeigt.
 - **`hochkant`, `film` oder `film_hochkant` ist `null`:** wie im Nachtrag
   Reihenseiten, Punkt 4.
+
+## Nachtrag Lenovo, Stand 10.12.2026 (E-264, E-092, E-307, L03, 8409)
+
+Gilt für Bilder des Storefronts `lenovo`. Alles oben gilt weiter, soweit es nicht Surface-Medien betrifft.
+
+### 1. Quellen-Rangfolge
+1. **Partner Hub** des Herstellers, die Quelle der Wahl.
+2. **PSREF**, die Spezifikationsdatenbank des Herstellers, nur wo der Partner Hub für die Ausführung nichts liefert.
+
+Der Partner Hub geht vor PSREF. Eine tiefere Quelle ersetzt eine höhere nie still. Welche Quelle ein Bild hat, steht im Abdeckungsbericht und im Download-Protokoll der Bild-Strecke (Fassung 3, Punkt 8), nicht in `medien.json`.
+
+### 2. Beschaffung im Fenster-Tab
+Die Bilder aus dem Partner Hub werden im **Fenster-Tab gemeinsam mit Sascha** geholt (E-264). Keine Rolle meldet sich dort mit Zugangsdaten an, niemand tippt Passwörter oder Secrets ein und löst keine CAPTCHAs (Manifest, Abschnitt 11).
+
+### 3. Keine Lenovo-Medien in KI-Generatoren
+Lenovo-Medien, also Herstellerfotos, Bilder aus PSREF und Filme, gehen **nie** in einen KI-Generator, weder als Vorlage noch als Referenz noch zum Erweitern, Freistellen oder Hochskalieren mit einem Dienst, der sie hochlädt. Bearbeitet wird nur mit lokalen Werkzeugen der Bild-Strecke.
+
+### 4. Grenzen im Hub (E-092)
+Im öffentlichen Hub liegen keine Logos, Motive, Herstellerfotos und keine Datenblätter von Lenovo, auch nicht als Beispiel oder Platzhalter. Die Bilder liegen im Bucket und in `sl-bilder` (privat), nicht im Hub. Die Schemas oben gelten für Lenovo unverändert, Schlüssel und Ansichten folgen dem Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“. Der Name im Auftritt steht nie fest in einer Bilddatei, er kommt aus der Config des Storefronts (STOREFRONTS.md Abschnitt 7).
+
+### 5. Wenn etwas fehlt
+Fehlt ein Bild, steht die Karte als Text, wie in den Abschnitten „Wenn etwas fehlt“ oben. Es gibt kein Ersatzbild von einer anderen Marke und kein Surface-Bild auf `lenovo`.

@@ -29,11 +29,12 @@ aktiv ist, steht je Storefront unter aktive Märkte und in MARKETS.md.
 | id | Domain | Hersteller | Marken-Identität | Märkte | Status |
 |---|---|---|---|---|---|
 | surface | surface.love | Microsoft Surface | Herz und Cyan | Deutschland aktiv, USA vorbereitet | aktiv |
-| lenovo | lenovo.online | Lenovo | eigene Marke, noch zu gestalten | Deutschland aktiv, USA vorbereitet | vorbereitet |
+| lenovo | lenovo.online | Lenovo | eigene Marke, noch zu gestalten, Arbeitsname (Abschnitt 7) | Deutschland aktiv, USA vorbereitet | vorbereitet, `indexable: false` bis G3 |
 
 - surface ist der bestehende Auftritt und der Referenzfall.
 - lenovo ist angelegt und noch nicht live. Er geht mit derselben Codebasis und demselben Bestandsmodell an
-  den Start, sobald Marke, Recht und Sortiment stehen.
+  den Start, sobald Marke, Recht und Sortiment stehen. Gebaut wird bis dahin auf beta hinter Passwort
+  (E-305, Gate G0). Die Werte stehen im Abschnitt 7.
 
 ## 4. Felder je Storefront
 - **id** stabiler Schlüssel, klein geschrieben, zum Beispiel surface, lenovo. Wird in Daten und in HubSpot
@@ -65,14 +66,59 @@ Marke würde den Einmarken-Charakter zerstören.
 - Getrennt: Domain, Marke und Optik, Sortiment über den Hersteller-Filter, rechtliche Texte, Kontaktdaten,
   Mail-Absender, SEO, alles was der Kunde sieht.
 
-## 7. Hinweis zu Lenovo
-Der Name lenovo.online und die Verwendung des Lenovo-Logos unterliegen den Partner- und Markenregeln von
-Lenovo. Beides ist vor dem Livegang gegen den Partnervertrag zu prüfen, Domainname, Logo, Wortmarke in
-Titeln und Metadaten sowie die Darstellung als Händler. Ergibt die Prüfung eine Einschränkung, ändert das
-nur die Marken-Identität dieses Storefronts, nicht das Modell.
+## 7. Lenovo (E-304, E-305, E-308, E-309, L03, 8409)
+Stand 10.12.2026. Dieser Abschnitt gilt für den Storefront `lenovo`. Er enthält keine Logos, Motive,
+Herstellerfotos, Datenblätter, Bestands- oder Artikelzahlen, Kundennamen und keine EK, VK oder Faktoren
+(E-092).
+
+**Marke und Recht (E-305).**
+- Lenovos veröffentlichte Markenregeln untersagen Lenovo-Marken in eigenen Produktnamen und in der
+  Stammdomain einer eigenen Website. Domain lenovo.online und Wortmarke brauchen deshalb eine schriftliche
+  Zustimmung von Lenovo. Das ist Gate G0.
+- **Gate G0:** Bis zur Zustimmung oder zu einem Ersatznamen gibt es keine öffentliche Seite, kein DNS der
+  Produktion und keine fertige Wortmarke. Gebaut wird auf beta hinter Passwort.
+- **Name:** Der Name im Auftritt ist ein **Arbeitsname** und endgültig erst nach G0. Im Code ist er eine
+  einzige Zeile in `config/storefronts/lenovo.ts`. Kein Text, kein Titel und keine Datei darf ihn an
+  anderer Stelle fest einbauen, alle lesen ihn aus der Config.
+- **Kein „Lenovo as a Service“** als Angebotsname. „Device as a Service“ vertreibt Lenovo selbst unter
+  TruScale.
+- Ob SL Deutschland ein Partner-Kennzeichen aus Lenovo 360 führen darf, wird in der ersten
+  Partnerportal-Sitzung geprüft.- Keine Rechtsberatung. Vor dem Livegang prüft ein Anwalt Domain, Name und Rechtstexte.
+
+**Werte des Storefronts `lenovo`.**
+
+| Feld | Wert |
+|---|---|
+| `id` | `lenovo` |
+| Status | vorbereitet |
+| `indexable` | `false`, bis Gate G3. Gilt für alle Seiten, auch die Sitemap (leer) und robots.txt (`Disallow: /`), Regeln wie für Testdomains in ROUTEN-UND-SEO.md Abschnitt 1 |
+| Hersteller-Filter | Lenovo |
+| Domains | `lenovo.online` kanonisch, `beta.lenovo.online` Vorstufe. DNS der Produktion erst nach G0 (E-308) |
+| Hostname | bestimmt die Storefront (E-308), siehe ROUTEN-UND-SEO.md Abschnitt „Lenovo“ |
+| Name im Auftritt | Arbeitsname, eine Zeile in `config/storefronts/lenovo.ts` |
+| Aktive Märkte | Deutschland, USA vorbereitet, wie in der Tabelle oben |
+
+**Hosting (E-308).** Variante H1: `lenovo.online` und `beta.lenovo.online` als zweite Domains an denselben
+Hostinger-Websites wie `surface.love` und `beta.surface.love`. Ein Build, eine Datenbank, ein Satz
+Umgebungsvariablen, der Storefront ergibt sich aus dem Hostnamen. Nur wenn H1 nicht geht, gilt H2, eine
+eigene Hostinger-Website aus demselben Zweig. Die Website worklove.shop wird in keinem Fall gelöscht oder
+neu angelegt. `beta.lenovo.online` ist wie `beta.surface.love` mit Passwort geschützt (E-205) und läuft mit
+`INQUIRY_DRY_RUN`.
+
+**Lenovo-Regeln, die den Storefront betreffen.**
+- Der Hersteller-Filter aus Abschnitt 5 gilt auch hier. Auf `lenovo` ist nie ein Surface-Gerät zu sehen.
+- Modellschlüssel und Ausführungen nach MODELLE.md, Abschnitt „Lenovo“. Zählung und Filter des Katalogs
+  nach DATA-CONTRACT.md, Abschnitt „Lenovo“.
+- Release: Die erste Lenovo-Woche läuft unter den Regeln von E-253, ein Konto, nur der SL Shop Master V3
+  mergt und bringt einen Stand auf den Weg nach `release` (E-309). Der Umbau des GitHub-Zugangs ist eine
+  Story in LO-E8 und ist erledigt, bevor Stufe 2 (alle Reihen) beginnt. Der LO Shop Master mergt nie und
+  öffnet keine PRs nach `release`.
 
 ## 8. Offene Punkte
-- Marken-Identität für lenovo, Logo, Tokens, Name im Auftritt.
-- Ergebnis der Partner- und Markenprüfung.
-- Sortimentsschnitt für lenovo, welche Lenovo-Linien der Storefront zeigt.
+- Marken-Identität für lenovo, Logo, Tokens, Name im Auftritt. Die Gestaltung liegt bei Claude Design im
+  eigenen Chat für lenovo.online (E-311), Logos und Motive bleiben im Hub ausgeschlossen (E-092).
+- Ergebnis der Partner- und Markenprüfung, Gate G0 (E-305).
+- Sortimentsschnitt für lenovo, welche Lenovo-Linien der Storefront zeigt. Die Leitreihen der Startseite
+  stehen in ROUTEN-UND-SEO.md (E-306), der Rest folgt mit Stufe 2.
 - Absenderadressen und Postfächer je Storefront.
+- Ergebnis der Hosting-Prüfung H1 durch den VS-Code-Master (E-308).

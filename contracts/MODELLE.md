@@ -382,6 +382,63 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
   einzelnen Kachel, entfällt nur diese.
 - Raten nur als Platzhalter, wie in den Texten der Reihenseite (E-099).
 
+## Lenovo (E-307, E-306, L03, 8409)
+Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
+und bleiben unverändert. Wo dieser Abschnitt abweicht, gilt er für Lenovo. Er löst für Lenovo die Stufen
+aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos, Datenblätter,
+Bestands- oder Artikelzahlen und keine Preise (E-092).
+
+### Modellschlüssel
+`{modellreihe}-{generation}-{plattform}`, derselbe Aufbau wie bei Surface, `edition` heißt hier
+`generation`.
+- `modellreihe`: die Reihe samt Größe oder Typ, so wie der Hersteller sie führt, etwa `thinkpad-t14`.
+  Form nach ROUTEN-UND-SEO.md Regel 4.3.
+- `generation`: die Generation, wie der Hersteller sie zählt, als Zeichenkette.
+- `plattform`: `intel`, `amd`. Der Wert `amd` kommt für Lenovo neu dazu. Weitere Plattformwerte kommen nur
+  über diesen Kontrakt.
+
+Beispiele: `thinkpad-t14-7-intel` und `thinkpad-t14-7-amd` sind zwei Modelle, jedes mit eigener Modellseite
+und eigenem Konfigurator.
+
+Der Modellschlüssel ist wie bei Surface die Adresse der Modellseite, `/de/geraete/{schluessel}`. Der Shop
+bildet ihn nie selbst. Ein Modellschlüssel ist nie zugleich ein Reihenschlüssel.
+
+### Grafik der Workstations
+Die Grafik der Workstations (etwa der ThinkPad-P-Reihe) ist **kein Plattformwert**. Sie ist ein Merkmal
+der Ausführung, Feld `gpu` in `specs` (DATA-CONTRACT.md, Abschnitt „Lenovo“). Zwei Ausführungen mit
+unterschiedlicher Grafik gehören zum selben Modell, wenn Reihe, Generation und Plattform gleich sind.
+
+### Ausführung
+Eine Ausführung ist ein Artikel mit seiner **MTM**, zehn Zeichen, dieselbe Zeichenfolge wie `hs_sku` in
+HubSpot (HUBSPOT.md). Die MTM ist der Schlüssel der Ausführung im Konfigurator und in der Datenübergabe.
+
+### Reihenseite und Vorgängermodelle
+- Auf der Reihenseite steht die **aktuelle Generation vorn**.
+- Ältere Generationen erscheinen nur, **solange Artikel lieferbar sind**, und tragen das Etikett
+  „Vorgängermodell“. Das Feld dafür ist `vorgaenger` (Abschnitt „Aufbau modelle.json“).
+- Ein Modell ohne gelistete lieferbare Ausführung erscheint nicht (Regel oben).
+
+### Konfigurator (E-307, nach P1 und E-281)
+- Filter in fester Folge, **jeder nur bei mehr als einem Wert**. Darunter die **Ausführungsliste** mit Rate
+  und Verfügbarkeit je Artikel.
+- Nichts springt, unpassende Werte stehen ausgegraut. Die Regeln von VARIANTEN.md gelten.
+- Raten nur aus `products.json` (E-099).
+
+### Reihen und Startseite (E-306, E-100)
+- Die Startseite von `lenovo.online` zeigt **vier Leitreihen** und „Alle Reihen“: ThinkPad X1 und X,
+  ThinkPad T, ThinkPad P, ThinkBook. Je Kachel die ab-Rate und die Modellzahl **aus den Daten**, nie
+  geschätzt. Die Reihenfolge ist Kuration (E-015).
+- Die Geräteseite bleibt nach E-100 **nach Reihen** gegliedert, ohne Typ-Ebene, höchstens drei Karten je
+  Zeile und höchstens zwei Filter.
+- E-306 löst E-100 nur für die Startseite ab.
+- Die Reihen sind je Storefront getrennt. Ein Surface-Besucher sieht nie eine Lenovo-Reihe, ein
+  Lenovo-Besucher nie eine Surface-Reihe (STOREFRONTS.md Abschnitt 5). Wie der Storefront am Eintrag
+  geführt wird, legt L05 (8410) mit dem Filter fest.
+
+### Spezifikationen
+Die Spezifikationen je MTM kommen aus der Spezifikationsdatenbank des Herstellers (PSREF) in der
+Pipeline, nie aus dem Feedtitel (SPECS.md, Abschnitt „Lenovo“).
+
 ## Nicht in modelle.json
 Keine Texte außer `title`, `title_short` und `titel` in `reihen` und in `gruppen`. Einleitung, Prozessor-Hinweis,
 Kapitel, Vorteile, FAQ und Fußnoten pflegt der Shop unter content/de/modelle/.

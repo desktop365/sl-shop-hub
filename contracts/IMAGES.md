@@ -858,6 +858,8 @@ Eine tiefere Quelle ersetzt eine höhere nie still. Welche Quelle ein Bild hat, 
 
 **Stand der Zusage.** Sie ist mündlich, die schriftliche Bestätigung des Herstellers steht aus (E-318 Punkt 5). Bis dahin gilt: Sammeln und Rohmaterial anlegen ist zulässig, **nichts geht live**, kein Lenovo-Bild und kein Lenovo-Film kommt in den öffentlichen Bucket, und `indexable` bleibt `false` (E-305, Gates G0 und G3, STOREFRONTS.md Abschnitt 7). Das Verbot gilt, bis die schriftliche Bestätigung vorliegt.
 
+**Ausnahme nach E-326 (Beweismodell).** Die Bilder des Beweismodells ThinkPad T14 Gen 7 dürfen vor der schriftlichen Bestätigung nach `slshopv2-media`, solange `indexable` `false` ist und beta.lenovo.online hinter Passwort steht. Alle anderen Lenovo-Bilder und alle Filme warten weiter auf die Bestätigung.
+
 ### 2. Beschaffung
 - **Partner Hub:** Die Bilder werden im **Fenster-Tab gemeinsam mit Sascha** geholt (E-264). Keine Rolle meldet sich dort mit Zugangsdaten an, niemand tippt Passwörter oder Secrets ein und löst keine CAPTCHAs (Manifest, Abschnitt 11).
 - **lenovo.com/de und PSREF** sind öffentliche Seiten. Die Dateien kommen in der Bildsitzung der Reihe ins Eingangsverzeichnis (bei Filmen holt sie der LO Shop Master, E-322), CC-Bilder verarbeitet sie. Ausgenommen bleiben Preise, Aktionen und Lieferzeiten (E-314).

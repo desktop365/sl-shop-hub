@@ -121,7 +121,8 @@ kommt aus `rates` und `rate_from` des Artikels. `modelle.json` und die Texte tra
 - `msku` und `sku` gelten wie oben. Die **MTM**, zehn Zeichen, ist die Ausführung (MODELLE.md, Abschnitt
   „Lenovo“) und gleicht `hs_sku` in HubSpot.
 - `specs.model` ist der Modellschlüssel `{modellreihe}-{generation}-{plattform}`, etwa `thinkpad-t14-7-amd`.
-- `specs.platform` kennt zusätzlich `amd`. Intel und AMD sind immer getrennte Modelle.
+- `specs.platform` kennt zusätzlich `amd`. `snapdragon` gilt wie bei Surface auch für Lenovo, etwa
+  `thinkpad-t14s-7-snapdragon`. Intel, AMD und Snapdragon sind immer getrennte Modelle.
 - `specs.generation` ist die Generation als Zeichenkette.
 - `specs.gpu`: optional, die Grafik der Ausführung, voller Name, nur mit sicherem Wert. Gilt vor allem für
   Workstations. Die Grafik ist ein Merkmal der Ausführung, kein Plattformwert (MODELLE.md).

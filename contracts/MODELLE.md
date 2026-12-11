@@ -410,11 +410,12 @@ SPECS.md, Abschnitt „Lenovo“).
 - `modellreihe`: die Reihe samt Größe oder Typ, so wie der Hersteller sie führt, etwa `thinkpad-t14`.
   Form nach ROUTEN-UND-SEO.md Regel 4.3.
 - `generation`: die Generation, wie der Hersteller sie zählt, als Zeichenkette.
-- `plattform`: `intel`, `amd`. Der Wert `amd` kommt für Lenovo neu dazu. Weitere Plattformwerte kommen nur
-  über diesen Kontrakt.
+- `plattform`: `intel`, `amd`, `snapdragon`. Der Wert `amd` kommt für Lenovo neu dazu, `snapdragon` gilt wie
+  bei Surface (Herstellername der Plattform). Weitere Plattformwerte kommen nur über diesen Kontrakt.
 
 Beispiele: `thinkpad-t14-7-intel` und `thinkpad-t14-7-amd` sind zwei Modelle, jedes mit eigener Modellseite
-und eigenem Konfigurator.
+und eigenem Konfigurator. Die Listung führt außerdem das ThinkPad T14s Gen 7 mit Snapdragon (drei MTM),
+Schlüssel `thinkpad-t14s-7-snapdragon`.
 
 Der Modellschlüssel ist wie bei Surface die Adresse der Modellseite, `/de/geraete/{schluessel}`. Der Shop
 bildet ihn nie selbst. Ein Modellschlüssel ist nie zugleich ein Reihenschlüssel.

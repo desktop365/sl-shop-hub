@@ -260,12 +260,27 @@ aus derselben gepflegten Tabelle wie die Modelle.
   gelisteten Ausführungen (`listed`) des Modells `copilot_plus` tragen
   (DATA-CONTRACT.md). Trägt es nur ein Teil, steht an der Karte keines. Die
   Ausführung selbst trägt es weiter nach VARIANTEN.md. Gilt für jede
-  Modellkarte.
+  Modellkarte. Für die Vergleichstabelle gilt die Regel „Zeile Copilot+ im
+  Vergleich“ unten (E-303).
 - **Vergleich:** Die Spalten folgen der Reihenfolge der Gruppen, darin der
   Reihenfolge von `aktuell`. Eine Zeile entfällt, wenn kein Modell der
   Tabelle den Wert hat, bei Surface Laptop etwa 5G. Hat ihn nur ein Teil der
   Modelle, bleibt die Zeile, und für die übrigen steht nichts ohne Beleg
   (SPECS.md).
+- **Zeile Copilot+ im Vergleich (E-303):** Die Zelle je Modell hängt davon
+  ab, wie viele der gelisteten Ausführungen (`listed`) des Modells
+  `copilot_plus` tragen. Ungelistete Ausführungen zählen nicht mit.
+  1. Tragen es alle, steht wie bisher das Abzeichen „Copilot+ PC“, so wie
+     an der Modellkarte (Punkt „Etikett“ oben).
+  2. Tragen es nur einige, steht in der Zelle der Text „Copilot+ PC je nach
+     Ausführung“, ohne Abzeichen.
+  3. Trägt es keine, bleibt die Zelle leer, es steht nichts.
+  Der Shop leitet den Fall zur Laufzeit aus `copilot_plus` der gelisteten
+  Ausführungen in `products.json` ab. `modelle.json` bekommt dafür kein Feld,
+  und die Daten bleiben, wie sie sind (Vertragsregel in DATA-CONTRACT.md:
+  NPU 40 TOPS, 16 GB, 256 GB). Entfällt die Zeile nach der Regel oben, weil
+  kein Modell der Tabelle den Wert hat, gilt das auch hier. Die Modellkarte
+  bleibt bei Punkt „Etikett“, sie zeigt bei gemischten Modellen kein Etikett.
 
 ## Texte der Reihenseite (content/de/reihen)
 Die Texte stehen im Shop unter `content/de/reihen/{reihe}.json`, eine Datei je

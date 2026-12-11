@@ -101,7 +101,7 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 - images.json             version 2, maßgebliche Bildschicht (models plus map), siehe IMAGES.md
 - bausteine.json          Lizenzen, Garantie und Managed Workplace mit Raten, siehe BAUSTEINE.md
 - modelle.json            Modelle mit Schlüssel, Titel, Edition, Plattform, Größen, Gruppe und Prozessorangaben, dazu die Reihen der Reihenseiten mit den Gruppen der Modellwahl, siehe MODELLE.md
-- specs.json              Datenblatt und Funktionen je Modellschlüssel, siehe SPECS.md
+- specs.json              Datenblatt und Funktionen je Modellschlüssel, siehe SPECS.md. Für Lenovo dazu das Feld `datenblatt_pdf`, siehe Abschnitt „Lenovo“
 - media/reihen/{reihe}/medien.json  Medien der Reihenseite mit Feld `box` je Medium und dem Medium der Lizenzkarte, siehe IMAGES.md, Nachtrag Reihenseiten
 - media/geraete/kacheln.json        Bilder der Kacheln der Geräteübersicht, siehe IMAGES.md, Nachtrag Reihenseiten, Punkt 7
 
@@ -121,7 +121,8 @@ kommt aus `rates` und `rate_from` des Artikels. `modelle.json` und die Texte tra
 - `msku` und `sku` gelten wie oben. Die **MTM**, zehn Zeichen, ist die Ausführung (MODELLE.md, Abschnitt
   „Lenovo“) und gleicht `hs_sku` in HubSpot.
 - `specs.model` ist der Modellschlüssel `{modellreihe}-{generation}-{plattform}`, etwa `thinkpad-t14-7-amd`.
-- `specs.platform` kennt zusätzlich `amd`. Intel und AMD sind immer getrennte Modelle.
+- `specs.platform` kennt zusätzlich `amd`. `snapdragon` gilt wie bei Surface auch für Lenovo, etwa
+  `thinkpad-t14s-7-snapdragon`. Intel, AMD und Snapdragon sind immer getrennte Modelle.
 - `specs.generation` ist die Generation als Zeichenkette.
 - `specs.gpu`: optional, die Grafik der Ausführung, voller Name, nur mit sicherem Wert. Gilt vor allem für
   Workstations. Die Grafik ist ein Merkmal der Ausführung, kein Plattformwert (MODELLE.md).
@@ -133,6 +134,16 @@ kommt aus `rates` und `rate_from` des Artikels. `modelle.json` und die Texte tra
 **Felder in `modelle.json`.** Die Modelle des Storefronts `lenovo` stehen in `items` mit dem Schlüssel nach
 MODELLE.md, Abschnitt „Lenovo“, und den Feldern `generation`, `platform`, `vorgaenger` und `reihenfolge`
 wie bei Surface. Die Reihen für die Startseite und die Reihenseiten stehen im Block `reihen`.
+
+**Datenblatt-PDF je Modell (E-323).** Das PSREF-Datenblatt eines Modells ist die einzige Datei des
+Herstellers, die im Hub liegen darf (Ausnahme von E-092, Regeln in SPECS.md, Abschnitt „Lenovo“).
+- **Feld:** `datenblatt_pdf` je Modellschlüssel in `specs.json`, Zeichenkette, nur der Dateiname. Das Feld
+  trägt keinen Pfad, keine Adresse und keine Quellangabe. Fehlt es, gibt es keinen Download.
+- **Dateiname:** `{modellschluessel}-datenblatt.pdf`, Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“.
+- **Ablageort:** im Hub unter `datenblaetter/lenovo/`, eine Datei je Modell. Pro Modell genau ein
+  Datenblatt, bei mehreren Ausführungen das des Modells, nicht je MTM.
+- **Nicht im Hub** liegen weiterhin Logos, Wortmarken, Siegel, Herstellerfotos und andere Motive.
+- Die Dateien legt CC-Bilder oder CC-Hub nach der Lieferung ab, nicht in dem PR, der diesen Vertrag ändert.
 
 **Zählung vor dem Storefront-Filter.** Das Feld `imKatalog` zählt **vor** dem Storefront-Filter. Welche
 Folgen das für Kacheln und Zahlen der Reihen hat, regelt L05 (8410). Bis dahin zeigt kein Auftritt eine

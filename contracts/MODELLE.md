@@ -400,8 +400,9 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
 ## Lenovo (E-307, E-306, L03, 8409)
 Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
 und bleiben unverändert. Wo dieser Abschnitt abweicht, gilt er für Lenovo. Er löst für Lenovo die Stufen
-aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos, Datenblätter,
-Bestands- oder Artikelzahlen und keine Preise (E-092).
+aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos,
+Bestands- oder Artikelzahlen und keine Preise (E-092). Ausnahme sind allein die PSREF-Datenblätter (E-323,
+SPECS.md, Abschnitt „Lenovo“).
 
 ### Modellschlüssel
 `{modellreihe}-{generation}-{plattform}`, derselbe Aufbau wie bei Surface, `edition` heißt hier
@@ -409,11 +410,12 @@ Bestands- oder Artikelzahlen und keine Preise (E-092).
 - `modellreihe`: die Reihe samt Größe oder Typ, so wie der Hersteller sie führt, etwa `thinkpad-t14`.
   Form nach ROUTEN-UND-SEO.md Regel 4.3.
 - `generation`: die Generation, wie der Hersteller sie zählt, als Zeichenkette.
-- `plattform`: `intel`, `amd`. Der Wert `amd` kommt für Lenovo neu dazu. Weitere Plattformwerte kommen nur
-  über diesen Kontrakt.
+- `plattform`: `intel`, `amd`, `snapdragon`. Der Wert `amd` kommt für Lenovo neu dazu, `snapdragon` gilt wie
+  bei Surface (Herstellername der Plattform). Weitere Plattformwerte kommen nur über diesen Kontrakt.
 
 Beispiele: `thinkpad-t14-7-intel` und `thinkpad-t14-7-amd` sind zwei Modelle, jedes mit eigener Modellseite
-und eigenem Konfigurator.
+und eigenem Konfigurator. Die Listung führt außerdem das ThinkPad T14s Gen 7 mit Snapdragon (drei MTM),
+Schlüssel `thinkpad-t14s-7-snapdragon`.
 
 Der Modellschlüssel ist wie bei Surface die Adresse der Modellseite, `/de/geraete/{schluessel}`. Der Shop
 bildet ihn nie selbst. Ein Modellschlüssel ist nie zugleich ein Reihenschlüssel.

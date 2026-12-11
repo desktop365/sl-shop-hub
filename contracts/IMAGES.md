@@ -845,24 +845,57 @@ Die Reihenfolge der Anzeige folgt den Texten.
 - **`hochkant`, `film` oder `film_hochkant` ist `null`:** wie im Nachtrag
   Reihenseiten, Punkt 4.
 
-## Nachtrag Lenovo, Stand 10.12.2026 (E-264, E-092, E-307, L03, 8409)
+## Nachtrag Lenovo, Stand 10.12.2026 (E-264, E-092, E-307, L03, 8409), Nachtrag 11.12.2026 (E-318, E-320 bis E-323)
 
 Gilt für Bilder des Storefronts `lenovo`. Alles oben gilt weiter, soweit es nicht Surface-Medien betrifft.
 
-### 1. Quellen-Rangfolge
-1. **Partner Hub** des Herstellers, die Quelle der Wahl.
-2. **PSREF**, die Spezifikationsdatenbank des Herstellers, nur wo der Partner Hub für die Ausführung nichts liefert.
+### 1. Quellen-Rangfolge (E-318)
+1. **Partner Hub** des Herstellers, soweit er für die Ausführung ein Bild liefert. Nach der Zusage des Herstellers (mündlich, 10.12.2026) führt er keine Produktbilder mehr, in der Regel greift deshalb Stufe 2.
+2. **lenovo.com/de**, die öffentliche Herstellerseite: Produktseite, Galerie und Zoom. Die größte erreichbare Fassung je Ansicht gilt als Quelle (Punkt 6).
+3. **PSREF** (psref.lenovo.com), die Spezifikationsdatenbank des Herstellers, nur wo die Stufen davor für die Ausführung nichts liefern.
 
-Der Partner Hub geht vor PSREF. Eine tiefere Quelle ersetzt eine höhere nie still. Welche Quelle ein Bild hat, steht im Abdeckungsbericht und im Download-Protokoll der Bild-Strecke (Fassung 3, Punkt 8), nicht in `medien.json`.
+Eine tiefere Quelle ersetzt eine höhere nie still. Welche Quelle ein Bild hat, steht im Abdeckungsbericht und im Download-Protokoll der Bild-Strecke (Fassung 3, Punkt 8), nicht in `medien.json`.
 
-### 2. Beschaffung im Fenster-Tab
-Die Bilder aus dem Partner Hub werden im **Fenster-Tab gemeinsam mit Sascha** geholt (E-264). Keine Rolle meldet sich dort mit Zugangsdaten an, niemand tippt Passwörter oder Secrets ein und löst keine CAPTCHAs (Manifest, Abschnitt 11).
+**Stand der Zusage.** Sie ist mündlich, die schriftliche Bestätigung des Herstellers steht aus (E-318 Punkt 5). Bis dahin gilt: Sammeln und Rohmaterial anlegen ist zulässig, **nichts geht live**, kein Lenovo-Bild und kein Lenovo-Film kommt in den öffentlichen Bucket, und `indexable` bleibt `false` (E-305, Gates G0 und G3, STOREFRONTS.md Abschnitt 7). Das Verbot gilt, bis die schriftliche Bestätigung vorliegt.
+
+**Ausnahme nach E-326 (Beweismodell).** Die Bilder des Beweismodells ThinkPad T14 Gen 7 dürfen vor der schriftlichen Bestätigung nach `slshopv2-media`, solange `indexable` `false` ist und beta.lenovo.online hinter Passwort steht. Alle anderen Lenovo-Bilder und alle Filme warten weiter auf die Bestätigung.
+
+### 2. Beschaffung
+- **Partner Hub:** Die Bilder werden im **Fenster-Tab gemeinsam mit Sascha** geholt (E-264). Keine Rolle meldet sich dort mit Zugangsdaten an, niemand tippt Passwörter oder Secrets ein und löst keine CAPTCHAs (Manifest, Abschnitt 11).
+- **lenovo.com/de und PSREF** sind öffentliche Seiten. Die Dateien kommen in der Bildsitzung der Reihe ins Eingangsverzeichnis (bei Filmen holt sie der LO Shop Master, E-322), CC-Bilder verarbeitet sie. Ausgenommen bleiben Preise, Aktionen und Lieferzeiten (E-314).
 
 ### 3. Keine Lenovo-Medien in KI-Generatoren
 Lenovo-Medien, also Herstellerfotos, Bilder aus PSREF und Filme, gehen **nie** in einen KI-Generator, weder als Vorlage noch als Referenz noch zum Erweitern, Freistellen oder Hochskalieren mit einem Dienst, der sie hochlädt. Bearbeitet wird nur mit lokalen Werkzeugen der Bild-Strecke.
 
-### 4. Grenzen im Hub (E-092)
-Im öffentlichen Hub liegen keine Logos, Motive, Herstellerfotos und keine Datenblätter von Lenovo, auch nicht als Beispiel oder Platzhalter. Die Bilder liegen im Bucket und in `sl-bilder` (privat), nicht im Hub. Die Schemas oben gelten für Lenovo unverändert, Schlüssel und Ansichten folgen dem Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“. Der Name im Auftritt steht nie fest in einer Bilddatei, er kommt aus der Config des Storefronts (STOREFRONTS.md Abschnitt 7).
+### 4. Grenzen im Hub (E-092, E-318, E-323)
+Im öffentlichen Hub liegen keine Logos, Wortmarken, Siegel (auch keine Zertifizierungslogos als Bild), Motive und Herstellerfotos von Lenovo, auch nicht als Beispiel oder Platzhalter. **Einzige Ausnahme sind die PSREF-Datenblätter** (E-323, SPECS.md und DATA-CONTRACT.md, Abschnitt „Lenovo“). Die Bilder liegen im Bucket und in `sl-bilder` (privat), nicht im Hub. Die Schemas oben gelten für Lenovo unverändert, soweit die Punkte 5 bis 7 nichts anderes sagen. Der Name im Auftritt steht nie fest in einer Bilddatei, er kommt aus der Config des Storefronts (STOREFRONTS.md Abschnitt 7).
 
-### 5. Wenn etwas fehlt
+### 5. Bildmodell-Schlüssel und Ansichten (Vorschlag, E-320)
+**Schlüssel.** Das Bildmodell eines Lenovo-Modells trägt den Modellschlüssel nach MODELLE.md, Abschnitt „Lenovo“: `{modellreihe}-{generation}-{plattform}`, etwa `thinkpad-t14-7-amd`. Die Größe steht nicht im Schlüssel, sie ist Teil der Modellreihe, wo der Hersteller sie so führt. Die Farbe steht **nur dann als Dateiteil** dahinter, wenn sich die Bilder der Farben eines Modells unterscheiden: `{modellschluessel}-{farbe}`, etwa `thinkpad-t14-7-amd-storm-grey`. Die Farbe steht klein, mit Bindestrich, in der Schreibweise des Herstellers (`specs.color`, SPECS.md). Unterscheiden sich die Bilder nicht, gibt es ein Bildmodell je Modell ohne Farbe.
+
+Dateiname wie bisher: `{schluessel}-{ansicht}-{breite}.webp`. `map` bleibt die Brücke vom Artikel zum Bildmodell, jeder Artikel einer Farbe mit eigenen Bildern zeigt auf `{modellschluessel}-{farbe}`, die übrigen auf `{modellschluessel}`. Die Erbregel „andere Farbe erbt Platinum“ (Bildmodell-Matrix, Punkt 2) gilt für Lenovo nicht. Fehlen einer Farbe die eigenen Bilder, erbt sie das Bildmodell ohne Farbe desselben Modells, und fehlt auch das, steht die Karte als Text (Punkt 8).
+
+**Begründung.**
+- Der Schlüssel ist dann derselbe wie die Adresse der Modellseite und der Schlüssel in `modelle.json` und `specs.json`. Wer ein Modell kennt, kennt sein Bildmodell, ohne eine zweite Regel zu lernen.
+- E-320 macht alle Lenovo-Farben sichtbar (SICHTBARKEIT.md). Würde die Farbe immer im Schlüssel stehen, entstünden bei einem Modell in vier Farben vier Bildmodelle, auch wenn der Hersteller für die Farben dieselben Aufnahmen zeigt. Das erzeugt Dubletten und Lücken im Abdeckungsbericht, die keine sind.
+- Die Farbe im Schlüssel wird so zur Ausnahme, die ein sichtbarer Unterschied der Bilder auslöst, nicht zur Regel, die jedes Modell aufbläht.
+
+**Ansichten.** Das Vokabular `front-open`, `three-quarter`, `side-closed`, `detail`, `back` (Ableitung v2, Punkt 3) gilt weiter. **Neu für 2-in-1 und Detachable** kommen `tent` (Zelt), `tablet` (Tablet ohne Tastatur) und `stand` (Ständer) dazu, weil diese Bauformen Ansichten haben, die ein Laptop nicht kennt. Der Shop zeigt für `lenovo` die Reihenfolge `three-quarter`, `front-open`, `side-closed`, `detail`, `back`, `tent`, `tablet`, `stand`, die Leitansicht ist die erste vorhandene (Nachtrag Ansichtsreihenfolge, Punkt 2). Eine fehlende Ansicht wird übersprungen, die neuen Ansichten gibt es nur, wo die Quelle sie zeigt. Einen eigenen Typ oder eine eigene Familienliste braucht es dafür nicht.
+
+### 6. Bildbreiten (E-321)
+- **Zuerst größere Quellen suchen:** Zoom und Galerie auf lenovo.com/de, Bilder in PSREF. Die größte erreichbare Fassung je Ansicht gilt als Quelle.
+- **Wo die größte Quelle nur 584 px breit ist,** gelten für Lenovo die Breiten **160, 400 und 584**. Die Leitansicht hat dann ebenfalls höchstens 584 px, 1600 und 2400 entfallen.
+- **Sind größere Quellen vorhanden,** gelten die Breiten wie bei Surface (Ableitung v2, Punkt 1: 160, 400, 800, 1200, Leitansicht zusätzlich 1600 und 2400), nach oben begrenzt durch die Quelle.
+- **Nie hochskalieren**, auch nicht mit lokalen Werkzeugen (Ableitung v2, Punkt 1, Punkt 3 dieses Nachtrags). `breiten` nennt nur, was erzeugt wurde, der Shop baut `srcset` aus dem Katalog (Fassung 3, Punkt 4) und braucht keine zweite Regel.
+- Die Bildgröße ist **keine Bedingung** für die Aufnahme ins Modell: Ein Modell mit nur 584 px erscheint mit Bildern, nicht als reiner Text.
+- Der Abdeckungsbericht nennt die Quellbreite je Ansicht (Fassung 3, Punkt 8).
+
+### 7. Film (E-322)
+Für Lenovo gilt Fassung 3 für Filme, mit diesen Ergänzungen:
+- **Form wie bei Surface:** eine eigene MP4 im Bucket (`media/reihen/{reihe}/…` oder je Modell), stumm, mit Poster, `prefers-reduced-motion`, Grenzen nach Fassung 3, Punkt 5 (H.264, höchstens 30 Sekunden, ohne Ton, unter etwa 8 MB). Keine YouTube-Einbettung auf der Seite, die Einwilligungsleiste braucht deshalb keine Erweiterung.
+- **Quelle:** nur die offiziellen, öffentlichen Filme von lenovo.com/de, **als Datei**. Nie von YouTube, auch nicht mit Zusatzwerkzeugen (Nutzungsbedingungen von YouTube). Gibt es nur eine YouTube-Einbettung, bleibt es bei der Fundstelle in der Fundliste, und der Film fehlt, bis eine Dateiquelle da ist (`film` ist dann `null`).
+- **Zeitpunkt:** Herunterladen erst nach der **schriftlichen Bestätigung** der Zusage (Punkt 1). Bis dahin werden keine Lenovo-Filme geladen.
+- Ein Lenovo-Film geht nie in einen KI-Generator (Punkt 3).
+
+### 8. Wenn etwas fehlt
 Fehlt ein Bild, steht die Karte als Text, wie in den Abschnitten „Wenn etwas fehlt“ oben. Es gibt kein Ersatzbild von einer anderen Marke und kein Surface-Bild auf `lenovo`.

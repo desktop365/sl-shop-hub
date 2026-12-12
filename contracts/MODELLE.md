@@ -289,29 +289,34 @@ aus derselben gepflegten Tabelle wie die Modelle.
   gelisteten Ausführungen (`listed`) des Modells `copilot_plus` tragen
   (DATA-CONTRACT.md). Trägt es nur ein Teil, steht an der Karte keines. Die
   Ausführung selbst trägt es weiter nach VARIANTEN.md. Gilt für jede
-  Modellkarte. Für die Vergleichstabelle gilt die Regel „Copilot+ in der
-  Vergleichstabelle“ unten (E-303).
+  Modellkarte. Für Reihenseite und Vergleich der Modellseite gilt „Copilot+
+  bei gemischten Modellen“ unten (E-303, E-329).
 - **Vergleich:** Die Spalten folgen der Reihenfolge der Gruppen, darin der
   Reihenfolge von `aktuell`. Eine Zeile entfällt, wenn kein Modell der
   Tabelle den Wert hat, bei Surface Laptop etwa 5G. Hat ihn nur ein Teil der
   Modelle, bleibt die Zeile, und für die übrigen steht nichts ohne Beleg
   (SPECS.md).
-- **Copilot+ in der Vergleichstabelle (E-303):** Die Vergleichstabelle der
-  Reihenseite hat keine eigene Zeile Copilot+. Die Angabe steht in der Zelle
-  Prozessor des Modells, unter dem Prozessornamen. Was dort steht, hängt
-  davon ab, wie viele der gelisteten Ausführungen (`listed`) des Modells
-  `copilot_plus` tragen. Ungelistete Ausführungen zählen nicht mit.
-  1. Tragen es alle, steht das Abzeichen „Copilot+ PC“, so wie an der
-     Modellkarte (Punkt „Etikett“ oben).
-  2. Tragen es nur einige, steht der Text „Copilot+ PC je nach Ausführung“,
-     ohne Abzeichen.
-  3. Trägt es keine, steht nichts.
-  Der Shop leitet den Fall aus `copilot_plus` der gelisteten Ausführungen in
-  `products.json` ab. `modelle.json` bekommt dafür kein Feld, und die Daten
-  bleiben, wie sie sind (Vertragsregel in DATA-CONTRACT.md: NPU 40 TOPS,
-  16 GB, 256 GB). Die Modellkarte bleibt bei Punkt „Etikett“, sie zeigt bei
-  gemischten Modellen kein Etikett. Die Seite `/geraete/vergleich` ist nicht
-  Teil dieser Regel.
+- **Copilot+ bei gemischten Modellen (E-303, E-329):** Was steht, hängt davon
+  ab, wie viele der gelisteten Ausführungen (`listed`) des Modells
+  `copilot_plus` tragen. Reihenseite und Modellseite zeigen das verschieden.
+  - **Reihenseite,** eigene Zeile Copilot+:
+    1. „ja“, wenn alle gelisteten Ausführungen `copilot_plus` tragen.
+    2. „ab {ram} Arbeitsspeicher“, wenn nur einige es tragen. `{ram}` ist der
+       kleinste Arbeitsspeicher unter ihnen.
+    3. „nein“, wenn keine es trägt.
+    Die Fußnote `copilot-ram` bleibt wie bisher.
+  - **Modellseite,** Vergleich der Modelle der Reihe, Zelle Prozessor unter dem
+    Prozessornamen:
+    1. Das Abzeichen „Copilot+ PC“, wenn alle es tragen.
+    2. Der Text „Copilot+ PC je nach Ausführung“ ohne Abzeichen, wenn nur
+       einige es tragen.
+    3. Nichts, wenn keine es trägt.
+  Für beide gilt: Gezählt werden nur gelistete Ausführungen. Der Shop leitet
+  den Fall aus `copilot_plus` in `products.json` ab. `modelle.json` bekommt
+  dafür kein Feld, und die Daten bleiben, wie sie sind (Vertragsregel in
+  DATA-CONTRACT.md: NPU 40 TOPS, 16 GB, 256 GB). Unverändert bleiben das
+  Etikett der Modellkarte (Punkt „Etikett“ oben) und die Seite
+  `/geraete/vergleich`.
 
 ## Texte der Reihenseite (content/de/reihen)
 Die Texte stehen im Shop unter `content/de/reihen/{reihe}.json`, eine Datei je

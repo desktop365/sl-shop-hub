@@ -37,3 +37,11 @@ Erst danach das GCS-Schreibmodul, isoliert, weil google-cloud-storage lokal auf 
 
 ## 7. Demo-Geräte (E-099)
 Demo-, OPENBOX- und Vorführgeräte erscheinen nie im Katalog, nicht im aktiven Bestand von HubSpot, nicht in products.json und nicht im Shop. Der Filter besteht doppelt: in der Pipeline und zusätzlich als zweite Sperre im Shop-Code, dort in Sync und Anzeige, mit Zähler im Sync-Log. Begriffe: Demo als eigenes Wort, Demoware, Vorführ, Vorfuehr, OPENBOX, Open Box.
+
+## 8. Artikel außerhalb des Lieferanten-Feeds (E-328)
+Ein Gerät, das der Lieferant nicht führt, kann trotzdem im Katalog stehen. Heute betrifft das die Surface RTX Spark Dev Box.
+- **Herkunft der Rate:** Sie entsteht auf demselben internen Weg wie in Abschnitt 2, aus einem Netto-Einkaufspreis, den Sascha am HubSpot-Artikel einträgt. Dieser Preis bleibt intern: nie im Hub, nie im Shop, nie in products.json (E-092, E-099).
+- **Ohne diesen Preis gibt es keine Rate.** Nichts wird geschätzt oder von einem anderen Artikel übernommen.
+- **Der Nachtlauf setzt solche Artikel nie inaktiv und nie „ausgelistet“,** auch wenn sie im Lieferanten-Feed fehlen. Das ist eine Ausnahme zu E-315 Punkt 1.
+- **Kennzeichen:** Woran die Pipeline den Artikel erkennt, legt CC-Pricing im privaten Repo fest.
+- Ausgabe und Felder: DATA-CONTRACT.md, Abschnitt „Desktop und Artikel außerhalb des Lieferanten-Feeds“.

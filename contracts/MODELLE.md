@@ -1,12 +1,13 @@
 # Modelle (modelle.json)
 
-Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367). Erzeugt von der Preis-Pipeline aus einer
+Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
 ## Begriffe
 - **Reihe** heißt in den Verträgen nur noch die Reihe der Reihenseiten: ein
-  Eintrag im Block `reihen`, heute `surface-pro`, `surface-laptop` und
-  `surface-laptop-ultra` (Abschnitt Reihen, E-254).
+  Eintrag im Block `reihen`, heute `surface-pro`, `surface-laptop`,
+  `surface-laptop-ultra` und `surface-rtx-spark-dev-box` (Abschnitt Reihen,
+  E-254, E-328).
 - **Modellreihe** heißt das Feld `reihe` am Modell in `items`, etwa
   `surface-pro-12-zoll`. Es ist feiner als die Reihe und bildet den ersten
   Teil des Modellschlüssels. Der Feldname bleibt `reihe`, er wird nicht
@@ -27,10 +28,11 @@ gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrie
 ## Modellschlüssel
 `{reihe}-{edition}-{plattform}`.
 - `reihe`, die Modellreihe: `surface-pro`, `surface-pro-12-zoll`,
-  `surface-laptop`, `surface-laptop-13-zoll`, `surface-laptop-ultra`. Neue
+  `surface-laptop`, `surface-laptop-13-zoll`, `surface-laptop-ultra`,
+  `surface-rtx-spark-dev-box`. Neue
   Modellreihen nur über diesen Kontrakt. Dass `surface-pro`,
-  `surface-laptop` und `surface-laptop-ultra` hier auch als Modellreihe
-  vorkommen, ist erlaubt: ein
+  `surface-laptop`, `surface-laptop-ultra` und `surface-rtx-spark-dev-box`
+  hier auch als Modellreihe vorkommen, ist erlaubt: ein
   Modellschlüssel hat immer Edition und Plattform dahinter und gleicht deshalb
   nie einem Reihenschlüssel.
 - `edition`: die Edition, wie Microsoft sie zählt, etwa `8` beim Surface Laptop
@@ -38,7 +40,8 @@ gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrie
 - `plattform`: `intel`, `snapdragon`, `nvidia`.
 
 Beispiele: `surface-laptop-8-intel`, `surface-laptop-13-zoll-2-snapdragon`,
-`surface-pro-12-zoll-2-snapdragon`, `surface-laptop-ultra-1-nvidia`.
+`surface-pro-12-zoll-2-snapdragon`, `surface-laptop-ultra-1-nvidia`,
+`surface-rtx-spark-dev-box-1-nvidia` (E-328).
 
 Der Modellschlüssel ist die Adresse der Modellseite: `/de/geraete/{schluessel}`.
 Der Shop bildet ihn nie selbst, er liest ihn aus `specs.model`.
@@ -164,9 +167,9 @@ aus derselben gepflegten Tabelle wie die Modelle.
 ```
 
 - `key`: Reihenschlüssel und Adresse der Reihenseite, `/de/geraete/{key}`.
-  Heute genau `surface-pro`, `surface-laptop` und `surface-laptop-ultra`
-  (ROUTEN-UND-SEO.md, Abschnitt 2, E-254). Neue Reihen nur über diesen
-  Kontrakt.
+  Heute genau `surface-pro`, `surface-laptop`, `surface-laptop-ultra` und
+  `surface-rtx-spark-dev-box` (ROUTEN-UND-SEO.md, Abschnitt 2, E-254, E-328).
+  Neue Reihen nur über diesen Kontrakt.
 - `titel`: Anzeigename der Reihe ohne Marke „Surface.Love“.
 - `reihenfolge`: kleiner zuerst, etwa in der Geräteübersicht.
 - `aktuell`: Liste der Modellschlüssel der aktuellen Modelle, in der
@@ -246,6 +249,32 @@ aus derselben gepflegten Tabelle wie die Modelle.
   nicht (ROUTEN-UND-SEO.md, Abschnitt „Reihenseite Surface Laptop Ultra“).
   Bis dahin leitet die Adresse nach der Regel oben mit 301 auf
   `/de/geraete`, weil ihre Texte fehlen.
+
+### Reihe Surface RTX Spark Dev Box (E-328)
+- **Eigene Reihe mit genau einem Modell.** `key` `surface-rtx-spark-dev-box`,
+  `titel` „Surface RTX Spark Dev Box“, `aktuell` trägt nur
+  `surface-rtx-spark-dev-box-1-nvidia`, `rampenlicht` ist dasselbe Modell.
+  `vorgaenger` ist leer, die Reihe hat keine `gruppen`.
+- **Modellschlüssel** nach der Regel oben: Modellreihe
+  `surface-rtx-spark-dev-box`, Edition `1` als erstes Gerät seiner Reihe wie
+  beim Surface Laptop Ultra, Plattform `nvidia`. Reihen- und Modellschlüssel
+  sind verschieden.
+- **Keine Gruppe in einer anderen Reihe.** Die Ausnahme zur Zuordnung oben
+  bleibt allein beim Surface Laptop Ultra, die anderen Reihen bekommen auch
+  keinen `modellwahl.verweise` auf die Dev Box.
+- **Ohne Display** ist `sizes` eine leere Liste. Der Shop zeigt keine Größe und
+  keine Größenwahl (SPECS.md, Gerätetyp Desktop).
+- **Eine Ausführung,** ein Artikel außerhalb des Lieferanten-Feeds
+  (DATA-CONTRACT.md, PRICING.md, Abschnitt 8). Die Daten liefert CC-Pricing.
+- **Ohne Rate** bleiben Reihe und Modell stehen. Es entfallen die Rate und die
+  Sätze mit `{ab_rate}`, wie im Abschnitt „Texte der Reihenseite“.
+- **Reihenseite und Modellseite bleiben getrennt,** konfiguriert wird nur auf
+  der Modellseite. Vorlage ist die Reihenseite Surface Laptop Ultra, die
+  Modellwahl mit einem Modell gilt wie dort.
+- **Kapitel:** Die `id` der Kapitel kommen mit den Texten und werden dann hier
+  festgelegt.
+- **Live** geht die Reihenseite, sobald Daten und Texte gemergt und released
+  sind. Bis dahin gilt die 301-Regel oben.
 
 ### Modellwahl, Etikett und Vergleich der Reihenseite (E-244)
 - **Überschriften:** H2 aus `modellwahl.h2` der Texte. Mit Gruppen trägt
@@ -331,7 +360,7 @@ ROUTEN-UND-SEO.md, Abschnitt 9.
 | `sicherheit`, `ki`, `service` | je `h2` und Karten mit `id`, `titel`, `satz`. `ziel` ist optional, ein interner Pfad ohne Host, der nicht weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5) |
 | `rampenlicht` | `h2` und `satz`. Das Modell kommt aus `rampenlicht` in `reihen` |
 | `tabelle` | nur `h2`. Die Zeilen kommen aus den Daten (`modelle.json`, `specs.json`). Eine Zeile entfällt, wenn kein Modell der Tabelle den Wert hat (E-244, Abschnitt Reihen) |
-| `zubehoer`, `andere` | je `h2` und `satz`. `andere` verweist auf die anderen Reihen, seit E-254 sind es je Seite zwei |
+| `zubehoer`, `andere` | je `h2` und `satz`. `andere` verweist auf die anderen Reihen, mit der Dev Box (E-328) sind es je Seite bis zu drei |
 | `weiterhin` | optional, „Weiterhin erhältlich“ (Konzept P2, Abschnitt 4, Nr. 9). `h2`, `satz` optional. Die Karten kommen aus `vorgaenger` in `reihen` und aus `products.json`. Ist `vorgaenger` leer, steht der Abschnitt nicht auf der Seite |
 | `faq` | 10 bis 15 Einträge mit `frage` und `antwort` (E-232). Jede Frage ist echt, die Antwort steht im ersten Satz, keine Frage doppelt eine Frage der Modellseiten |
 | `abschluss` | optional, das Abschlussband in `surface-deep` (E-238), seit E-269 nach den Fußnoten und dem Slogan-Band, direkt vor dem Fuß. `h2` ist die Überschrift, `zeile` eine Zeile mit `{ab_rate}`, `knopf` der Text des Knopfs. Ziel ist immer `#modelle`. Fehlt der Block, steht kein Band |
@@ -398,6 +427,24 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
   steht keine Kachel und `alle_modelle` entfällt mit. Fehlt das Ziel einer
   einzelnen Kachel, entfällt nur diese.
 - Raten nur als Platzhalter, wie in den Texten der Reihenseite (E-099).
+- **Die Surface RTX Spark Dev Box hat keine Kachel (E-328).** Es bleibt bei
+  den drei Kacheln und ihrer Bedingung oben, die Dev Box zählt dafür nicht.
+  Eine vierte Kachel gibt es nur, wenn Sascha sie entscheidet.
+
+## Einstiegskarten der Startseite (E-328)
+- Die Startseite hat vier Einstiegskarten: Surface Pro, Surface Laptop,
+  Surface Laptop Ultra und als vierte die Reihe `surface-rtx-spark-dev-box`.
+  Sie ersetzt die Copilot-Karte.
+- Die vierte Karte erscheint nur, wenn die Reihe ein Modell mit gelisteter
+  Ausführung im Katalog hat. Sonst entfällt sie. Tausch und Katalogeintrag
+  gehen deshalb im selben Release live.
+- Ziel ist die Reihenseite `/de/geraete/surface-rtx-spark-dev-box`, nie eine
+  Adresse, die weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5).
+- Ohne Rate steht die Karte ohne Rate (E-099).
+- Das Bild ist der Freisteller in `einstieg` (IMAGES.md, Nachtrag
+  Startseite).
+- **Copilot bleibt** im KI-Band der Startseite und über die Copilot-Seite
+  erreichbar.
 
 ## Lenovo (E-307, E-306, L03, 8409)
 Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface

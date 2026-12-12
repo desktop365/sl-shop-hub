@@ -30,6 +30,7 @@ Jede öffentliche Adresse trägt die Sprache als erstes Segment. Aktiv ist nur `
 | `/de/geraete` | Geräteübersicht, Reiter mit `?reihe=` | ja | selbst, ohne Parameter | ja | |
 | `/de/geraete/{reihe}`, also `/de/geraete/surface-pro` und `/de/geraete/surface-laptop` | Reihenseite (E-217) | ja | selbst | ja | `key` in `reihen` von `modelle.json`, Texte aus `content/de/reihen/{reihe}.json` |
 | `/de/geraete/surface-laptop-ultra` | Reihenseite, geplant (E-254). Werte im Abschnitt „Reihenseite Surface Laptop Ultra“ unten | ja | selbst | ja | wie oben, Reihenschlüssel `surface-laptop-ultra` |
+| `/de/geraete/surface-rtx-spark-dev-box` | Reihenseite, geplant (E-328). Abschnitt „Reihenseite Surface RTX Spark Dev Box“ unten | ja | selbst | ja | wie oben, Reihenschlüssel `surface-rtx-spark-dev-box` |
 | `/de/geraete/{modell}` | Modellseite | ja | selbst | ja | `key` in `modelle.json` |
 | `/de/geraete/{modell}/konfigurieren` | Zusammenstellung | nein, follow | keine | nein | wie Modellseite |
 | `/de/geraete/vergleich` mit `?m=` | Vergleich | nein, follow | keine | nein | |
@@ -74,6 +75,8 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 - **Livegang:** Der neue Titel und die neue Beschreibung der Modellseite gehen im selben Lauf live wie die Reihenseite. Vorher ändert sich die Modellseite nicht. Die Reihenseite geht live, sobald R14 und R15 gemergt und released sind (MODELLE.md, Abschnitt „Reihe Surface Laptop Ultra“).
 - **Kachel und Verweis:** Die dritte Kachel und der Verweis aus der Gruppe Ultra zeigen erst auf die Reihenseite, wenn sie live ist (Regel 4.5). Der Linktext nennt „Surface Laptop Ultra“. Die Kacheln stehen erst mit allen drei Reihenseiten (E-239, E-254).
 - **Strukturierte Daten:** wie die anderen Reihenseiten, CollectionPage mit ItemList (ein Eintrag), BreadcrumbList, VideoObject nur für Hero und Rampenlicht. Kein Product und kein FAQPage auf der Reihenseite.
+
+**Reihenseite Surface RTX Spark Dev Box (E-328).** Adresse `/de/geraete/surface-rtx-spark-dev-box`, dazu die Modellseite `/de/geraete/surface-rtx-spark-dev-box-1-nvidia`. Beide: Index ja, Kanonik auf sich selbst, Sitemap ja, sobald die Seite live ist. Für die Reihenseite gelten Livegang (Daten und Texte, MODELLE.md), Brotkrume und strukturierte Daten wie bei der Reihenseite Surface Laptop Ultra. Der Product-Block der Modellseite steht nur mit sichtbarer Rate, ohne Rate kein `Product`. Titel, H1 und Beschreibung beider Seiten legt SL SEO vor dem Bau fest, auch ob die Modellseite wegen des gleichen Namens wie beim Ultra vom Muster abweicht.
 
 **Zielseite „Device as a Service“ (E-228, E-234).** Sie liegt unter `/de/device-as-a-service`. Die Adresse ist endgültig und wird nach der Veröffentlichung nicht umbenannt. Eine indexierte Seite mit Kanonik auf sich selbst und Eintrag in der Sitemap. Sie nennt „Surface as a Service“ deutlich, im Titel oder in der H1 und im Text, und wirbt mit Monatsraten, nie mit Kaufpreisen. Bis die Seite live ist, leitet `surface-service.com` nicht weiter. Offen sind der Wortlaut (Auftrag an CC-Marketing beim Bau) und das Aussehen (nach E-233 mit dem Gesamtentwurf v2), nicht die Adresse.
 
@@ -138,7 +141,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 - **Drin:** alle Adressen mit „Sitemap: ja“ aus den Abschnitten 2 und 3.
 - **Nicht drin:** alle noindex-Seiten, Adressen mit Parametern, `/de/api/…`, `/de/bausteine`, Weiterleitungen und Fehlerseiten.
 - **Stand 25.11.2026:** 26 Adressen. Startseite, Geräteübersicht, 15 Modellseiten, Stories-Übersicht, 4 Kategorien, 4 Rechtstexte.
-- **Zuwachs:** 5 Produktseiten mit W6, die Beiträge der Stories mit E-167, Punkt 5, 2 Reihenseiten mit E-217, eine dritte mit E-254 nach dem Abschnitt „Reihenseite Surface Laptop Ultra“. `lastmod` der Reihenseite kommt aus `content/de/reihen/{reihe}.json`. Mit dem Zubehör (E-286) kommen die Übersicht und je indexierbarem Modell die Adresse der Hauptfarbe dazu (Abschnitt 2, „Zubehörseiten“), ihr `lastmod` kommt aus `content/de/zubehoer.json`.
+- **Zuwachs:** 5 Produktseiten mit W6, die Beiträge der Stories mit E-167, Punkt 5, 2 Reihenseiten mit E-217, eine dritte mit E-254 nach dem Abschnitt „Reihenseite Surface Laptop Ultra“, eine vierte mit E-328 nach dem Abschnitt „Reihenseite Surface RTX Spark Dev Box“. `lastmod` der Reihenseite kommt aus `content/de/reihen/{reihe}.json`. Mit dem Zubehör (E-286) kommen die Übersicht und je indexierbarem Modell die Adresse der Hauptfarbe dazu (Abschnitt 2, „Zubehörseiten“), ihr `lastmod` kommt aus `content/de/zubehoer.json`.
 - `lastmod` nennt die letzte inhaltliche Änderung der Seite, nicht den Zeitpunkt des Abrufs. `changefreq` und `priority` sind erlaubt, Suchmaschinen werten sie kaum.
 
 ## 7. robots.txt

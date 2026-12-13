@@ -1,6 +1,6 @@
 # Modelle (modelle.json)
 
-Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443). Erzeugt von der Preis-Pipeline aus einer
+Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443), Einzelkarte quer, Rückfall ohne Rate und Textpaare seit E-334 (13.12.2026, 8443). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
 ## Begriffe
@@ -229,10 +229,10 @@ aus derselben gepflegten Tabelle wie die Modelle.
   unter `/de/geraete/surface-laptop-ultra`, die Modellseite mit Konfigurator
   bleibt unverändert unter `/de/geraete/surface-laptop-ultra-1-nvidia`.
   Konfiguriert wird nur auf der Modellseite.
-- **Vorlage** ist die Reihenseite Surface Pro (Bauvorgabe R2 v2.2). Ob die
-  Modellwahl mit einem einzigen Modell eine eigene Form braucht, entscheidet
-  sich am Bild mit Claude Design (E-226), bevor gebaut wird. Bis dahin gilt
-  die Modellwahl wie bei Surface Pro, ohne Gruppen.
+- **Vorlage** ist die Reihenseite Surface Pro (Bauvorgabe R2 v2.2). Die
+  Modellwahl steht ohne Gruppen. Hat sie genau eine Karte, gilt „Modellwahl
+  mit genau einer Karte“ unten (E-334), mit einer Lizenzkarte bleibt es beim
+  Raster.
 - **ab-Rate** wie oben: die kleinste beworbene ab-Rate der gelisteten
   Ausführungen des einen Modells. Sie ist damit dieselbe wie auf der
   Modellseite.
@@ -267,14 +267,62 @@ aus derselben gepflegten Tabelle wie die Modelle.
 - **Eine Ausführung,** ein Artikel außerhalb des Lieferanten-Feeds
   (DATA-CONTRACT.md, PRICING.md, Abschnitt 8). Die Daten liefert CC-Pricing.
 - **Ohne Rate** bleiben Reihe und Modell stehen. Es entfallen die Rate und die
-  Sätze mit `{ab_rate}`, wie im Abschnitt „Texte der Reihenseite“.
+  Sätze mit `{ab_rate}`, wie im Abschnitt „Texte der Reihenseite“, an den
+  einzelnen Stellen nach „Rückfall ohne Rate“ unten.
 - **Reihenseite und Modellseite bleiben getrennt,** konfiguriert wird nur auf
-  der Modellseite. Vorlage ist die Reihenseite Surface Laptop Ultra, die
-  Modellwahl mit einem Modell gilt wie dort.
+  der Modellseite. Vorlage ist die Reihenseite Surface Laptop Ultra. Die
+  Modellwahl hat genau eine Karte und steht als Einzelkarte quer (E-334,
+  unten).
 - **Kapitel:** Die `id` der Kapitel kommen mit den Texten und werden dann hier
   festgelegt.
 - **Live** geht die Reihenseite, sobald Daten und Texte gemergt und released
   sind. Bis dahin gilt die 301-Regel oben.
+
+### Modellwahl mit genau einer Karte (E-334)
+Gilt, wenn das Raster genau eine Karte hat: ein Modell, keine Lizenzkarte,
+keine Gruppen. Die Karte steht dann als Einzelkarte quer. Kommt eine zweite
+Karte dazu, gilt wieder das Raster.
+
+| Breite | Form |
+|---|---|
+| ab 1024 | über zwei der drei Spalten, Bild 5 : 4 in Spalte 1, Text in Spalte 2, Abstand `--sf-space-6` |
+| 768 bis 1023 | über beide Spalten, Bild links, Text rechts |
+| unter 768 | gestapelt |
+
+- Nur die Anordnung ändert sich. Die Folge im HTML bleibt: Bild, Titel,
+  Etikett, Fakten, Fuß.
+- Die Fakten stehen ohne die Zeile Display, wenn das Modell keines hat, ohne
+  Ersatz.
+- Im Fuß steht die Rate oder „Auf Anfrage“ (unten), darunter die Knöpfe.
+- Maße in `brand/surface/bausteine-und-zustaende.md`, Reihenseite.
+
+### Rückfall ohne Rate (E-334)
+Regelfall ist die Seite mit Rate. Fehlt die Rate, fehlt das Element, ohne
+Strich, Null, Platzhalter oder Platzhalterbetrag, was darunter steht, rückt
+nach. Nur in Modellkarte und Kaufbox, wo die Rate die Kopfzeile eines Blocks
+ist, steht an ihrer Stelle „Auf Anfrage“. Gilt für Reihen und Modelle der
+Geräte, nicht für Zubehör.
+
+| Stelle | Mit Rate | Ohne Rate |
+|---|---|---|
+| Einstiegskarte, `.sl-ek-rate` | wie die anderen Gerätekarten | Element fehlt. Ab 768 Breite hält das Raster die Zeile für die Nachbarkarte, der Link bleibt auf deren Linie |
+| Hero der Reihe, `.sl-rh-rate` | wie bisher | Element fehlt. Die Box wird um Zeile und Abstand niedriger und bleibt unten verankert |
+| Klebende Leiste, `.sl-rb-rate` | wie bisher | nur der Name |
+| Modellkarte, `.sl-mk-rate` | Rate und Zeile zur Laufzeit | an derselben Stelle eine Zeile „Auf Anfrage“ in der Rolle `.price`, ohne zweite Zeile |
+| Abschlussband, `.sl-rab` | Ratenzeile | nur Überschrift und Knopf |
+| Kaufbox der Modellseite, `.sl-kauf-rate` | Zahl und Zeile | an derselben Stelle eine Zeile „Auf Anfrage“ in der Rolle `title`, keine große Zahl, kein großes „Auf Anfrage“ |
+
+Ohne Rate gibt es keinen Product-Block (ROUTEN-UND-SEO.md).
+
+### Sicherheit und KI ohne Medien (E-334)
+- Hat keine Karte des Abschnitts ein Medium, steht er nicht als Bühne und nicht
+  als Kachelreihe, sondern als Textpaare: `.sl-r9.sl-r9-paare`
+  (`brand/surface/bausteine-und-zustaende.md`, Reihenseite).
+- Hat nur ein Teil der Karten ein Medium, bleibt es bei den vorhandenen Formen
+  mit `.ohne-medium`. Haben alle eines, gilt die Form der Reihenseite Surface
+  Laptop Ultra.
+- Eine H1 je Seite, der Abschnitt trägt eine H2, jede Karte eine H3, auch in
+  der Textform. Die Texte stehen im HTML der ersten Antwort.
 
 ### Modellwahl, Etikett und Vergleich der Reihenseite (E-244)
 - **Überschriften:** H2 aus `modellwahl.h2` der Texte. Mit Gruppen trägt
@@ -446,6 +494,9 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
 - Ziel ist die Reihenseite `/de/geraete/surface-rtx-spark-dev-box`, nie eine
   Adresse, die weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5).
 - Ohne Rate steht die Karte ohne Rate (E-099).
+- **Aussehen (E-334):** hell wie die drei Gerätekarten (`--surface-raised`),
+  nicht dunkel, ohne Logo und ohne Etikett. Die Linkzeile darf zwei Zeilen
+  haben. Ihren Wortlaut liefert CC-Marketing (8446).
 - Das Bild ist der Freisteller in `einstieg` (IMAGES.md, Nachtrag
   Startseite).
 - **Copilot bleibt** im KI-Band der Startseite und über die Copilot-Seite

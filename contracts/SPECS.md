@@ -47,6 +47,19 @@ Größe abweichen, stehen je Größe getrennt (siehe Aufbau).
 - Keine Preise, keine Raten, keine Firmen- oder Lieferantennamen, keine Quellpfade.
 - Fehlt specs.json oder der Schlüssel, blendet der Shop Datenblatt und Funktionen aus.
 
+## Gerätetyp Desktop (E-328, 8443)
+Ein Desktop ist ein Gerät ohne eingebautes Display, ohne Akku und ohne eigene Eingabegeräte. Heute gehört
+genau ein Modell dazu, `surface-rtx-spark-dev-box-1-nvidia`. Der Typ ist eine Regel dieses Kontrakts, kein
+Feld in `specs.json`. Quelle der Werte ist die Spezifikation des Herstellers.
+
+- **Es entfallen** die Gruppen Display und Akku sowie alle Zeilen zu Tastatur, Touchpad und Stift.
+- **Es bleiben oder kommen dazu:** unter „Netzwerk und Anschlüsse“ die Anschlüsse und das Netzwerk, unter
+  „Stromversorgung“ das Netzteil, unter „Größe und Gewicht“ die Maße und das Gewicht.
+- **Die Reihenfolge** der übrigen Gruppen bleibt wie im Abschnitt „Aufbau“. Auch hier fehlt eine Gruppe ohne
+  gesicherten Wert.
+- **Ohne Größen:** Jede Zeile hat `wert`, nie `werte`.
+- **Lieferumfang:** nennt das Netzteil und sagt, dass Monitor und Tastatur nicht dabei sind.
+
 ## Lenovo (E-307, L03, 8409)
 Stand 10.12.2026. Gilt für die Modelle des Storefronts `lenovo`. Alles oben gilt weiter.
 

@@ -99,6 +99,12 @@ nicht geraten. Die abgeleitete Matrix und die Beschaffungsliste liegen im
 privaten Repo `sl-bilder` unter `data/matrix.json` und
 `docs/bildbedarf-2026-08-25.md`.
 
+**Surface RTX Spark Dev Box (E-328).** Das Bildmodell heißt
+`surface-rtx-spark-dev-box-1`, `family` ist `surface-rtx-spark-dev-box`. Die
+Größe entfällt, weil das Gerät kein Display hat. Eine Farbe steht nur dahinter,
+wenn `specs.color` sie trägt. Die Ansichten folgen dem Vokabular der Ableitung
+v2 in der Reihenfolge für „alle übrigen“ (Nachtrag Ansichtsreihenfolge).
+
 ## Ableitung v2, entschieden 26.08.2026
 
 Ergebnis des Abgleichs der Bildspezifikation v5 gegen diesen Kontrakt und die
@@ -370,7 +376,8 @@ Shop für beide Kataloge denselben Leser nutzt.
   "einstieg": {
     "surface-pro":          <Fassung>,
     "surface-laptop":       <Fassung>,
-    "surface-laptop-ultra": <Fassung> },
+    "surface-laptop-ultra": <Fassung>,
+    "surface-rtx-spark-dev-box": <Fassung> },
   "buehne": [
     { "id": "prozessor",  "alt": "...", "fokus": [66, 50], "quer": <Fassung>, "hoch": <Fassung> | null, "film": <Film> | null,
       "hochkant": <Fassung> | null, "fokus_hochkant": [50, 40], "film_hochkant": <Film> | null },
@@ -540,6 +547,14 @@ Aufbau der Seite folgt der Bauvorgabe v2.1 von Claude Design (R2, 8153).
 - Die Kachel `surface-laptop-ultra` in `media/geraete/kacheln.json`
   (Punkt 7) bleibt, wie sie ist. Mit E-254 ändert sich nur ihr Ziel, nicht
   ihr Bild.
+- **Reihe Surface RTX Spark Dev Box (E-328):** Katalog
+  `media/reihen/surface-rtx-spark-dev-box/medien.json`, alle Dateien unter
+  `media/reihen/surface-rtx-spark-dev-box/`, Schema und Regeln wie bei den
+  anderen Reihen, dazu die weiteren Abschnitte nach R8 (Nachtrag 03.12.2026).
+  Die Filme kommen von der eigenen Seite von Microsoft zum Gerät und liegen im
+  eigenen Bucket, nichts wird eingebunden. Die `id` folgen den Texten der
+  Reihe. Die Ausnahme E-285 gilt nur für den Surface Laptop Ultra, nicht für
+  diese Reihe. Keine Kachel in `kacheln.json` (MODELLE.md, Kacheln).
 
 ### 2. Schema
 ```

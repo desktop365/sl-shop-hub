@@ -44,7 +44,7 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
 - `specs`, nur bei `category` `"geraet"`. Jeder Schlüssel steht nur mit sicherem Wert da:
   - `model`, Modellschlüssel aus der gepflegten Tabelle, siehe MODELLE.md
   - `platform`, `intel`, `snapdragon` oder `nvidia`
-  - `family`, Slug der Gerätefamilie, nicht die Reihe der Reihenseiten (MODELLE.md, Begriffe): `surface-pro`, `surface-laptop`, `surface-laptop-studio`, `surface-laptop-ultra`, `surface-laptop-go`, `surface-go`, `surface-studio`, `surface-hub`
+  - `family`, Slug der Gerätefamilie, nicht die Reihe der Reihenseiten (MODELLE.md, Begriffe): `surface-pro`, `surface-laptop`, `surface-laptop-studio`, `surface-laptop-ultra`, `surface-laptop-go`, `surface-go`, `surface-studio`, `surface-hub`, `surface-rtx-spark-dev-box` (E-328)
   - `generation`, Zeichenkette, die Edition, wie Microsoft sie zählt, etwa `"8"` beim Surface Laptop (8. Edition) oder `"2"` beim Surface Pro 12 Zoll (2. Edition)
   - `size_inch`, Zahl
   - `cpu`, voller Name, eindeutig je Wahlmöglichkeit im Modell, etwa `"Intel Core Ultra 7 366H"`, `"Snapdragon X2 Plus (10 Kerne)"`, `"NVIDIA RTX Spark N1X (20 Kerne, 6144 GPU-Kerne)"`
@@ -70,6 +70,17 @@ Ausnahme: Ist für ein Produkt keine Rate berechenbar, ist `rates.leasing` leer 
 
 ## Vertragsarten und Laufzeiten
 Nur Leasing, 24, 36 und 48 Monate (E-099). Was der Shop wählbar macht und bewirbt, steht in PRICING.md Abschnitt 6.
+
+## Desktop und Artikel außerhalb des Lieferanten-Feeds (E-328, 8443)
+- **`listed` beim Desktop** (SPECS.md, Gerätetyp Desktop) heißt: mit Netzteil. Eine Tastaturregel gibt es
+  nicht, `keyboard_layout`, `size_inch` und `screen_inch` fehlen.
+- **Ein Artikel außerhalb des Lieferanten-Feeds ist zulässig.** Er steht in `products.json` wie jeder andere,
+  mit denselben Pflichtfeldern und Regeln. Sein Kennzeichen legt CC-Pricing im privaten Repo fest.
+- **Verfügbarkeit:** Ohne `availability.status` zeigt der Shop „auf Anfrage“. Das gilt für diesen Artikel
+  ausdrücklich, er trägt keinen `status`. „Im Zulauf“ gibt es erst mit einem erwarteten Datum
+  (SICHTBARKEIT.md).
+- **Ohne Rate** ist `rates.leasing` leer und `rate_from` null, der Artikel bleibt gelistet (PRICING.md,
+  Abschnitt 8).
 
 ## zubehoer.json
 Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline (E-286, Punkt 2). Sie trägt die technischen Angaben zu den Zubehörseiten (ROUTEN-UND-SEO.md, Abschnitt „Zubehörseiten“). **Keine Raten:** Die stehen nur am Artikel in products.json, verbunden über `msku` (E-099).

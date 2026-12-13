@@ -551,10 +551,10 @@ Aufbau der Seite folgt der Bauvorgabe v2.1 von Claude Design (R2, 8153).
   `media/reihen/surface-rtx-spark-dev-box/medien.json`, alle Dateien unter
   `media/reihen/surface-rtx-spark-dev-box/`, Schema und Regeln wie bei den
   anderen Reihen, dazu die weiteren Abschnitte nach R8 (Nachtrag 03.12.2026).
-  Die Filme kommen von der eigenen Seite von Microsoft zum Gerät und liegen im
-  eigenen Bucket, nichts wird eingebunden. Die `id` folgen den Texten der
-  Reihe. Die Ausnahme E-285 gilt nur für den Surface Laptop Ultra, nicht für
-  diese Reihe. Keine Kachel in `kacheln.json` (MODELLE.md, Kacheln).
+  Quellen sind Microsofts Geräteseite und Store-Seite der Dev Box (E-330). Die
+  Dateien liegen im eigenen Bucket, nichts wird eingebunden. Die `id` folgen
+  den Texten der Reihe. Für die Filme dieser Reihe gilt E-285 wie beim Surface
+  Laptop Ultra. Keine Kachel in `kacheln.json` (MODELLE.md, Kacheln).
 
 ### 2. Schema
 ```
@@ -833,9 +833,15 @@ Die Reihenfolge der Anzeige folgt den Texten.
   sichtbar wird.
 - **Schriftzug im Bild:** Es gilt die Regel aus Punkt 3 des Nachtrags
   Reihenseiten, außer bei der Ausnahme E-285.
-- **Ausnahme E-285, nur `/de/geraete/surface-laptop-ultra`:** Für die Display-
-  und KI-Filme der Microsoft-Spezialseite, hier die Filme in `tageszeit` und
-  `lokale_ki`, quer wie hochkant:
+- **Ausnahme E-285, nur `/de/geraete/surface-laptop-ultra` und
+  `/de/geraete/surface-rtx-spark-dev-box` (E-330):** Sie gilt für diese Filme,
+  quer wie hochkant:
+  - Surface Laptop Ultra: die Display- und KI-Filme der Microsoft-Spezialseite,
+    hier die Filme in `tageszeit` und `lokale_ki`.
+  - Surface RTX Spark Dev Box: alle Filme der Reihe, heute in `hero` und in den
+    `kapitel` `arbeitsspeicher` und `entwicklung`.
+
+  Für sie gilt:
   - Es gibt keine Grenze von 10 s, die Filme laufen vollständig.
   - Lesbare Oberflächen, Uhrzeiten und Menüs sind erlaubt, auch auf Englisch.
     Das gilt auch für Standbild und Poster aus diesen Filmen. Die
@@ -843,8 +849,9 @@ Die Reihenfolge der Anzeige folgt den Texten.
   - Alle übrigen Grenzen bleiben: Gewicht, Breite, ohne Tonspur, nie
     hochgerechnet.
 
-  Die Ausnahme ergänzt E-238 („Sonst nirgends“) nur für diese Filme. Für alle
-  anderen Medien und alle anderen Seiten gilt E-229 unverändert.
+  Die Ausnahme ergänzt E-238 („Sonst nirgends“) nur für diese Filme der beiden
+  Reihen Surface Laptop Ultra und Surface RTX Spark Dev Box. Für alle anderen
+  Medien und alle anderen Seiten gilt E-229 unverändert.
 - **VideoObject:** keines, es bleibt bei `hero` und `rampenlicht` (Punkt 5 des
   Nachtrags Reihenseiten).
 - Keine Herkunftsangaben und keine Dateinamen der Quelle im Katalog (Fassung 3,

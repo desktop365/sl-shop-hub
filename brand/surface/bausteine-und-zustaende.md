@@ -2878,6 +2878,37 @@ Daten und Regeln in `contracts/MODELLE.md`, Reihen und Texte der Reihenseite.
 - **Unter 768 Breite:** Gruppen untereinander, jede mit ihrer H3, Karten flach wie in der Vorlage.
 - **Lizenzkarte:** Aufbau wie eine Modellkarte, Bildfeld in `--surface-raised`, Etikett, Titel als H4 mit dem Link über die ganze Karte, Zeile, Satz, Knopf in der zweiten Stufe. Keine Rate, kein „Konfigurieren“. Klick auf Bild und Text trifft den Link im Titel, Klick auf den Knopf den Knopf. Unter 768 Breite nur das Standbild.
 
+### Einzelkarte quer (`.sl-mk-raster`, E-334)
+Form von `.sl-mk-raster` für eine Modellwahl mit genau einer Karte. Wann sie gilt, steht in `contracts/MODELLE.md`, Modellwahl mit genau einer Karte.
+
+| Breite | Form |
+|---|---|
+| ab 1024 | Karte über zwei der drei Spalten, Bild 5 : 4 in Spalte 1, Text in Spalte 2, Abstand `--sf-space-6` |
+| 768 bis 1023 | Karte über beide Spalten, Bild links, Text rechts |
+| unter 768 | gestapelt |
+
+- Titel oben bündig mit der Bildoberkante, darunter mit je `--sf-space-3` die Fakten und der Fuß. Ist der Inhalt kürzer als das Bild, schließt der Fuß mit der Bildunterkante ab.
+- Im Fuß die Rate oder „Auf Anfrage“, 16 darunter die Knöpfe (fester Wert, kein Token).
+- Fakten ohne die Zeile Display, wenn das Modell keines hat.
+- Die Folge im HTML bleibt wie bei der Modellkarte (Bild, Titel, Etikett, Fakten, Fuß), nur die Anordnung ändert sich.
+
+### Zeile „Auf Anfrage“ (`.sl-mk-rate`, `.sl-kauf-rate`, E-334)
+Nur ohne Rate, an der Stelle der Rate. Alle anderen Stellen der Rate entfallen ohne Ersatz (`contracts/MODELLE.md`, Rückfall ohne Rate).
+
+| Wo | Zeile |
+|---|---|
+| Modellkarte, `.sl-mk-rate` | „Auf Anfrage“ in der Rolle `.price`, ohne zweite Zeile |
+| Kaufbox der Modellseite, `.sl-kauf-rate` | „Auf Anfrage“ in der Rolle `title`, keine große Zahl |
+
+### Textpaare für Sicherheit und KI (`.sl-r9.sl-r9-paare`, E-334)
+Gilt, wenn keine Karte des Abschnitts ein Medium hat. Derselbe Baustein wie „Nachhaltigkeit und Reparatur“ auf der Reihenseite Surface Laptop.
+
+- Keine Bühne, keine Kachelreihe, kein leerer Rahmen.
+- Ab 1280 Breite zwei Spalten, 72 Abstand waagrecht, 32 senkrecht. Je Karte Haarlinie oben, 16 Abstand, Titel 18/24 mit Gewicht 600, Satz 16/24. Ein Knopf an einer Karte steht unter ihrem Satz. Feste Werte, kein Token.
+- Sicherheit steht auf Weiß, KI auf `band-sand`.
+- H2 für den Abschnitt, H3 je Karte.
+- Gemischt, also Medien nur bei einem Teil der Karten, bleibt es bei den vorhandenen Formen mit `.ohne-medium`.
+
 ### Vergleich mit mehr als drei Modellen (E-244)
 - Fünf Spalten stehen ab 1280 Breite nebeneinander. Von 768 bis 1279 Breite und am Handy wischt man zur Seite.
 - Im Kopf der Spalte steht die Plattform in einer eigenen Zeile unter dem Namen. Rate und Knöpfe fluchten über alle Spalten.

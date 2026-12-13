@@ -504,6 +504,19 @@ Markenfarbe, der Text steht frei auf dem Bild (DESIGN.md, Verläufe).
     das `picture`, im Hochformat `film_hochkant`, sonst `film`. Poster ist
     das Hochkantbild der Folie.
 
+### 6. Freisteller der Surface RTX Spark Dev Box in `einstieg` (E-334)
+Gilt für die Datei unter `einstieg.surface-rtx-spark-dev-box`. Die Freisteller
+der Laptops und des Surface Pro bleiben, wie sie sind.
+
+| Maß | Wert |
+|---|---|
+| Leinwand | 569 : 464, wie bisher |
+| Breite des Geräts | höchstens 66 % der Leinwandbreite, waagrecht mittig |
+| Höhe | Mitte des Geräts bei 52 % der Leinwandhöhe |
+| Grund | Alphakanal, kein Weiß |
+
+Die Stile der Karte bleiben, die Regel gilt der Datei.
+
 ## Offene Fragen, vor der finalen Bildmatrix zu klären
 **Alle vier am 25.08.2026 entschieden, siehe Abschnitt Bildmodell-Matrix. Der
 Wortlaut bleibt als Beleg stehen, welche Frage womit beantwortet wurde.**
@@ -671,6 +684,11 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
 - **`hochkant` ist `null`:** das Bild aus `quer` gilt auch im Hochformat.
   **`film_hochkant` ist `null`:** im Hochformat läuft kein Film, das Bild
   bleibt. **`film` ist `null`:** es steht das Bild.
+- **Standbild am Handy (E-334):** Ist `film_hochkant` leer und `hochkant`
+  gesetzt, zeigt der Abschnitt im Hochformat, auch unter 768 Breite, das
+  Standbild aus `hochkant`. Der Film aus `film` läuft dort nicht, auch wenn er
+  gesetzt ist. Das gilt auch für den Hero: Solange kein Hochformat-Film nach
+  Punkt 8 vorliegt, steht dort ein Standbild.
 - **Sicherheit:** Fehlt ein Motiv, steht sein Punkt in der Box ohne
   Wechsel des Motivs, das vorige bleibt stehen. Fehlen alle, steht der
   Abschnitt auf `surface-deep`. `film_hoch` `null`: die Kachel zeigt `hoch`.
@@ -727,6 +745,32 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
   Handy.
 - Fehlt der Katalog oder ein Eintrag, steht die Kachel ohne Bild auf
   `--surface-raised`.
+
+### 8. Lage des Motivs im Hero und auf weißem Grund (E-334)
+Prozente sind Anteile der Bildbreite und der Bildhöhe in der Datei.
+
+**Hero der Reihen**
+
+| Format | Regel |
+|---|---|
+| quer | Im ersten Bild des Films, dem Poster, steht das Gerät zwischen 46 % und 88 % der Bildbreite, rechts der Box |
+| hochkant | Motiv zwischen 11 % und 30 % der Bildhöhe, `fokus_hochkant` senkrecht 0 |
+
+Ein Ausschnitt aus dem Film ist zulässig, um die Lage zu treffen, nie
+hochgerechnet.
+
+**Motive auf weißem Grund in den Kapiteln**
+
+| Format | Das Motiv steht | Dazu |
+|---|---|---|
+| quer 16 : 9 | zwischen 54 % und 88 % der Bildbreite und zwischen 30 % und 70 % der Bildhöhe | `box` `links`, `fokus` `[50, 50]` |
+| hochkant 9 : 19,5 | zwischen 11 % und 30 % der Bildhöhe, 8 % Rand links und rechts | darunter liegt der Schleier |
+
+- Der Grund ist in beiden Formaten reinweiß bis an alle Ränder.
+- Für diese Motive gelten die Vorgaben zu hellen Flächen in Ruhezone und Zone
+  des Titels (Nachtrag Startseite, Punkt 5) nicht. Den Text tragen die Box und
+  `--sf-schleier-reihe`, die Abnahme mit mindestens 4,5 : 1 hinter jedem Text
+  bleibt.
 
 ## Nachtrag Ansichtsreihenfolge, entschieden 03.12.2026 (Sascha, Entscheidung 16218865 an 8083)
 

@@ -759,6 +759,10 @@ Prozente sind Anteile der Bildbreite und der Bildhöhe in der Datei.
 Ein Ausschnitt aus dem Film ist zulässig, um die Lage zu treffen, nie
 hochgerechnet.
 
+- **Hero quer, jede Szene zählt (Claude Design, 16267592 an 8447):** Maß ist
+  jede Szene, die das Gerät zeigt, nicht nur das erste Bild. Steht das Gerät in
+  einer Szene am unteren Bildrand, ist `fokus` senkrecht 100.
+
 **Motive auf weißem Grund in den Kapiteln**
 
 | Format | Das Motiv steht | Dazu |
@@ -767,6 +771,21 @@ hochgerechnet.
 | hochkant 9 : 19,5 | zwischen 11 % und 30 % der Bildhöhe, 8 % Rand links und rechts | darunter liegt der Schleier |
 
 - Der Grund ist in beiden Formaten reinweiß bis an alle Ränder.
+- **Hand im Bild (Claude Design, 16267592 an 8447):** Hält eine Hand das Motiv,
+  wird das gehaltene Motiv gemessen. Der Arm darf am unteren Bildrand
+  auslaufen.
+- **Breiten hochkant (Claude Design, 16267592 an 8447):** Dateien nur in
+  Breiten, die die Quelle ohne Hochrechnen trägt.
+- **Ausnahme, nur hochkant und nur das Kapitel `leistung` der Reihe
+  `surface-rtx-spark-dev-box` (Claude Design, 16267592 an 8447):** Statt der
+  Zeile hochkant oben gilt, weil der Text dieser Folie länger ist:
+  - Die Hand mit dem Chip ist rund 62 % der Bildbreite breit, waagrecht mittig.
+  - Der Chip steht zwischen rund 4 % und 16 % der Bildhöhe.
+  - Hand und Arm laufen darunter weiter in den Schleier. Wo die Quelle endet,
+    läuft der Arm weich in Weiß aus.
+  - Nur die Breite 780. Die Breite 1080 nur, wenn eine größere Quelle von
+    Microsoft sie trägt.
+  - `fokus_hochkant` `[50, 0]`.
 - Für diese Motive gelten die Vorgaben zu hellen Flächen in Ruhezone und Zone
   des Titels (Nachtrag Startseite, Punkt 5) nicht. Den Text tragen die Box und
   `--sf-schleier-reihe`, die Abnahme mit mindestens 4,5 : 1 hinter jedem Text

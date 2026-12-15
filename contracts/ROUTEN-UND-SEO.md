@@ -18,6 +18,7 @@ Fassung 1 vom 25.11.2026, W3 (8097), abgeglichen gegen Shop-`main` `0786e2e`, de
 | Länder `at`, `de`, `dk`, `es`, `fr`, `uk` unter surface.love | Altadressen | nein | 301 auf `https://surface.love/de`, an der Kante (E-176) |
 | `blog` und `stories` unter surface.love | Altadressen | nein | 301 auf `https://surface.love/de/stories` ohne Pfad, an der Kante (E-176) |
 | `http://` auf jedem Host oben | unverschlüsselt | nein | dauerhaft auf `https://surface.love` mit dem Endziel, in höchstens zwei Sprüngen: zuerst hebt der Hoster auf https, dann leitet der Shop auf die kanonische Adresse. „HTTPS erzwingen“ beim Hoster bleibt eingeschaltet. Mehr als zwei Sprünge sind ein Fehler (E-231, ändert E-219 für http) |
+| `go.surface.love` | Kurzlink-Host der Datenblätter (E-342) | nein | kein Host des Shops, Custom Domain eines Cloudflare-Workers, zählt und leitet mit 302 nach `surface.love`. Regeln im Abschnitt 14 |
 | `cms.surface.love` | Bilder des alten Shops | nein | ohne DNS-Eintrag, keine Weiterleitung |
 | `surface-service.com`, `www.surface-service.com` | Domain für „Surface as a Service“ (E-228) | nein | als Ganzes dauerhaft auf die Zielseite „Device as a Service“ im Shop, `/de/device-as-a-service` (E-234), über http und https, in einem Sprung, beim Hoster. Bis die Zielseite live ist, bleibt die Domain, wie sie ist. Ihre robots.txt sperrt den Abruf nicht, sonst folgt Google der Weiterleitung nicht |
 
@@ -160,6 +161,7 @@ Fertig gestellt am 27.11.2026 nach dem Vertragstext von CC-SEO (SEO05, 8138). Gr
 - Eine pauschale Weiterleitung ist in der Spalte „Art“ markiert.
 - **Bildroute für Vorschaubilder:** `/og/…` ist keine Seitenadresse und fällt nicht unter diese Liste. Eine veraltete Kennung leitet dort mit 302 und kurzer Zwischenspeicherung auf das aktuelle Bild, ohne Karte antwortet sie mit 404 (SEO15, 8177).
 - **Bildroute der Instagram-Bilderwand:** Die Bilder der Bilderwand auf `/de/stories` liefert eine eigene Bildroute des Shops in passenden Größen. Sie ist keine Seitenadresse, fällt nicht unter diese Liste und steht nicht in der Sitemap, eine Bild-Sitemap gibt es nicht. Jede Antwort trägt `X-Robots-Tag: noindex`. Die Bilder laufen nicht über `/_next/image`, und `proxy.ts` leitet die Route nicht auf `/de/…` um (E-291 Punkt 5, CC-SEO 16227442 an 8037, Punkt 7.4). Der Pfad ist noch nicht festgelegt und wird mit dem Bau (U12) hier nachgetragen.
+- **Kurzlinks `go.surface.love` (E-342):** Sie stehen nicht in dieser Liste. Ihre Weiterleitungen sind bewusst 302 und fallen nicht unter „Dauerhaft“, die Regel „Ein Sprung“ gilt auch für sie. Schema, Ziele und Index stehen im Abschnitt 14.
 
 | Quelle | Ziel | Code | Art | Ort |
 |---|---|---|---|---|
@@ -315,6 +317,24 @@ Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 
 Dieser Abschnitt enthält **nur Regeln**. Titel, Beschreibungen, Überschriften und Suchbegriffe legt SL SEO in L11 (8407) fest, sie kommen nach G3 hierher. Die Wortwahl folgt E-240, E-246 und E-216, die Raten stehen nur als „ab … netto im Monat“ aus den Daten (E-099), nie ein Kaufpreis. Der Name des Storefronts ist ein Arbeitsname, gelesen aus der Config (STOREFRONTS.md Abschnitt 7), und steht in keinem Titel fest.
 
 **Pflege.** Änderungen nur per Hub-PR mit Eintrag im CHANGELOG (Abschnitt 12). Mit Gate G3 und der Freigabe von SL SEO wird dieser Abschnitt um Hosts mit Index, Sitemap, Titel und Weiterleitungsliste erweitert.
+
+## 14. Kurzlinks go.surface.love (E-342)
+Stand 16.12.2026 (H17, 8485, AUFTRAG von SL SEO 16291523). Die Datenblätter verlinken über `go.surface.love`. Dort wird jeder Aufruf gezählt und dann auf die Modellseite weitergeleitet. Die Kurzlinks sind keine Seiten des Shops. Für `surface.love` ändert sich nichts: keine Adresse, kein Titel, keine Kanonik, keine Sitemap.
+
+| Punkt | Regel |
+|---|---|
+| Host | `go.surface.love`, Custom Domain eines Cloudflare-Workers. `surface.love` und `www` bleiben unverändert, DNS-Eintrag zu Hostinger ohne Proxy (E-282) |
+| Pfade | `/ds{n}` für Link und sichtbaren Text, `/ds{n}q` für den QR-Code. `{n}` ist die Nummer des Datenblatts, nur Kleinbuchstaben und Ziffern |
+| Nummern | fest, nie wiederverwendet. Fällt ein Modell weg, bleibt seine Nummer stehen und zeigt auf die Nachfolge-Modellseite oder auf `/de/geraete` |
+| Zuordnung | im Worker, Quelle 16291478 an 8474 (`ds1` bis `ds7`). Neue Blätter bekommen die nächste Nummer |
+| Weiterleitung `/ds{n}` | 302, ein Sprung, absolut auf `https://surface.love/de/geraete/{modell}?utm_source=datenblatt&utm_medium=pdf&utm_campaign={modell}&utm_content=link`. 302, nicht 301, damit Browser nicht zwischenspeichern und jeder Aufruf zählt |
+| Weiterleitung `/ds{n}q` | wie `/ds{n}`, mit `utm_content=qr` |
+| Unbekannter Kurzlink | 302 auf `https://surface.love/de/geraete?utm_source=datenblatt` |
+| Ziel | muss 200 liefern, nie eine Adresse, die selbst weiterleitet (Regel ein Sprung, E-219) |
+| Index | `go.surface.love/robots.txt` mit `User-agent: *` und `Disallow: /`. Jede Antwort mit `X-Robots-Tag: noindex, nofollow`. Keine Sitemap, kein Eintrag in der Sitemap von `surface.love`, keine Search-Console-Property |
+| Zielseite | Die UTM-Parameter ändern an der Modellseite nichts: Kanonik ohne Abfrageteil auf die Adresse ohne Parameter, kein `noindex`, keine Weiterleitung wegen der Parameter. Adressen mit UTM stehen nie in der Sitemap und werden nirgends im Shop verlinkt |
+| Zählen | je Aufruf nur Kurzlink, Art (`link` oder `qr`) und Tag. Keine IP, kein Cookie, kein Referrer, kein User-Agent gespeichert (E-342 Punkt 4) |
+| Öffentliches Hub (E-092) | Im Vertrag stehen nur Schema und Regeln. Keine Zählerstände, keine Namen von Konten, Workern, KV- oder D1-Speichern |
 
 ## Abgelöst am 04.12.2026 (E-287, H1f)
 Bisher galt im Abschnitt „Zubehörseiten“ (H1, H1c): „`fits` ist keine Bedingung.“ ohne Forderung nach einer Passung, und „**Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7).“

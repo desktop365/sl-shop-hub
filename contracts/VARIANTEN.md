@@ -1,7 +1,8 @@
 # VARIANTEN, Reihe, Modell, Ausführung
 
-Stand 04.12.2026, Abschnitt „Frei konfigurierbar“ nach E-281, Passung bei „Wird
-oft dazubestellt“ nach H1d (8319). Grundfassung
+Stand 16.12.2026, Abschnitt „Frei konfigurierbar“ nach E-281 mit der Vorwahl der
+einzigen Ausführung (AB#8484), Passung bei „Wird oft dazubestellt“ nach H1d
+(8319). Grundfassung
 24.11.2026, E-161 (Sascha) und E-162 (Master). Ersetzt das zweistufige
 Modell und die kuratierten Ausstattungsstufen vom 24.08.2026, siehe unten.
 
@@ -13,7 +14,11 @@ Zubehör bleibt einstufig.
 
 ## Frei konfigurierbar
 - Jede gelistete Ausführung (`listed`, DATA-CONTRACT.md) ist wählbar. Es gibt
-  keine Bündelung in Stufen und keine Vorauswahl.
+  keine Bündelung in Stufen und grundsätzlich keine Vorauswahl.
+- Ausnahme (AB#8484): Passt genau eine Ausführung zur Auswahl, ist sie
+  vorgewählt. Das gilt auch, wenn `?v=` in der Adresse fehlt oder veraltet ist,
+  und nach einem Filterwechsel. Passen mehrere, bleibt es ohne Vorauswahl, ein
+  gültiges `?v=` wählt weiter seine Ausführung.
 - Filter in dieser Folge, jeder nur bei mehr als einem Wert: Größe, Prozessor,
   Farbe, Konnektivität. Arbeitsspeicher und SSD wählt der Kunde in der Liste
   der Ausführungen. Einen Filter „Besonderheit“ gibt es nicht, damit auch

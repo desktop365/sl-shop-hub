@@ -2931,12 +2931,29 @@ Tokens: `--surface-deep`, `--on-deep`. 18/24 und die Abstände fester Wert, kein
 
 Bewegung: keine.
 
-### Kacheln der Geräteübersicht (E-244)
-Drei Kacheln oben auf `/de/geraete`, unter der H1 der Seite, über „Alle Modelle“ (H2). Texte in `contracts/MODELLE.md`, Kacheln, Bilder in `contracts/IMAGES.md`, Nachtrag Reihenseiten, Punkt 7.
+### Kacheln der Geräteübersicht (E-244, E-340)
+Vier Kacheln oben auf `/de/geraete`, unter der H1 der Seite, über „Alle Modelle“ (H2): Surface Pro, Surface Laptop, Surface Laptop Ultra und Surface RTX Spark Dev Box. Fehlt die Dev Box im Katalog, stehen die drei Surface-Kacheln. Texte, Bedingungen, Linkzeile und `sizes` in `contracts/MODELLE.md`, Kacheln, Bilder in `contracts/IMAGES.md`, Nachtrag Reihenseiten, Punkt 7.
 
 - Jede Kachel ist ein echter Link. Der Name ist eine H2 mit dem Link darin, der Link spannt sich über die Kachel. Darunter die Zeile mit der Rate.
-- Ab 1280 Breite drei nebeneinander. Von 768 bis 1279 Breite sind die Zeilen für Name, Rate und Link fest reserviert, der Link trägt `kurz`. Am Handy flache Kacheln untereinander, Bild links.
 - Keine Kachel ist ein Film.
+
+Vier Kacheln, nach der Vorgabe von Claude Design 16298557:
+
+| Fenster | Kacheln | Abstand | Kachel breit | Bild | Name |
+|---|---|---|---|---|---|
+| ab 1280 | vier in einer Reihe | 16 | 278 | 278 × 185 | voll |
+| 1024 bis 1279 | vier in einer Reihe | 16 | 220 bis 278 | 220 × 147 bei 1024 | `kurz`, wo vorhanden |
+| 768 bis 1023 | zwei mal zwei | 32 | 328 bis 456 | 328 × 219 bei 768 | voll |
+| unter 768 | untereinander, flach, Bild links | 16 | ganze Breite | 112 × 84 | voll, auch zweizeilig |
+
+- Baustein `.sl-gk`, kein neues Token. Abstände aus `--sf-space-4` (16) und `--sf-space-6` (32).
+- Ab 1024 stehen Name und Rate 16 vom Kachelrand.
+- Ab 768 steht der Name in `--sf-text-h3`, 18 mit Gewicht 600, in allen Breiten gleich.
+- Bricht ein Name um, stehen die Namen der Reihe oben bündig und die Raten bleiben auf einer Linie, etwa mit `grid-template-rows: subgrid` über Bild, Name und Rate.
+
+Drei Kacheln, wie bisher:
+
+- Ab 1280 Breite drei nebeneinander. Von 768 bis 1279 Breite sind die Zeilen für Name, Rate und Link fest reserviert, der Link trägt `kurz`. Am Handy flache Kacheln untereinander, Bild links.
 
 ## Surface Stories
 

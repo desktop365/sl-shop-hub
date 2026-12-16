@@ -567,7 +567,7 @@ Aufbau der Seite folgt der Bauvorgabe v2.1 von Claude Design (R2, 8153).
   Quellen sind Microsofts Geräteseite und Store-Seite der Dev Box (E-330). Die
   Dateien liegen im eigenen Bucket, nichts wird eingebunden. Die `id` folgen
   den Texten der Reihe. Für die Filme dieser Reihe gilt E-285 wie beim Surface
-  Laptop Ultra. Keine Kachel in `kacheln.json` (MODELLE.md, Kacheln).
+  Laptop Ultra. Die Kachel der Geräteübersicht steht in Punkt 7 (E-340).
 
 ### 2. Schema
 ```
@@ -745,6 +745,19 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
   Handy.
 - Fehlt der Katalog oder ein Eintrag, steht die Kachel ohne Bild auf
   `--surface-raised`.
+- **Kachel der Surface RTX Spark Dev Box (E-340, Vorgabe Claude Design
+  16298557):** Eintrag `surface-rtx-spark-dev-box`, Fassung `quer`.
+  - Motiv ist die Ansicht schräg von vorn, dasselbe Microsoft-Bild wie in der
+    Einstiegskarte der Startseite (Nachtrag Startseite, Punkt 6).
+  - Leinwand 1138 : 928, Grund durchsichtig, Breiten 390, 760 und 1138, wie bei
+    den drei Surface-Kacheln. 390 und 760 sind Verkleinerungen, nichts wird
+    hochgerechnet.
+  - Das Gerät nimmt 65,4 % der Leinwandbreite ein und steht waagrecht mittig.
+  - Die Unterkante des Geräts ohne Schatten liegt bei 88,5 % der Leinwandhöhe,
+    auf der Standlinie der Surface-Kacheln. Der Schatten endet spätestens bei
+    89,4 %.
+  - Ab 768 zeigt die Kachel den Ausschnitt 3 : 2, oben und unten fallen je
+    9,1 % der Leinwand weg. Gerät und Schatten bleiben ganz im Bild.
 
 ### 8. Lage des Motivs im Hero und auf weißem Grund (E-334)
 Prozente sind Anteile der Bildbreite und der Bildhöhe in der Datei.

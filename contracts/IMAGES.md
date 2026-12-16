@@ -753,9 +753,12 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
     den drei Surface-Kacheln. 390 und 760 sind Verkleinerungen, nichts wird
     hochgerechnet.
   - Das Gerät nimmt 65,4 % der Leinwandbreite ein und steht waagrecht mittig.
-  - Die Unterkante des Geräts ohne Schatten liegt bei 88,5 % der Leinwandhöhe,
-    auf der Standlinie der Surface-Kacheln. Der Schatten endet spätestens bei
-    89,4 %.
+  - Die Standlinie der Kacheln liegt bei 88,5 % der Leinwandhöhe. Bei der Dev Box
+    steht darauf die Unterkante des Schattens unter dem Sockel, der
+    Gerätekörper mit Sockel endet bei 84,1 %. Der Schatten läuft bis 90,2 % aus
+    und bleibt im Ausschnitt 3 : 2, der bei 90,9 % endet.
+  - Gemessen wird an der Deckkraft der Datei von 0 bis 255: Gerätekörper ab 250,
+    Schatten ab 200, Auslauf ab 8. Zulässig sind 0,3 Prozentpunkte Abweichung.
   - Ab 768 zeigt die Kachel den Ausschnitt 3 : 2, oben und unten fallen je
     9,1 % der Leinwand weg. Gerät und Schatten bleiben ganz im Bild.
 

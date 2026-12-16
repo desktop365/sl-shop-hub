@@ -1,6 +1,6 @@
 # Modelle (modelle.json)
 
-Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443), Einzelkarte quer, Rückfall ohne Rate und Textpaare seit E-334 (13.12.2026, 8443). Erzeugt von der Preis-Pipeline aus einer
+Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443), Einzelkarte quer, Rückfall ohne Rate und Textpaare seit E-334 (13.12.2026, 8443), vier Kacheln der Geräteübersicht seit E-340 (16.12.2026, 8484). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
 ## Begriffe
@@ -442,10 +442,12 @@ ROUTEN-UND-SEO.md, Abschnitt 9.
 - Microsoft-Namen nach IMAGES.md, Punkt 2. Keine Preise von Microsoft, keine
   Firmen- oder Lieferantennamen.
 
-## Kacheln der Geräteübersicht (E-244, E-254)
-Über „Alle Modelle“ auf `/de/geraete` stehen drei Kacheln als Einstieg. Die
-Texte stehen in `content/de/devices.json`, CC-Marketing schreibt sie (R10,
-8172).
+## Kacheln der Geräteübersicht (E-244, E-254, E-340)
+Über „Alle Modelle“ auf `/de/geraete` stehen vier Kacheln als Einstieg: Surface
+Pro, Surface Laptop, Surface Laptop Ultra und als vierte die Reihe
+`surface-rtx-spark-dev-box` (E-340). Fehlt die Dev Box im Katalog, stehen die
+drei Surface-Kacheln. Die Texte stehen in `content/de/devices.json`,
+CC-Marketing schreibt sie (R10, 8172, vierte Kachel 8484).
 
 **E-254 ändert E-244:** Die dritte Kachel, Surface Laptop Ultra, zeigt auf
 die neue Reihenseite `/de/geraete/surface-laptop-ultra` statt auf die
@@ -458,6 +460,9 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
                "rate_satz": "…", "kurz": "…" },
              { "id": "surface-laptop", "reihe": "surface-laptop", … },
              { "id": "surface-laptop-ultra", "reihe": "surface-laptop-ultra",
+               "name": "…", "rate_satz": "…", "kurz": "…" },
+             { "id": "surface-rtx-spark-dev-box",
+               "reihe": "surface-rtx-spark-dev-box",
                "name": "…", "rate_satz": "…", "kurz": "…" } ],
   "alle_modelle": "…" }
 ```
@@ -465,10 +470,10 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
 | Feld | Regel |
 |---|---|
 | `id` | Schlüssel der Kachel, verbindet sie mit ihrem Bild (IMAGES.md, Nachtrag Reihenseiten, Punkt 7) |
-| `reihe` oder `modell` | genau eines. `reihe` ist ein `key` aus `reihen`, Ziel ist die Reihenseite. `modell` ist ein Modellschlüssel, Ziel ist die Modellseite. Seit E-254 tragen alle drei Kacheln `reihe`, auch Surface Laptop Ultra. Die frühere Festlegung „ein Modell und keine Reihe“ (SL SEO 16181284, E-244) ist damit abgelöst. `modell` bleibt im Schema für spätere Kacheln |
+| `reihe` oder `modell` | genau eines. `reihe` ist ein `key` aus `reihen`, Ziel ist die Reihenseite. `modell` ist ein Modellschlüssel, Ziel ist die Modellseite. Alle vier Kacheln tragen `reihe`, auch Surface Laptop Ultra (seit E-254) und die Dev Box (E-340). Die frühere Festlegung „ein Modell und keine Reihe“ (SL SEO 16181284, E-244) ist damit abgelöst. `modell` bleibt im Schema für spätere Kacheln |
 | `name` | Name der Reihe oder des Modells, H2 der Kachel und Linktext. Der Link sitzt in der H2 und spannt sich über die Kachel |
 | `rate_satz` | Zeile unter dem Namen mit `{ab_rate}` und „netto im Monat“. Bei einer Reihe die ab-Rate der Reihe (Abschnitt Reihen), bei einem Modell die ab-Rate seiner Modellseite. Fehlt die Rate, entfällt die Zeile |
-| `kurz` | optional, kurze Fassung des Linktexts von 768 bis 1279 Breite |
+| `kurz` | optional, kurze Fassung des Linktexts. Bei vier Kacheln von 1024 bis 1279 Breite, bei drei Kacheln von 768 bis 1279 |
 | `alle_modelle` | H2 über den Reitern und Karten der heutigen Übersicht |
 
 - **Reihenfolge der Seite:** die H1 der Übersicht bleibt der erste Text,
@@ -480,9 +485,36 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
   steht keine Kachel und `alle_modelle` entfällt mit. Fehlt das Ziel einer
   einzelnen Kachel, entfällt nur diese.
 - Raten nur als Platzhalter, wie in den Texten der Reihenseite (E-099).
-- **Die Surface RTX Spark Dev Box hat keine Kachel (E-328).** Es bleibt bei
-  den drei Kacheln und ihrer Bedingung oben, die Dev Box zählt dafür nicht.
-  Eine vierte Kachel gibt es nur, wenn Sascha sie entscheidet.
+- **Die vierte Kachel ändert die Bedingung oben nicht (E-340).** Ob Kacheln
+  stehen, entscheiden weiter allein die drei Surface-Reihenseiten, die Dev Box
+  zählt dafür nicht. Fehlt die Dev Box im Katalog, entfällt nur ihre Kachel.
+- **Linkzeile:** Auf der ungefilterten Übersicht führt die Kachel zur
+  Reihenseite der Dev Box, die Linkzeile „Surface RTX Spark Dev Box ansehen“
+  unter den Reitern entfällt. Ist der Reiter der Dev Box gewählt, bleibt die
+  Zeile stehen.
+
+### Vier Kacheln in den Breiten (E-340, Vorgabe Claude Design 16298557)
+
+| Fenster | Kacheln | Abstand | Kachel breit | Bild | Name |
+|---|---|---|---|---|---|
+| ab 1280 | vier in einer Reihe | 16 | 278 | 278 × 185 | voll |
+| 1024 bis 1279 | vier in einer Reihe | 16 | 220 bis 278 | 220 × 147 bei 1024 | `kurz`, wo vorhanden |
+| 768 bis 1023 | zwei mal zwei | 32 | 328 bis 456 | 328 × 219 bei 768 | voll |
+| unter 768 | untereinander, flach, Bild links | 16 | ganze Breite | 112 × 84 | voll, auch zweizeilig |
+
+- **Baustein** bleibt `.sl-gk`, kein neues Token. Abstände aus `--sf-space-4`
+  (16) und `--sf-space-6` (32).
+- **Ab 1024** stehen Name und Rate 16 vom Kachelrand.
+- **Ab 768** steht der Name in `--sf-text-h3`, 18 mit Gewicht 600, in allen
+  Breiten gleich. Die große Stufe ab 1280 (32 mit Gewicht 300) gilt nur bei drei
+  Kacheln.
+- **Bricht ein Name um,** stehen die Namen der Reihe oben bündig und die Raten
+  bleiben auf einer Linie, etwa mit `grid-template-rows: subgrid` über Bild,
+  Name und Rate.
+- **`sizes`** ist am Bild und am Vorladen der ersten Kachel gleich:
+  `(min-width:1280px) 278px, (min-width:1024px) calc(25vw - 32px), (min-width:768px) calc(50vw - 48px), 112px`.
+- **Bei drei Kacheln** gilt nichts aus diesem Abschnitt. Raster, Abstände,
+  Namensgröße und `kurz` bleiben wie vor E-340.
 
 ## Einstiegskarten der Startseite (E-328)
 - Die Startseite hat vier Einstiegskarten: Surface Pro, Surface Laptop,

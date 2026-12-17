@@ -472,7 +472,7 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
 | `id` | Schlüssel der Kachel, verbindet sie mit ihrem Bild (IMAGES.md, Nachtrag Reihenseiten, Punkt 7) |
 | `reihe` oder `modell` | genau eines. `reihe` ist ein `key` aus `reihen`, Ziel ist die Reihenseite. `modell` ist ein Modellschlüssel, Ziel ist die Modellseite. Alle vier Kacheln tragen `reihe`, auch Surface Laptop Ultra (seit E-254) und die Dev Box (E-340). Die frühere Festlegung „ein Modell und keine Reihe“ (SL SEO 16181284, E-244) ist damit abgelöst. `modell` bleibt im Schema für spätere Kacheln |
 | `name` | Name der Reihe oder des Modells, H2 der Kachel und Linktext. Der Link sitzt in der H2 und spannt sich über die Kachel |
-| `rate_satz` | Zeile unter dem Namen mit `{ab_rate}` und „netto im Monat“. Bei einer Reihe die ab-Rate der Reihe (Abschnitt Reihen), bei einem Modell die ab-Rate seiner Modellseite. Fehlt die Rate, entfällt die Zeile |
+| `rate_satz` | Zeile unter dem Namen mit `{ab_rate}` und „netto im Monat“. Bei einer Reihe die ab-Rate der Reihe (Abschnitt Reihen), bei einem Modell die ab-Rate seiner Modellseite. Fehlt die Rate, entfällt die Zeile. Der Satz bricht nur nach dem Betrag um (`brand/surface/bausteine-und-zustaende.md`, Kacheln der Geräteübersicht) |
 | `kurz` | optional, kurze Fassung des Linktexts. Bei vier Kacheln von 1024 bis 1279 Breite, bei drei Kacheln von 768 bis 1279 |
 | `alle_modelle` | H2 über den Reitern und Karten der heutigen Übersicht |
 
@@ -526,6 +526,8 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
 - Ziel ist die Reihenseite `/de/geraete/surface-rtx-spark-dev-box`, nie eine
   Adresse, die weiterleitet (ROUTEN-UND-SEO.md, Regel 4.5).
 - Ohne Rate steht die Karte ohne Rate (E-099).
+- Textrolle der Rate am Handy und Trennstelle nach dem Betrag stehen in
+  `brand/surface/bausteine-und-zustaende.md`, „Einstiegskarte: die Rate“ (8490).
 - **Aussehen (E-334):** hell wie die drei Gerätekarten (`--surface-raised`),
   nicht dunkel, ohne Logo und ohne Etikett. Die Linkzeile darf zwei Zeilen
   haben. Ihren Wortlaut liefert CC-Marketing (8446).

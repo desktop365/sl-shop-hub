@@ -1,6 +1,6 @@
 # Modelle (modelle.json)
 
-Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443), Einzelkarte quer, Rückfall ohne Rate und Textpaare seit E-334 (13.12.2026, 8443), vier Kacheln der Geräteübersicht seit E-340 (16.12.2026, 8484). Erzeugt von der Preis-Pipeline aus einer
+Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443), Einzelkarte quer, Rückfall ohne Rate und Textpaare seit E-334 (13.12.2026, 8443), vier Kacheln der Geräteübersicht seit E-340 (16.12.2026, 8484), ab-Raten der Startseite ohne Vorgänger seit E-347 (17.12.2026, 8490). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
 ## Begriffe
@@ -533,6 +533,27 @@ Modellseite. Sie trägt deshalb `reihe` statt `modell`. Ihre `id` bleibt
   Startseite).
 - **Copilot bleibt** im KI-Band der Startseite und über die Copilot-Seite
   erreichbar.
+
+### ab-Raten der Startseite, ohne Vorgänger (E-347)
+Vorgänger ist ein Modell, das in `vorgaenger` einer Reihe steht oder am Modell
+`vorgaenger: true` trägt. Keine ab-Rate der Startseite kommt von einem
+Vorgänger, auch wenn er günstiger ist.
+
+| Stelle | ab-Rate |
+|---|---|
+| Einstiegskarte, Reihenseite live | die ab-Rate der Reihe (Abschnitt Reihen), dieselbe Zahl wie auf der Reihenseite und in der Kachel der Geräteübersicht |
+| Einstiegskarte, ohne Live-Reihe | die kleinste beworbene ab-Rate der Familie ohne Vorgänger |
+| Ratenband, das große „ab“ oben | die kleinste beworbene ab-Rate über die aktuellen Modelle, ohne Vorgänger |
+| Abschluss der Startseite | wie das Ratenband |
+
+- **Live** ist eine Reihenseite, wenn sie ausgeliefert wird. Leitet ihre Adresse
+  nach der Regel im Abschnitt Reihen mit 301 weiter, gilt „ohne Live-Reihe“.
+- Die ab-Rate wird ausgewählt, nicht gerechnet, aus derselben Quelle wie die
+  ab-Rate der Reihe (E-099, PRICING.md, Abschnitt 6).
+- Die Einstiegskarten auf der 404 sind dieselben Karten und zeigen dieselbe
+  ab-Rate.
+- Bleibt ohne Vorgänger keine Rate übrig, gilt das wie eine fehlende Rate. Es
+  wird nicht auf die Rate eines Vorgängers zurückgefallen.
 
 ## Lenovo (E-307, E-306, L03, 8409)
 Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface

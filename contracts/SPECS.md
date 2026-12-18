@@ -53,8 +53,14 @@ genau ein Modell dazu, `surface-rtx-spark-dev-box-1-nvidia`. Der Typ ist eine Re
 Feld in `specs.json`. Quelle der Werte ist die Spezifikation des Herstellers.
 
 - **Es entfallen** die Gruppen Display und Akku sowie alle Zeilen zu Tastatur, Touchpad und Stift.
+- **Es entfallen zusätzlich** (E-339) Frontkamera, IR-Kamera, Rückkamera, Kameraeffekte, Mikrofone,
+  Lautsprecher und Sensoren. Bluetooth-Audio bleibt, das Gerät hat Bluetooth. Grund: Das Gerät hat keinen
+  Bildschirm, und Microsoft nennt Kamera, Mikrofone, Lautsprecher und Sensoren nicht. Ein ausdrücklicher
+  Beleg „hat keine“ fehlt, es ist eine Entscheidung und kein Quellenbeleg.
+- **Im Vergleich** steht bei allem, was entfällt, „entfällt“, nicht „keine Angabe“.
 - **Es bleiben oder kommen dazu:** unter „Netzwerk und Anschlüsse“ die Anschlüsse und das Netzwerk, unter
-  „Stromversorgung“ das Netzteil, unter „Größe und Gewicht“ die Maße und das Gewicht.
+  „Größe und Gewicht“ die Maße und das Gewicht, unter „Lieferumfang“ das Netzteil (E-339, nicht unter
+  „Stromversorgung“).
 - **Die Reihenfolge** der übrigen Gruppen bleibt wie im Abschnitt „Aufbau“. Auch hier fehlt eine Gruppe ohne
   gesicherten Wert.
 - **Ohne Größen:** Jede Zeile hat `wert`, nie `werte`.

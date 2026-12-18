@@ -504,6 +504,19 @@ Markenfarbe, der Text steht frei auf dem Bild (DESIGN.md, Verläufe).
     das `picture`, im Hochformat `film_hochkant`, sonst `film`. Poster ist
     das Hochkantbild der Folie.
 
+### 6. Freisteller der Surface RTX Spark Dev Box in `einstieg` (E-334)
+Gilt für die Datei unter `einstieg.surface-rtx-spark-dev-box`. Die Freisteller
+der Laptops und des Surface Pro bleiben, wie sie sind.
+
+| Maß | Wert |
+|---|---|
+| Leinwand | 569 : 464, wie bisher |
+| Breite des Geräts | höchstens 66 % der Leinwandbreite, waagrecht mittig |
+| Höhe | Mitte des Geräts bei 52 % der Leinwandhöhe |
+| Grund | Alphakanal, kein Weiß |
+
+Die Stile der Karte bleiben, die Regel gilt der Datei.
+
 ## Offene Fragen, vor der finalen Bildmatrix zu klären
 **Alle vier am 25.08.2026 entschieden, siehe Abschnitt Bildmodell-Matrix. Der
 Wortlaut bleibt als Beleg stehen, welche Frage womit beantwortet wurde.**
@@ -551,10 +564,10 @@ Aufbau der Seite folgt der Bauvorgabe v2.1 von Claude Design (R2, 8153).
   `media/reihen/surface-rtx-spark-dev-box/medien.json`, alle Dateien unter
   `media/reihen/surface-rtx-spark-dev-box/`, Schema und Regeln wie bei den
   anderen Reihen, dazu die weiteren Abschnitte nach R8 (Nachtrag 03.12.2026).
-  Die Filme kommen von der eigenen Seite von Microsoft zum Gerät und liegen im
-  eigenen Bucket, nichts wird eingebunden. Die `id` folgen den Texten der
-  Reihe. Die Ausnahme E-285 gilt nur für den Surface Laptop Ultra, nicht für
-  diese Reihe. Keine Kachel in `kacheln.json` (MODELLE.md, Kacheln).
+  Quellen sind Microsofts Geräteseite und Store-Seite der Dev Box (E-330). Die
+  Dateien liegen im eigenen Bucket, nichts wird eingebunden. Die `id` folgen
+  den Texten der Reihe. Für die Filme dieser Reihe gilt E-285 wie beim Surface
+  Laptop Ultra. Die Kachel der Geräteübersicht steht in Punkt 7 (E-340).
 
 ### 2. Schema
 ```
@@ -671,6 +684,11 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
 - **`hochkant` ist `null`:** das Bild aus `quer` gilt auch im Hochformat.
   **`film_hochkant` ist `null`:** im Hochformat läuft kein Film, das Bild
   bleibt. **`film` ist `null`:** es steht das Bild.
+- **Standbild am Handy (E-334):** Ist `film_hochkant` leer und `hochkant`
+  gesetzt, zeigt der Abschnitt im Hochformat, auch unter 768 Breite, das
+  Standbild aus `hochkant`. Der Film aus `film` läuft dort nicht, auch wenn er
+  gesetzt ist. Das gilt auch für den Hero: Solange kein Hochformat-Film nach
+  Punkt 8 vorliegt, steht dort ein Standbild.
 - **Sicherheit:** Fehlt ein Motiv, steht sein Punkt in der Box ohne
   Wechsel des Motivs, das vorige bleibt stehen. Fehlen alle, steht der
   Abschnitt auf `surface-deep`. `film_hoch` `null`: die Kachel zeigt `hoch`.
@@ -727,6 +745,67 @@ dazu die Angaben für das VideoObject (Punkt 5), in den übrigen Plätzen nicht:
   Handy.
 - Fehlt der Katalog oder ein Eintrag, steht die Kachel ohne Bild auf
   `--surface-raised`.
+- **Kachel der Surface RTX Spark Dev Box (E-340, Vorgabe Claude Design
+  16298557):** Eintrag `surface-rtx-spark-dev-box`, Fassung `quer`.
+  - Motiv ist die Ansicht schräg von vorn, dasselbe Microsoft-Bild wie in der
+    Einstiegskarte der Startseite (Nachtrag Startseite, Punkt 6).
+  - Leinwand 1138 : 928, Grund durchsichtig, Breiten 390, 760 und 1138, wie bei
+    den drei Surface-Kacheln. 390 und 760 sind Verkleinerungen, nichts wird
+    hochgerechnet.
+  - Das Gerät nimmt 65,4 % der Leinwandbreite ein und steht waagrecht mittig.
+  - Die Standlinie der Kacheln liegt bei 88,5 % der Leinwandhöhe. Bei der Dev Box
+    steht darauf die Unterkante des Schattens unter dem Sockel, der
+    Gerätekörper mit Sockel endet bei 84,1 %. Der Schatten läuft bis 90,2 % aus
+    und bleibt im Ausschnitt 3 : 2, der bei 90,9 % endet.
+  - Gemessen wird an der Deckkraft der Datei von 0 bis 255: Gerätekörper ab 250,
+    Schatten ab 200, Auslauf ab 8. Zulässig sind 0,3 Prozentpunkte Abweichung.
+  - Ab 768 zeigt die Kachel den Ausschnitt 3 : 2, oben und unten fallen je
+    9,1 % der Leinwand weg. Gerät und Schatten bleiben ganz im Bild.
+
+### 8. Lage des Motivs im Hero und auf weißem Grund (E-334)
+Prozente sind Anteile der Bildbreite und der Bildhöhe in der Datei.
+
+**Hero der Reihen**
+
+| Format | Regel |
+|---|---|
+| quer | Im ersten Bild des Films, dem Poster, steht das Gerät zwischen 46 % und 88 % der Bildbreite, rechts der Box |
+| hochkant | Motiv zwischen 11 % und 30 % der Bildhöhe, `fokus_hochkant` senkrecht 0 |
+
+Ein Ausschnitt aus dem Film ist zulässig, um die Lage zu treffen, nie
+hochgerechnet.
+
+- **Hero quer, jede Szene zählt (Claude Design, 16267592 an 8447):** Maß ist
+  jede Szene, die das Gerät zeigt, nicht nur das erste Bild. Steht das Gerät in
+  einer Szene am unteren Bildrand, ist `fokus` senkrecht 100.
+
+**Motive auf weißem Grund in den Kapiteln**
+
+| Format | Das Motiv steht | Dazu |
+|---|---|---|
+| quer 16 : 9 | zwischen 54 % und 88 % der Bildbreite und zwischen 30 % und 70 % der Bildhöhe | `box` `links`, `fokus` `[50, 50]` |
+| hochkant 9 : 19,5 | zwischen 11 % und 30 % der Bildhöhe, 8 % Rand links und rechts | darunter liegt der Schleier |
+
+- Der Grund ist in beiden Formaten reinweiß bis an alle Ränder.
+- **Hand im Bild (Claude Design, 16267592 an 8447):** Hält eine Hand das Motiv,
+  wird das gehaltene Motiv gemessen. Der Arm darf am unteren Bildrand
+  auslaufen.
+- **Breiten hochkant (Claude Design, 16267592 an 8447):** Dateien nur in
+  Breiten, die die Quelle ohne Hochrechnen trägt.
+- **Ausnahme, nur hochkant und nur das Kapitel `leistung` der Reihe
+  `surface-rtx-spark-dev-box` (Claude Design, 16267592 an 8447):** Statt der
+  Zeile hochkant oben gilt, weil der Text dieser Folie länger ist:
+  - Die Hand mit dem Chip ist rund 62 % der Bildbreite breit, waagrecht mittig.
+  - Der Chip steht zwischen rund 4 % und 16 % der Bildhöhe.
+  - Hand und Arm laufen darunter weiter in den Schleier. Wo die Quelle endet,
+    läuft der Arm weich in Weiß aus.
+  - Nur die Breite 780. Die Breite 1080 nur, wenn eine größere Quelle von
+    Microsoft sie trägt.
+  - `fokus_hochkant` `[50, 0]`.
+- Für diese Motive gelten die Vorgaben zu hellen Flächen in Ruhezone und Zone
+  des Titels (Nachtrag Startseite, Punkt 5) nicht. Den Text tragen die Box und
+  `--sf-schleier-reihe`, die Abnahme mit mindestens 4,5 : 1 hinter jedem Text
+  bleibt.
 
 ## Nachtrag Ansichtsreihenfolge, entschieden 03.12.2026 (Sascha, Entscheidung 16218865 an 8083)
 
@@ -833,9 +912,15 @@ Die Reihenfolge der Anzeige folgt den Texten.
   sichtbar wird.
 - **Schriftzug im Bild:** Es gilt die Regel aus Punkt 3 des Nachtrags
   Reihenseiten, außer bei der Ausnahme E-285.
-- **Ausnahme E-285, nur `/de/geraete/surface-laptop-ultra`:** Für die Display-
-  und KI-Filme der Microsoft-Spezialseite, hier die Filme in `tageszeit` und
-  `lokale_ki`, quer wie hochkant:
+- **Ausnahme E-285, nur `/de/geraete/surface-laptop-ultra` und
+  `/de/geraete/surface-rtx-spark-dev-box` (E-330):** Sie gilt für diese Filme,
+  quer wie hochkant:
+  - Surface Laptop Ultra: die Display- und KI-Filme der Microsoft-Spezialseite,
+    hier die Filme in `tageszeit` und `lokale_ki`.
+  - Surface RTX Spark Dev Box: alle Filme der Reihe, heute in `hero` und in den
+    `kapitel` `arbeitsspeicher` und `entwicklung`.
+
+  Für sie gilt:
   - Es gibt keine Grenze von 10 s, die Filme laufen vollständig.
   - Lesbare Oberflächen, Uhrzeiten und Menüs sind erlaubt, auch auf Englisch.
     Das gilt auch für Standbild und Poster aus diesen Filmen. Die
@@ -843,8 +928,9 @@ Die Reihenfolge der Anzeige folgt den Texten.
   - Alle übrigen Grenzen bleiben: Gewicht, Breite, ohne Tonspur, nie
     hochgerechnet.
 
-  Die Ausnahme ergänzt E-238 („Sonst nirgends“) nur für diese Filme. Für alle
-  anderen Medien und alle anderen Seiten gilt E-229 unverändert.
+  Die Ausnahme ergänzt E-238 („Sonst nirgends“) nur für diese Filme der beiden
+  Reihen Surface Laptop Ultra und Surface RTX Spark Dev Box. Für alle anderen
+  Medien und alle anderen Seiten gilt E-229 unverändert.
 - **VideoObject:** keines, es bleibt bei `hero` und `rampenlicht` (Punkt 5 des
   Nachtrags Reihenseiten).
 - Keine Herkunftsangaben und keine Dateinamen der Quelle im Katalog (Fassung 3,

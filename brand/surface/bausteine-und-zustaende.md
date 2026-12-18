@@ -1560,6 +1560,15 @@ Karten einer Reihe sind gleich hoch, der Fuß steht bündig.
 - Unter 768 Breite einspaltig, jede Karte so hoch wie ihr Inhalt.
 - Nur `--sf-*`, keine neuen Tokens, kein Gewicht 700, keine eigene Bewegung.
 
+### Einstiegskarte: die Rate (`.sl-ek-rate`, Startseite und 404, 8490)
+Nach der Vorgabe von Claude Design 16303816, Weg A.
+
+- **Textrolle:** Unter 768 Breite steht die Rate in der kleinen Textrolle, `--sf-fs-small` mit `--sf-lh-small` (14 mit Zeilenhöhe 20), dieselbe Rolle wie `.sl-gk-rate` in der Kachel der Geräteübersicht. Ab 768 Breite bleibt sie in 18. 768 ist die einzige Stufe. Farbe, Tabellenziffern und der Abstand nach oben sind in beiden Stufen gleich. Kein neues Token.
+- **Trennstelle:** Der Satz (`home.geraete.ab`) steht in zwei `span`. Teil eins reicht vom Anfang bis einschließlich des eingesetzten Betrags, Teil zwei ist der Rest. Jeder Teil bricht in sich nicht um, dazwischen steht ein normales Leerzeichen. Passt der Satz nicht in eine Zeile, steht der Betrag oben und „netto im Monat“ darunter, nie bricht er vor „im Monat“. Muster wie die H1 der Reihenseite.
+- **Im HTML** bleibt es derselbe Satz im selben Element, als echter Text der ersten Antwort.
+- **Zeilen am Handy:** Mit zwei und mit drei Stellen vor dem Komma stehen alle vier Karten ab 373 Breite in einer Zeile (gemessen in Chromium, bei 375 bleiben mit drei Stellen 2 Luft). Ist es schmaler, der Betrag länger oder die Schrift breiter, gilt der Umbruch nach dem Betrag. Kein Fehlerfall.
+- **Nicht betroffen** ist die Karte im Nicht-Surface-Zweig der Startseite, obwohl sie denselben Schlüssel liest.
+
 ### Vorteile (`.vlist`, `.vrow`, `[data-screen-label="Vorteile"]`, `screenStartSurface()`, Startseite)
 Vier nummerierte Vorteile auf Sand über die volle Breite.
 
@@ -2936,6 +2945,7 @@ Vier Kacheln oben auf `/de/geraete`, unter der H1 der Seite, über „Alle Model
 
 - Jede Kachel ist ein echter Link. Der Name ist eine H2 mit dem Link darin, der Link spannt sich über die Kachel. Darunter die Zeile mit der Rate.
 - Keine Kachel ist ein Film.
+- Die Zeile mit der Rate (`.sl-gk-rate`, `rate_satz`) steht in der kleinen Textrolle, `--sf-fs-small` mit `--sf-lh-small`. Sie hat dieselbe Trennstelle wie die Rate der Einstiegskarte: zwei `span`, jedes in sich ohne Umbruch, Umbruch nur nach dem Betrag (Abschnitt „Einstiegskarte: die Rate“, 8490, Vorgabe 16303816).
 
 Vier Kacheln, nach der Vorgabe von Claude Design 16298557:
 

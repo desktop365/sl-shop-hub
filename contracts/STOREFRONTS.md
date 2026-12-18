@@ -126,11 +126,12 @@ Surface-Seite. „Authorized Reseller“ bleibt auch im deutschen Satz so stehen
 | Name im Auftritt | Arbeitsname, eine Zeile in `config/storefronts/lenovo.ts` |
 | Aktive Märkte | Deutschland, USA vorbereitet, wie in der Tabelle oben |
 
-**Hosting (E-308).** Variante H1: `lenovo-online.de` und `beta.lenovo-online.de` als zweite Domains an denselben
-Hostinger-Websites wie `surface.love` und `beta.surface.love`. Ein Build, eine Datenbank, ein Satz
-Umgebungsvariablen, der Storefront ergibt sich aus dem Hostnamen. Nur wenn H1 nicht geht, gilt H2, eine
-eigene Hostinger-Website aus demselben Zweig. Die Website worklove.shop wird in keinem Fall gelöscht oder
-neu angelegt. `beta.lenovo-online.de` ist wie `beta.surface.love` mit Passwort geschützt (E-205).
+**Hosting (E-354).** Eigene Hostinger-Website für `lenovo-online.de` und `beta.lenovo-online.de`, DNS über
+Cloudflare (Zone angelegt, wartet auf die Umstellung der Nameserver). Sie nutzt dieselbe Datenbank wie
+`surface.love`. Auf der lenovo-Website läuft nie eine Migration und kein Katalog-Sync, der Build ist
+`npm run build:ci` mit `SKIP_DB_MIGRATE=1` (Shop-PR 151). Der Storefront ergibt sich aus dem Hostnamen. Die
+Website worklove.shop wird in keinem Fall gelöscht oder neu angelegt. `beta.lenovo-online.de` ist wie
+`beta.surface.love` mit Passwort geschützt (E-205).
 
 **Anfragen bis G0 (E-352).** Bis Gate G0 ist der Storefront `lenovo` auf jedem Host ein Prüflauf
 (`PRUEFLAUF_BIS_G0`): kein Deal, keine Mail, nur ein Eintrag im Log. Das hängt nicht an

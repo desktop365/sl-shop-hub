@@ -38,7 +38,7 @@ fest. Die App erkennt die Domain und rendert den passenden Auftritt.
 
 Eine Codebasis, ein HubSpot, ein Bestand. Nach außen getrennte Marken-Shops:
 - **surface** auf surface.love, Microsoft Surface, Herz und Cyan, aktiv.
-- **lenovo** auf lenovo.online, Lenovo, eigene Marke, vorbereitet.
+- **lenovo** auf lenovo-online.de, Lenovo, eigene Marke, vorbereitet.
 
 Drei Achsen, die sich kombinieren: Storefront (Marke und Domain), Markt (Land, Währung, Recht), Lane (neu,
 refurbished). Ein Aufruf ist immer ein Tripel daraus.
@@ -46,7 +46,7 @@ refurbished). Ein Aufruf ist immer ein Tripel daraus.
 Regel: kein markenübergreifender Querverkauf. Die Verbindung neu zu refurbished aus Abschnitt 6 bleibt
 innerhalb einer Marke, ein Surface-Besucher sieht nie ein Lenovo-Angebot und umgekehrt.
 
-Name lenovo.online und Lenovo-Logo unterliegen Lenovos Partner- und Markenregeln, vor Livegang gegen den
+Name lenovo-online.de und Lenovo-Logo unterliegen Lenovos Partner- und Markenregeln, vor Livegang gegen den
 Partnervertrag zu prüfen, siehe Abschnitt 17.
 
 Verbindlich in contracts/STOREFRONTS.md.
@@ -124,7 +124,7 @@ Von Tag eins strukturell, nicht nachgerüstet:
 - Zahlung: Stripe, hostunabhängig in die App integriert.
 - Eine App, zwei Domains. Dieselbe Anwendung liefert beide Storefronts aus und unterscheidet sie an der
   Domain, kein zweiter Deploy, keine Kopie der Codebasis.
-- Domain und DNS: surface.love liegt bei Cloudflare und zeigt bis zum Umschalten auf den alten Shop, die neue App läuft unter worklove.shop bei Hostinger, lenovo.online kommt später dazu. Details in contracts/INFRA.md.
+- Domain und DNS: surface.love liegt bei Cloudflare und zeigt bis zum Umschalten auf den alten Shop, die neue App läuft unter worklove.shop bei Hostinger, lenovo-online.de kommt später dazu. Details in contracts/INFRA.md.
 - Media: Bilder und Live-Dateien liegen im GCS-Bucket slshopv2-media, entschieden, siehe contracts/INFRA.md.
 - Der alte AI-Studio-Shop bleibt live, bis der neue steht.
 
@@ -148,5 +148,5 @@ Querschnitt, immer dabei: mehrere Hersteller (Surface, Lenovo), i18n, die Bilder
 3. Reihenfolge recht, erst neu portieren, dann refurbished, dann Agenten. Empfehlung: ja.
 4. Media-Ablage, entschieden, bleibt im GCS-Bucket slshopv2-media, siehe contracts/INFRA.md.
 5. Refurbished-Bilder: repräsentative Modellfotos plus Zustandsangabe als Standard, bestätigt.
-6. Lenovo-Storefront: Domainname lenovo.online, Logo und Wortmarke gegen Lenovos Partner- und
+6. Lenovo-Storefront: Domainname lenovo-online.de, Logo und Wortmarke gegen Lenovos Partner- und
    Markenregeln prüfen, dazu der Sortimentsschnitt. Offen bis zur Prüfung des Partnervertrags.

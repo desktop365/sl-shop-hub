@@ -29,7 +29,7 @@ aktiv ist, steht je Storefront unter aktive Märkte und in MARKETS.md.
 | id | Domain | Hersteller | Marken-Identität | Märkte | Status |
 |---|---|---|---|---|---|
 | surface | surface.love | Microsoft Surface | Herz und Cyan | Deutschland aktiv, USA vorbereitet | aktiv |
-| lenovo | lenovo.online | Lenovo | eigene Marke, noch zu gestalten, Arbeitsname (Abschnitt 7) | Deutschland aktiv, USA vorbereitet | vorbereitet, `indexable: false` bis G3 |
+| lenovo | lenovo-online.de | Lenovo | eigene Marke, noch zu gestalten, Arbeitsname (Abschnitt 7) | Deutschland aktiv, USA vorbereitet | vorbereitet, `indexable: false` bis G3 |
 
 - surface ist der bestehende Auftritt und der Referenzfall.
 - lenovo ist angelegt und noch nicht live. Er geht mit derselben Codebasis und demselben Bestandsmodell an
@@ -74,7 +74,7 @@ Faktoren (E-092). Einzige Ausnahme von E-092 sind die PSREF-Datenblätter (E-323
 
 **Marke und Recht (E-305).**
 - Lenovos veröffentlichte Markenregeln untersagen Lenovo-Marken in eigenen Produktnamen und in der
-  Stammdomain einer eigenen Website. Domain lenovo.online und Wortmarke brauchen deshalb eine schriftliche
+  Stammdomain einer eigenen Website. Domain lenovo-online.de und Wortmarke brauchen deshalb eine schriftliche
   Zustimmung von Lenovo. Das ist Gate G0.
 - **Gate G0:** Bis zur Zustimmung oder zu einem Ersatznamen gibt es keine öffentliche Seite, kein DNS der
   Produktion und keine fertige Wortmarke. Gebaut wird auf beta hinter Passwort.
@@ -101,7 +101,7 @@ Surface-Seite. „Authorized Reseller“ bleibt auch im deutschen Satz so stehen
 | Schlüssel unter `storefronts.lenovo.hinweis` | Wo | Wortlaut |
 |---|---|---|
 | `reseller` | Footer auf jeder Seite, Impressum | Die SL Deutschland GmbH ist Lenovo Authorized Reseller. |
-| `unabhaengig` | Footer direkt hinter `reseller`, Impressum | lenovo.online ist ein Angebot der SL Deutschland GmbH. Die Lenovo Group Limited betreibt diese Website nicht und ist nicht Vertragspartner der hier angefragten Leistungen. |
+| `unabhaengig` | Footer direkt hinter `reseller`, Impressum | lenovo-online.de ist ein Angebot der SL Deutschland GmbH. Die Lenovo Group Limited betreibt diese Website nicht und ist nicht Vertragspartner der hier angefragten Leistungen. |
 | `marken` | Footer, Impressum | Lenovo, ThinkPad und ThinkBook sind Marken oder eingetragene Marken der Lenovo Group Limited oder ihrer Tochtergesellschaften. Intel, AMD, Qualcomm Snapdragon, Microsoft und Windows sind Marken ihrer jeweiligen Inhaber. Alle weiteren genannten Produkt- und Firmennamen können Marken ihrer jeweiligen Inhaber sein. |
 | `quelle` | Modellseite unter den technischen Daten und unter dem Download „Datenblatt“ | Technische Angaben nach Lenovo PSREF und lenovo.com, Stand {datum}. Maßgeblich ist die Ausstattung im Angebot. |
 | `abbildung` | Modellseite und Reihenseite, unter der Bildstrecke | Abbildungen können vom gelieferten Gerät abweichen, etwa in Farbe, Anschlüssen oder Tastaturbelegung. |
@@ -121,22 +121,22 @@ Surface-Seite. „Authorized Reseller“ bleibt auch im deutschen Satz so stehen
 | Status | vorbereitet |
 | `indexable` | `false`, bis Gate G3. Gilt für alle Seiten, auch die Sitemap (leer) und robots.txt (`Disallow: /`), Regeln wie für Testdomains in ROUTEN-UND-SEO.md Abschnitt 1 |
 | Hersteller-Filter | Lenovo |
-| Domains | `lenovo.online` kanonisch, `beta.lenovo.online` Vorstufe. DNS der Produktion erst nach G0 (E-308) |
+| Domains | `lenovo-online.de` kanonisch, `beta.lenovo-online.de` Vorstufe. DNS der Produktion erst nach G0 (E-308). `lenovo-online.com` folgt später (E-353) |
 | Hostname | bestimmt die Storefront (E-308), siehe ROUTEN-UND-SEO.md Abschnitt „Lenovo“ |
 | Name im Auftritt | Arbeitsname, eine Zeile in `config/storefronts/lenovo.ts` |
 | Aktive Märkte | Deutschland, USA vorbereitet, wie in der Tabelle oben |
 
-**Hosting (E-308).** Variante H1: `lenovo.online` und `beta.lenovo.online` als zweite Domains an denselben
+**Hosting (E-308).** Variante H1: `lenovo-online.de` und `beta.lenovo-online.de` als zweite Domains an denselben
 Hostinger-Websites wie `surface.love` und `beta.surface.love`. Ein Build, eine Datenbank, ein Satz
 Umgebungsvariablen, der Storefront ergibt sich aus dem Hostnamen. Nur wenn H1 nicht geht, gilt H2, eine
 eigene Hostinger-Website aus demselben Zweig. Die Website worklove.shop wird in keinem Fall gelöscht oder
-neu angelegt. `beta.lenovo.online` ist wie `beta.surface.love` mit Passwort geschützt (E-205).
+neu angelegt. `beta.lenovo-online.de` ist wie `beta.surface.love` mit Passwort geschützt (E-205).
 
 **Anfragen bis G0 (E-352).** Bis Gate G0 ist der Storefront `lenovo` auf jedem Host ein Prüflauf
 (`PRUEFLAUF_BIS_G0`): kein Deal, keine Mail, nur ein Eintrag im Log. Das hängt nicht an
 `INQUIRY_DRY_RUN` (ANFRAGE.md Abschnitt 2.2).
 
-**Storefront am Deal.** `sl_marke` ist Lenovo, `sl_deal_quelle` ist lenovo.online (HUBSPOT.md Abschnitte 4
+**Storefront am Deal.** `sl_marke` ist Lenovo, `sl_deal_quelle` ist lenovo-online.de (HUBSPOT.md Abschnitte 4
 und 9). Ein eigenes Feld für den Storefront gibt es nicht.
 
 **Lenovo-Regeln, die den Storefront betreffen.**
@@ -150,7 +150,7 @@ und 9). Ein eigenes Feld für den Storefront gibt es nicht.
 
 ## 8. Offene Punkte
 - Marken-Identität für lenovo, Logo, Tokens, Name im Auftritt. Die Gestaltung liegt bei Claude Design im
-  eigenen Chat für lenovo.online (E-311), Logos und Motive bleiben im Hub ausgeschlossen (E-092).
+  eigenen Chat für lenovo-online.de (E-311), Logos und Motive bleiben im Hub ausgeschlossen (E-092).
 - Ergebnis der Partner- und Markenprüfung, Gate G0 (E-305).
 - Sortimentsschnitt für lenovo, welche Lenovo-Linien der Storefront zeigt. Die Leitreihen der Startseite
   stehen in ROUTEN-UND-SEO.md (E-306), der Rest folgt mit Stufe 2.

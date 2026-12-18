@@ -286,9 +286,9 @@ Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c): Seitenkarte, Titelmuster, I
 
 | Host | Storefront | Rolle | Index |
 |---|---|---|---|
-| `lenovo.online` | `lenovo` | kanonische Domain, DNS der Produktion erst nach Gate G0 (E-305) | nein bis Gate G3 |
-| `beta.lenovo.online` | `lenovo` | Vorstufe mit Passwort (E-205), Anfragen bis G0 immer Prüflauf (ANFRAGE.md Abschnitt 2.2) | nein |
-| `www.lenovo.online` | `lenovo` | Alias, 308 auf `https://lenovo.online` wie in Abschnitt 1 | nein |
+| `lenovo-online.de` | `lenovo` | kanonische Domain, DNS der Produktion erst nach Gate G0 (E-305) | nein bis Gate G3 |
+| `beta.lenovo-online.de` | `lenovo` | Vorstufe mit Passwort (E-205), Anfragen bis G0 immer Prüflauf (ANFRAGE.md Abschnitt 2.2) | nein |
+| `www.lenovo-online.de` | `lenovo` | Alias, 308 auf `https://lenovo-online.de` wie in Abschnitt 1 | nein |
 | jeder andere Host | keiner | wie unbekannter Host in Abschnitt 1 | nein |
 
 **Adressen und Seitenkarte, Deutsch.** Dieselbe Form wie in Abschnitt 2, die Sprache steht als erstes Segment, aktiv ist nur `de`. Die Spalte „Index ab G3“ gilt erst nach Gate G3, bis dahin gilt „SEO bis Gate G3“ unten für jede Zeile.

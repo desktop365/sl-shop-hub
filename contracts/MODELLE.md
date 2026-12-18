@@ -600,7 +600,7 @@ HubSpot (HUBSPOT.md). Die MTM ist der Schlüssel der Ausführung im Konfigurator
 - Raten nur aus `products.json` (E-099).
 
 ### Reihen und Startseite (E-306, E-100)
-- Die Startseite von `lenovo.online` zeigt **vier Leitreihen** und „Alle Reihen“: ThinkPad X1 und X,
+- Die Startseite von `lenovo-online.de` zeigt **vier Leitreihen** und „Alle Reihen“: ThinkPad X1 und X,
   ThinkPad T, ThinkPad P, ThinkBook. Je Kachel die ab-Rate und die Modellzahl **aus den Daten**, nie
   geschätzt. Die Reihenfolge ist Kuration (E-015).
 - Die Geräteseite bleibt nach E-100 **nach Reihen** gegliedert, ohne Typ-Ebene, höchstens drei Karten je

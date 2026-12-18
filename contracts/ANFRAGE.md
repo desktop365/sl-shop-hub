@@ -28,14 +28,14 @@ Anfrage-ID-Format, SL-JJJJMMTT-XXXXXX, sechs hexadezimale Großbuchstaben, siehe
 
 ### 2.2 Storefront `lenovo`: Prüflauf bis Gate G0 (E-305, E-352, L16 8450)
 Gilt nur für `lenovo`. Für `surface` bleibt Abschnitt 2 unverändert.
-- **Auf jedem Host:** Bis Gate G0 (STOREFRONTS.md Abschnitt 7) ist jede Anfrage der Storefront `lenovo` ein Prüflauf, auf `beta.lenovo.online` wie auf `lenovo.online`. Im Code steht die Sperre als `PRUEFLAUF_BIS_G0`.
+- **Auf jedem Host:** Bis Gate G0 (STOREFRONTS.md Abschnitt 7) ist jede Anfrage der Storefront `lenovo` ein Prüflauf, auf `beta.lenovo-online.de` wie auf `lenovo-online.de`. Im Code steht die Sperre als `PRUEFLAUF_BIS_G0`.
 - **Nichts wird zugestellt:** kein Kontakt, keine Firma und kein Deal in HubSpot, keine interne Mail und keine Kundenmail.
 - **Antwort und Log:** Eine gültige Anfrage bekommt 200 mit Anfrage-ID. Sie steht im Anfragen-Log mit „Prueflauf, nichts zugestellt“ und als Zeile im Server-Log. Prüfungen und Ablehnungen aus Abschnitt 2 gelten weiter.
-- **Unabhängig von Schaltern:** Die Sperre hängt nicht an `INQUIRY_DRY_RUN`, `HUBSPOT_ENABLED` oder `MAIL_ENABLED`. `beta.lenovo.online` teilt die Umgebung mit `beta.surface.love` (E-308).
+- **Unabhängig von Schaltern:** Die Sperre hängt nicht an `INQUIRY_DRY_RUN`, `HUBSPOT_ENABLED` oder `MAIL_ENABLED`. `beta.lenovo-online.de` teilt die Umgebung mit `beta.surface.love` (E-308).
 - **Storefront aus dem Host:** Der Endpunkt erkennt `lenovo` selbst aus dem Host-Kopf, auch wo der Build sonst ohne Kopfzeilen auflöst. Sonst würde eine Lenovo-Anfrage als `surface` zum Deal.
 - **Ende der Sperre:** Sie entfällt erst mit G0, als eigene Änderung an diesem Vertrag und im Shop.
 
-**Storefront am Deal.** Den Storefront tragen `sl_marke` (Surface, Lenovo) und `sl_deal_quelle` (surface.love, lenovo.online), siehe HUBSPOT.md. Es gibt kein eigenes Feld dafür.
+**Storefront am Deal.** Den Storefront tragen `sl_marke` (Surface, Lenovo) und `sl_deal_quelle` (surface.love, lenovo-online.de), siehe HUBSPOT.md. Es gibt kein eigenes Feld dafür.
 
 ## 3. HubSpot, zwei Zugänge
 - MCP im Betriebs-Cowork, für die tägliche Arbeit am CRM durch dich und die Agenten.

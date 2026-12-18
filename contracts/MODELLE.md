@@ -506,6 +506,15 @@ HubSpot (HUBSPOT.md). Die MTM ist der Schlüssel der Ausführung im Konfigurator
   Lenovo-Besucher nie eine Surface-Reihe (STOREFRONTS.md Abschnitt 5). Wie der Storefront am Eintrag
   geführt wird, legt L05 (8410) mit dem Filter fest.
 
+### Kuration (E-352, L13 8402, Nachtrag 18.12.2026)
+Die Lenovo-Kuration kommt wie bei Surface aus `data/modelle-tabelle.json` der Preis-Pipeline
+(`surface-love-pricing`), CC-Pricing pflegt sie mit L04 (8401). Die Datei `data/kuration/lenovo.json` im Shop
+ist nur der Arbeitsstand bis dahin und entfällt danach. Neben `items` und `reihen` gibt es zwei Felder:
+- `zurueckgestellt`: Liste von Modellschlüsseln, die noch nicht gezeigt werden. Ein solches Modell steht in
+  keiner Liste `aktuell` oder `vorgaenger` und erscheint auf keiner Seite.
+- `leitreihen`: die Leitreihen der Startseite (E-306) in der Reihenfolge der Kacheln, je Eintrag `key`
+  (Reihenschlüssel, ROUTEN-UND-SEO.md Abschnitt „Lenovo“), `titel` und `reihenfolge`.
+
 ### Spezifikationen
 Die Spezifikationen je MTM kommen aus der Spezifikationsdatenbank des Herstellers (PSREF) in der
 Pipeline, nie aus dem Feedtitel (SPECS.md, Abschnitt „Lenovo“).

@@ -860,7 +860,7 @@ Die Reihenfolge der Anzeige folgt den Texten.
 - **`hochkant`, `film` oder `film_hochkant` ist `null`:** wie im Nachtrag
   Reihenseiten, Punkt 4.
 
-## Nachtrag Lenovo, Stand 10.12.2026 (E-264, E-092, E-307, L03, 8409), Nachtrag 11.12.2026 (E-318, E-320 bis E-323)
+## Nachtrag Lenovo, Stand 10.12.2026 (E-264, E-092, E-307, L03, 8409), Nachtrag 11.12.2026 (E-318, E-320 bis E-323), Nachtrag 18.12.2026 (E-352, L03c)
 
 Gilt für Bilder des Storefronts `lenovo`. Alles oben gilt weiter, soweit es nicht Surface-Medien betrifft.
 
@@ -890,6 +890,13 @@ Im öffentlichen Hub liegen keine Logos, Wortmarken, Siegel (auch keine Zertifiz
 
 Dateiname wie bisher: `{schluessel}-{ansicht}-{breite}.webp`. `map` bleibt die Brücke vom Artikel zum Bildmodell, jeder Artikel einer Farbe mit eigenen Bildern zeigt auf `{modellschluessel}-{farbe}`, die übrigen auf `{modellschluessel}`. Die Erbregel „andere Farbe erbt Platinum“ (Bildmodell-Matrix, Punkt 2) gilt für Lenovo nicht. Fehlen einer Farbe die eigenen Bilder, erbt sie das Bildmodell ohne Farbe desselben Modells, und fehlt auch das, steht die Karte als Text (Punkt 8).
 
+**`map` je MTM.** `map` trägt für Lenovo je MTM einen Eintrag nach der Regel oben. MTM, Farbe und Modellschlüssel kommen aus den Daten von L04 (8401), CC-Bilder trägt die Einträge in `images.json` ein. `family` im Bildmodell ist die Modellreihe, etwa `thinkpad-t14`.
+
+**Resolver im Shop für `lenovo`.** Er weicht vom Abschnitt „Resolver im Shop“ ab, denn dessen Ersatzschlüssel aus Familie, Generation, Größe und Farbe kennt keine Plattform und trifft `thinkpad-t14-7-intel` nicht:
+1. MTM bzw. MSKU im `map` nachschlagen.
+2. Fehlt der Eintrag, den Schlüssel aus `specs.model` (mit Plattform) bilden: zuerst `{specs.model}-{farbe}` aus `specs.color`, dann `{specs.model}`. Der erste Treffer im `models`-Block gilt.
+3. Kein Treffer: Die Karte steht als Text (Punkt 8). Kein Bild eines anderen Modells oder einer anderen Plattform, auch nicht über die Familie, und kein `_fallback`-Bild.
+
 **Begründung.**
 - Der Schlüssel ist dann derselbe wie die Adresse der Modellseite und der Schlüssel in `modelle.json` und `specs.json`. Wer ein Modell kennt, kennt sein Bildmodell, ohne eine zweite Regel zu lernen.
 - E-320 macht alle Lenovo-Farben sichtbar (SICHTBARKEIT.md). Würde die Farbe immer im Schlüssel stehen, entstünden bei einem Modell in vier Farben vier Bildmodelle, auch wenn der Hersteller für die Farben dieselben Aufnahmen zeigt. Das erzeugt Dubletten und Lücken im Abdeckungsbericht, die keine sind.
@@ -904,6 +911,9 @@ Dateiname wie bisher: `{schluessel}-{ansicht}-{breite}.webp`. `map` bleibt die B
 - **Nie hochskalieren**, auch nicht mit lokalen Werkzeugen (Ableitung v2, Punkt 1, Punkt 3 dieses Nachtrags). `breiten` nennt nur, was erzeugt wurde, der Shop baut `srcset` aus dem Katalog (Fassung 3, Punkt 4) und braucht keine zweite Regel.
 - Die Bildgröße ist **keine Bedingung** für die Aufnahme ins Modell: Ein Modell mit nur 584 px erscheint mit Bildern, nicht als reiner Text.
 - Der Abdeckungsbericht nennt die Quellbreite je Ansicht (Fassung 3, Punkt 8).
+- **Beweismodell ThinkPad T14 Gen 7 Intel:** Alle Quellen der Galerie sind 584 px breit.
+- **Logostreifen:** Trägt eine Quelle unten einen Streifen mit Logo, wird er vor der Ableitung abgeschnitten. Das Gerät bleibt ganz und kommt auf eine quadratische Fläche.
+- **`detail` ohne 584:** Ist die Fläche nach dem Zuschnitt schmaler als 584 px, entfällt die Breite 584 für diese Ansicht, `detail` darf mit 160 und 400 stehen. Es wird nicht aufgefüllt und nicht hochskaliert.
 
 ### 7. Film (E-322)
 Für Lenovo gilt Fassung 3 für Filme, mit diesen Ergänzungen:

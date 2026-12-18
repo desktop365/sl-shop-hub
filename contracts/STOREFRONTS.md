@@ -67,7 +67,7 @@ Marke würde den Einmarken-Charakter zerstören.
   Mail-Absender, SEO, alles was der Kunde sieht.
 
 ## 7. Lenovo (E-304, E-305, E-308, E-309, L03, 8409)
-Stand 10.12.2026, Nachtrag 11.12.2026 (E-324). Dieser Abschnitt gilt für den Storefront `lenovo`. Er enthält
+Stand 10.12.2026, Nachtrag 11.12.2026 (E-324), Nachtrag 18.12.2026 (E-352, L03c). Dieser Abschnitt gilt für den Storefront `lenovo`. Er enthält
 keine Logos, Motive, Herstellerfotos, Bestands- oder Artikelzahlen, Kundennamen und keine EK, VK oder
 Faktoren (E-092). Einzige Ausnahme von E-092 sind die PSREF-Datenblätter (E-323, SPECS.md, Abschnitt
 „Lenovo“).
@@ -130,8 +130,14 @@ Surface-Seite. „Authorized Reseller“ bleibt auch im deutschen Satz so stehen
 Hostinger-Websites wie `surface.love` und `beta.surface.love`. Ein Build, eine Datenbank, ein Satz
 Umgebungsvariablen, der Storefront ergibt sich aus dem Hostnamen. Nur wenn H1 nicht geht, gilt H2, eine
 eigene Hostinger-Website aus demselben Zweig. Die Website worklove.shop wird in keinem Fall gelöscht oder
-neu angelegt. `beta.lenovo.online` ist wie `beta.surface.love` mit Passwort geschützt (E-205) und läuft mit
-`INQUIRY_DRY_RUN`.
+neu angelegt. `beta.lenovo.online` ist wie `beta.surface.love` mit Passwort geschützt (E-205).
+
+**Anfragen bis G0 (E-352).** Bis Gate G0 ist der Storefront `lenovo` auf jedem Host ein Prüflauf
+(`PRUEFLAUF_BIS_G0`): kein Deal, keine Mail, nur ein Eintrag im Log. Das hängt nicht an
+`INQUIRY_DRY_RUN` (ANFRAGE.md Abschnitt 2.2).
+
+**Storefront am Deal.** `sl_marke` ist Lenovo, `sl_deal_quelle` ist lenovo.online (HUBSPOT.md Abschnitte 4
+und 9). Ein eigenes Feld für den Storefront gibt es nicht.
 
 **Lenovo-Regeln, die den Storefront betreffen.**
 - Der Hersteller-Filter aus Abschnitt 5 gilt auch hier. Auf `lenovo` ist nie ein Surface-Gerät zu sehen.

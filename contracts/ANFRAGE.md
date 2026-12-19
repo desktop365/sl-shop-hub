@@ -35,7 +35,7 @@ Gilt nur für `lenovo`. Für `surface` bleibt Abschnitt 2 unverändert.
 - **Storefront aus dem Host:** Der Endpunkt erkennt `lenovo` selbst aus dem Host-Kopf, auch wo der Build sonst ohne Kopfzeilen auflöst. Sonst würde eine Lenovo-Anfrage als `surface` zum Deal.
 - **Ende der Sperre:** Sie entfällt erst mit G0, als eigene Änderung an diesem Vertrag und im Shop.
 
-**Storefront am Deal.** Den Storefront tragen `sl_marke` (Surface, Lenovo) und `sl_deal_quelle` (surface.love, lenovo-online.de), siehe HUBSPOT.md. Es gibt kein eigenes Feld dafür.
+**Storefront am Deal.** Den Storefront tragen `sl_marke` (Surface, Lenovo) und `sl_deal_quelle` (surface.love, lenovo.online), siehe HUBSPOT.md. `lenovo.online` ist der Auswahlwert in HubSpot, nicht die Domain, die Umstellung ist offen bis G0 (E-354). Es gibt kein eigenes Feld dafür.
 
 ## 3. HubSpot, zwei Zugänge
 - MCP im Betriebs-Cowork, für die tägliche Arbeit am CRM durch dich und die Agenten.

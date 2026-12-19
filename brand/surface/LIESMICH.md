@@ -15,6 +15,6 @@ Für CC-Shop nach E-098, Nacharbeit nach E-099. Stand 06.11.2026, Prototyp V18, 
 
 Vor dem Bau `offene-punkte.md` lesen.
 
-Beim Einbinden: `tokens.css` setzt ihre Werte auf `:root`. lenovo-online.de nutzt dieselben Namen `--font-sans`, deshalb je Shop unter `[data-sf]` einbinden und nur die eigenen Schriften laden.
+Beim Einbinden: `tokens.css` setzt ihre Werte auf `:root`. lenovo-online nutzt dieselben Namen `--font-sans`, deshalb je Shop unter `[data-sf]` einbinden und nur die eigenen Schriften laden.
 
 Reihenfolge beim Einbinden im Shop: `tokens.css`, `sf-bruecke.css`, `shop-basis.css`, dann die Bausteine (Bauplan Kapitel 2). Der Bauplan selbst liegt im privaten Shop-Repo unter `docs/design/v18/`.

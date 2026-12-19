@@ -1,6 +1,6 @@
 # Designsprache und Tokens
 
-Stand 29.11.2026, nach E-098, E-144, E-200, E-220, E-224, E-237, E-238, E-269 und E-270. Surface.Love folgt dem Designsystem V2-2026, die Storefront surface.love dem Prototyp V18, gebaut nach dem Bauplan V18 Fassung 4. lenovo-online.de ist ein eigenes System und nicht Teil von Beta 1 (E-101).
+Stand 29.11.2026, nach E-098, E-144, E-200, E-220, E-224, E-237, E-238, E-269 und E-270. Surface.Love folgt dem Designsystem V2-2026, die Storefront surface.love dem Prototyp V18, gebaut nach dem Bauplan V18 Fassung 4. lenovo-online ist ein eigenes System und nicht Teil von Beta 1 (E-101).
 
 Verbindlich für den Bau von surface.love ist das Paket `brand/surface/`:
 
@@ -109,7 +109,7 @@ Beim ersten Besuch fragt eine schmale Leiste am unteren Rand, ob der Shop den Be
 - Leisten der Seite, die unten kleben oder fest stehen, stehen auf ihr. Das Seitenende bekommt ihre Höhe als Luft, damit Impressum und Datenschutz frei bleiben. „Einwilligung ändern“ im Fuß öffnet sie wieder.
 - Keine Bewegung, kein neues Token. Die Höhe der offenen Leiste ist ein Laufzeitwert, `--sl-ew-h`, kein Token.
 - Aufbau, Maße, Zustände, Tastatur, Trefferflächen und das Zusammenspiel mit den Leisten stehen in `bausteine-und-zustaende.md`, Abschnitt Einwilligungsleiste, die Stile in `shop-basis.css`.
-- Für lenovo-online.de ist die Leiste nicht entworfen.
+- Für lenovo-online ist die Leiste nicht entworfen.
 
 ### Logo
 - Das Logo ist nur das Herz, zusammen mit dem Claim „work love balance“. Die Wortmarke Surface mit Herz wird nirgends mehr verwendet, der Markenname steht als Text „Surface.Love“.
@@ -160,9 +160,11 @@ Das Paket bleibt wie geliefert, diese Punkte darin sind inzwischen entschieden:
 - `DESIGN.md`: mit dieser Fassung umgestellt.
 - Sand auf der Startseite bleibt (E-146). Der Kontaktblock im Fuß zeigt nur Telefon und E-Mail, Anschrift im Impressum (F14, E-146).
 
-## lenovo-online.de
+## lenovo-online
 
-Eigenständige Storefront im selben Code, nicht Teil von Beta 1. Alles ist Entwurf bis zur Markenfreigabe (E-017), die Freischaltung bleibt bis dahin gesperrt. Kennzeichnung im Entwurf: „Platzhalter“ (E-099). Im Hub stehen nur Regeln, keine Logos und keine Motive (E-092). Das Token-Paket wird beim Bau von lenovo-online.de neu eingeordnet, `brand/tokens.lenovo.css` ist bis dahin nicht gegen das Designsystem vom 05.11.2026 geprüft.
+Das Grunddesign G2 ist abgenommen (E-290), Stand `1797580598-7560` (Quelle E-355). Der Shop heißt auf der Seite, in Kopf, Fuß, Texten, Titeln und Mails **lenovo-online**, die Domain ist `lenovo-online.de`.
+
+Eigenständige Storefront im selben Code, nicht Teil von Beta 1. Alles ist Entwurf bis zur Markenfreigabe (E-017), die Freischaltung bleibt bis dahin gesperrt. Kennzeichnung im Entwurf: „Platzhalter“ (E-099). Im Hub stehen nur Regeln, keine Logos und keine Motive (E-092). Das Token-Paket wird beim Bau von lenovo-online neu eingeordnet, `brand/tokens.lenovo.css` ist bis dahin nicht gegen das Designsystem vom 05.11.2026 geprüft.
 
 - Vollständig getrennt von Surface.Love: kein Herz, kein Claim, kein Open Sans, kein Markenblau, keine Microsoft-Medien, auch nicht als Platzhalter.
 - Eigenständig gegenüber dem Hersteller: nie dessen Schriftzug, nie Kasten mit weißem Schriftzug oder vollflächiges Rot mit weißer Schrift, nur eigene Motive.

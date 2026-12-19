@@ -46,7 +46,7 @@ refurbished). Ein Aufruf ist immer ein Tripel daraus.
 Regel: kein markenübergreifender Querverkauf. Die Verbindung neu zu refurbished aus Abschnitt 6 bleibt
 innerhalb einer Marke, ein Surface-Besucher sieht nie ein Lenovo-Angebot und umgekehrt.
 
-Name lenovo-online.de und Lenovo-Logo unterliegen Lenovos Partner- und Markenregeln, vor Livegang gegen den
+Name lenovo-online, Domain lenovo-online.de und Lenovo-Logo unterliegen Lenovos Partner- und Markenregeln, vor Livegang gegen den
 Partnervertrag zu prüfen, siehe Abschnitt 17.
 
 Verbindlich in contracts/STOREFRONTS.md.

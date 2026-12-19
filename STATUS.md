@@ -3,7 +3,7 @@
 Übergabe an den nächsten Strategie-Chat, den Master-Prompter. Dieses Dokument orientiert und verweist auf das Hub-Repo, das die vollständigen Vorgaben trägt. Es ersetzt die bisherige STATUS.md.
 
 ## 1. Was Surface.Love ist
-Zweigleisige B2B-Hardwarevermietung zur Monatsrate. Neugeräte über DLL-Leasing als Anfrage, refurbished aus eigenem Bestand im Abo über Stripe. Zwei Einmarken-Auftritte aus einer Codebasis, Surface unter surface.love, Lenovo unter lenovo.online, kein gemischter Shop. Mehrsprachig und mehrmarktfähig von Anfang an, Deutschland aktiv, USA vorbereitet.
+Zweigleisige B2B-Hardwarevermietung zur Monatsrate. Neugeräte über DLL-Leasing als Anfrage, refurbished aus eigenem Bestand im Abo über Stripe. Zwei Einmarken-Auftritte aus einer Codebasis, Surface unter surface.love, Lenovo unter lenovo-online.de, kein gemischter Shop. Mehrsprachig und mehrmarktfähig von Anfang an, Deutschland aktiv, USA vorbereitet.
 
 ## 2. Master-Modell, eine Wahrheit je Domäne
 - HubSpot, kaufmännischer Master, Kontakte, Deals, Angebote, Abos, Rechnung, Kommunikation, Marketing. Portal 145452563, Professional.

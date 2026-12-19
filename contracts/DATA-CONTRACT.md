@@ -119,7 +119,7 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099). Ebenso liegen die Zubehörtexte (`content/de/zubehoer.json`) und die Slugs (`data/zubehoer-slugs.json`) im Shop.
 
 ## Lenovo (E-307, E-099, L03, 8409)
-Stand 10.12.2026. Gilt für Artikel des Herstellers Lenovo in `products.json` und `modelle.json`, die der
+Stand 19.12.2026 (`wwan_typ`, `copilot_pc`). Gilt für Artikel des Herstellers Lenovo in `products.json` und `modelle.json`, die der
 Storefront `lenovo` zeigt (STOREFRONTS.md). Alles oben gilt weiter, auch die Grundsätze: nur fertige
 Monatsraten, keine EK-, VK- oder Faktorwerte, nie raten. Keine Bestands- oder Artikelzahlen im Hub (E-092).
 
@@ -137,6 +137,14 @@ kommt aus `rates` und `rate_from` des Artikels. `modelle.json` und die Texte tra
 - `specs.generation` ist die Generation als Zeichenkette.
 - `specs.gpu`: optional, die Grafik der Ausführung, voller Name, nur mit sicherem Wert. Gilt vor allem für
   Workstations. Die Grafik ist ein Merkmal der Ausführung, kein Plattformwert (MODELLE.md).
+- `specs.wwan_typ`: optional, der Mobilfunk der Ausführung, genau `"4G"`, `"5G"` oder `"nachrüstbar 4G"`.
+  Quelle ist PSREF je MTM. Nur Storefront `lenovo`. `"nachrüstbar 4G"` heißt: vorbereitet, aber ohne
+  eingebautes Modem. Fehlt ein sicherer Wert, fehlt das Feld.
+- `is_5g` folgt bei Lenovo aus `specs.wwan_typ`, nicht aus dem Rohtitel: wahr genau bei `"5G"`. Es steht wie
+  oben am Artikel, nicht in `specs`. Ohne `wwan_typ` fehlt es.
+- `specs.copilot_pc`: wahr oder falsch, ob die Ausführung laut PSREF ein Copilot+ PC ist. Nur Storefront
+  `lenovo`, dort die Quelle für das Kennzeichen „Copilot+ PC“ (E-355) anstelle von `copilot_plus`. Fehlt das
+  Feld, gibt es kein Kennzeichen.
 - Die übrigen Felder von `specs` (`cpu`, `ram_gb`, `storage_gb`, `color`, `size_inch` und so weiter) gelten
   wie oben, jeder Schlüssel nur mit sicherem Wert. Die Werte kommen aus der Spezifikationsdatenbank des
   Herstellers je MTM (SPECS.md, Abschnitt „Lenovo“), nicht aus dem Feedtitel.

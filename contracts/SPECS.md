@@ -97,7 +97,7 @@ Stand 10.12.2026. Gilt für die Modelle des Storefronts `lenovo`. Alles oben gil
 - **Stand der Zusage:** mündlich, die schriftliche Bestätigung steht aus. Bis dahin geht nichts live und
   `indexable` bleibt `false` (E-305, Gates G0 und G3). Ausnahme nach E-326: Die Daten der Reihe ThinkPad T
   dürfen vor der Bestätigung für das Beweismodell ThinkPad T14 Gen 7 verwendet werden, solange `indexable`
-  `false` ist und beta.lenovo.online hinter Passwort steht (IMAGES.md, Nachtrag Lenovo, Punkt 1).
+  `false` ist und beta.lenovo-online.de hinter Passwort steht (IMAGES.md, Nachtrag Lenovo, Punkt 1).
 - **Kennzeichnung im Shop:** Der Quellenhinweis zu den Produktangaben steht unter den technischen Daten
   (STOREFRONTS.md Abschnitt 7, Schlüssel `quelle`, E-324).
 

@@ -42,7 +42,7 @@ Interne Feldnamen der Shop-Pflichtfelder, angelegt am 22.11.2026 in der Gruppe D
 | Feld | interner Name | Typ | Werte |
 |---|---|---|---|
 | Marke | `sl_marke` | Auswahl | Surface, Lenovo |
-| Deal-Quelle | `sl_deal_quelle` | Auswahl | surface.love, lenovo.online |
+| Deal-Quelle | `sl_deal_quelle` | Auswahl | surface.love, lenovo.online. Umstellung auf lenovo-online.de offen bis G0 (E-354) |
 | Markt | `sl_markt` | Auswahl | DE, US |
 | Lane | `sl_lane` | Auswahl | neu, refurbished |
 | Anfrage-ID | `sl_anfrage_id` | Text, eindeutig | SL-JJJJMMTT-XXXXXX, siehe ANFRAGE.md |

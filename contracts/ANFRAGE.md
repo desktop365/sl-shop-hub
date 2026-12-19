@@ -26,6 +26,17 @@ Anfrage-ID-Format, SL-JJJJMMTT-XXXXXX, sechs hexadezimale Großbuchstaben, siehe
 - **Antwort 400 ohne Voraussetzung:** Fehlt die Voraussetzung am Gerät, steht also Managed Workplace dort ohne `lizenz_m365_premium` und ohne `lizenzVorhanden: true`, oder `lizenz_copilot` ohne `lizenz_m365_standard`, ohne `lizenz_m365_premium` und ohne `lizenzVorhanden: true`, antwortet der Endpunkt mit 400, `fehler` ist `positionen`, das Feld `abgelehnt` nennt die abgelehnten Positionen. Abgelehnt wird die ganze Anfrage, nichts wird zugestellt. Dieselbe Antwort gibt es für jede andere abgelehnte Position und für eine Anfrage ohne Gerät.
 - **Weitergabe:** Die Deal-Position des Geräts in HubSpot und die Mail an Sales nennen die Angabe.
 
+### 2.2 Storefront `lenovo`: Prüflauf bis Gate G0 (E-305, E-352, L16 8450)
+Gilt nur für `lenovo`. Für `surface` bleibt Abschnitt 2 unverändert.
+- **Auf jedem Host:** Bis Gate G0 (STOREFRONTS.md Abschnitt 7) ist jede Anfrage der Storefront `lenovo` ein Prüflauf, auf `beta.lenovo-online.de` wie auf `lenovo-online.de`. Im Code steht die Sperre als `PRUEFLAUF_BIS_G0`.
+- **Nichts wird zugestellt:** kein Kontakt, keine Firma und kein Deal in HubSpot, keine interne Mail und keine Kundenmail.
+- **Antwort und Log:** Eine gültige Anfrage bekommt 200 mit Anfrage-ID. Sie steht im Anfragen-Log mit „Prueflauf, nichts zugestellt“ und als Zeile im Server-Log. Prüfungen und Ablehnungen aus Abschnitt 2 gelten weiter.
+- **Unabhängig von Schaltern:** Die Sperre hängt nicht an `INQUIRY_DRY_RUN`, `HUBSPOT_ENABLED` oder `MAIL_ENABLED`. `beta.lenovo-online.de` teilt die Umgebung mit `beta.surface.love` (E-308).
+- **Storefront aus dem Host:** Der Endpunkt erkennt `lenovo` selbst aus dem Host-Kopf, auch wo der Build sonst ohne Kopfzeilen auflöst. Sonst würde eine Lenovo-Anfrage als `surface` zum Deal.
+- **Ende der Sperre:** Sie entfällt erst mit G0, als eigene Änderung an diesem Vertrag und im Shop.
+
+**Storefront am Deal.** Den Storefront tragen `sl_marke` (Surface, Lenovo) und `sl_deal_quelle` (surface.love, lenovo.online), siehe HUBSPOT.md. `lenovo.online` ist der Auswahlwert in HubSpot, nicht die Domain, die Umstellung ist offen bis G0 (E-354). Es gibt kein eigenes Feld dafür.
+
 ## 3. HubSpot, zwei Zugänge
 - MCP im Betriebs-Cowork, für die tägliche Arbeit am CRM durch dich und die Agenten.
 - API-Token aus dem Shop, mit dem der Anfrage-Endpunkt automatisch den Deal anlegt. Das ist ein eigener Private-App-Token, getrennt vom MCP.

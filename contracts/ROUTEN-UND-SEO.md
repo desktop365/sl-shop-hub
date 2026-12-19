@@ -98,7 +98,7 @@ Pfade ohne Sprache leiten auf `/de` weiter, siehe Abschnitt 8. `/en/…` ist vor
 - **„Passt zu“:** Ist `passt_zu` des Teils in `data/zubehoer-slugs.json` leer, steht die Seite ohne den Abschnitt „Passt zu“ (8319, U11b). Die Rangfolge von `passt_zu` und `fits` steht in DATA-CONTRACT.md.
 - **Unbekannter oder nie veröffentlichter Slug:** 404.
 - **Teil fällt aus dem Angebot:** Erfüllt ein Teil mit veröffentlichter Detailseite die Bedingungen oben nicht mehr, leitet seine Adresse dauerhaft, mit 301 oder 308, auf die Übersicht `/de/zubehoer`, nie 404, und fällt aus der Sitemap (Abschnitt 8). Sein Eintrag in `data/zubehoer-slugs.json` bleibt stehen, damit der Shop die Adresse weiter kennt.
-- **Product-Block:** Nur auf indexierbaren Seiten mit sichtbarer Rate, ohne Rate kein `Product`. `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite bei 48 Monaten, „ab … netto im Monat“ (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit. Der Block ist abschaltbar wie bei den Modellseiten. Auf den Zubehörseiten gibt es kein `FAQPage`, auch nicht bei Teilen mit Fragen.
+- **Product-Block:** Nur auf indexierbaren Seiten mit sichtbarer Rate, ohne Rate kein `Product`. Maßgeblich ist die sichtbare Rate der Seite bei 48 Monaten, „ab … netto im Monat“ (E-099). Die Form von `offers` (`Offer` bei einer Rate, `AggregateOffer` ab zwei) und die Regeln zu Verfügbarkeit und Bewertungen stehen in Abschnitt 9, „Product-Block der Modellseiten“. Der Block ist abschaltbar wie bei den Modellseiten. Auf den Zubehörseiten gibt es kein `FAQPage`, auch nicht bei Teilen mit Fragen.
 - **Warenkorb:** Zubehör kommt nur zu einem Gerät in den Warenkorb, mit dessen Laufzeit (E-287 Punkt 1). „Hinzufügen“ erzeugt keine eigene Adresse.
 - **Ohne passendes Gerät im Warenkorb (E-287 Punkt 2):** Ein Knopf führt zur Wahl eines passenden Geräts, bei einem Modell oder nach der Wahl aus mehreren in dessen Konfigurator mit `?dazu={msku}`, bei Teilen für alle Geräte auf `/de/geraete`. Der Weg zum Gerät steht im ersten HTML und geht ohne Skript. Der Konfigurator bleibt `noindex, follow` ohne Kanonik, die Adresse mit Parameter steht nie in der Sitemap. Regeln der Vorwahl in BAUSTEINE.md.
 - **Verweise:** Die Teaser in den sandfarbenen Bereichen („Passt dazu“, Zubehör-Abschnitt der Reihenseiten) zeigen auf die Detailseite, sobald sie live ist (Regel 4.5).
@@ -250,7 +250,12 @@ Die Liste ist damit fertig. Die Zeilen der Fassung 1 mit „seit“ stehen in de
 **Textquelle der Seite Managed Workplace (8320).** `content/de/leistungen/managed-workplace.json` ist die eine Textquelle der Seite `/de/leistungen/managed-workplace`, auch für Überschriften, FAQ und den Namen „Managed Workplace“. Sie gilt, sobald der Umbau der Seite live ist, bis dahin liest die Seite `content/de/bausteine/managed.json`. Adresse, Slug aus `seiten` in `bausteine.json`, Index, Kanonik und Sitemap bleiben unverändert (Abschnitt 3).
 
 **Strukturierte Daten, Product-Block der Modellseiten (E-230):**
-- `lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rateFrom.net` des Shops. Nie ein anderes Minimum, nie von Hand gesetzt (E-029, E-030, E-099). Dazu eine `UnitPriceSpecification` mit Monat und Laufzeit.
+- **Die Form von `offers` richtet sich nach der Zahl der sichtbaren Raten (E-357, NACHTRAG 16324972 an 7873).** Das gilt für jeden Product-Block, auch für das Angebot von Managed Workplace, und für jeden Storefront.
+  - **Eine sichtbare Rate:** `Offer` mit `price` gleich dieser Rate, `priceCurrency`, `url` und `priceSpecification`. Kein `AggregateOffer`, kein `lowPrice`, `highPrice` oder `offerCount`.
+  - **Ab zwei sichtbaren Raten:** `AggregateOffer` mit `lowPrice`, `highPrice` und `offerCount` aus der sichtbaren Ratentabelle.
+- Die Raten im Block sind die sichtbaren Raten der Seite. `price` oder `lowPrice` entspricht „ab … netto im Monat“, bei Modellseiten aus `rateFrom.net` des Shops, `highPrice` der größten sichtbaren Rate. Nie ein anderes Minimum, nie von Hand gesetzt (E-029, E-030, E-099). `priceSpecification` ist eine `UnitPriceSpecification` mit Monat und Laufzeit, netto.
+- **Kein `availability`,** solange die Seite keine Verfügbarkeit sichtbar zeigt.
+- **Kein `review` und kein `aggregateRating`** ohne echte, sichtbare Kundenbewertungen. Die Warnungen der Search Console dazu bleiben bewusst stehen.
 - **Der Block ist abschaltbar.** Meldet Google einen Verstoß oder eine manuelle Maßnahme, geht er sofort auf Weg B ohne Preis zurück, ohne neue Entscheidung.
 - Lizenzen bleiben ohne Preis. Managed Workplace trägt die eigene Rate aus `bausteine.json`.
 - Titel und Beschreibung der Modellseite sagen, dass es um as a Service zur Monatsrate geht (E-240, Muster oben). Die Rate selbst steht dort nicht (siehe oben).
@@ -315,6 +320,12 @@ Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 
 Dieser Abschnitt enthält **nur Regeln**. Titel, Beschreibungen, Überschriften und Suchbegriffe legt SL SEO in L11 (8407) fest, sie kommen nach G3 hierher. Die Wortwahl folgt E-240, E-246 und E-216, die Raten stehen nur als „ab … netto im Monat“ aus den Daten (E-099), nie ein Kaufpreis. Der Name des Storefronts ist ein Arbeitsname, gelesen aus der Config (STOREFRONTS.md Abschnitt 7), und steht in keinem Titel fest.
 
 **Pflege.** Änderungen nur per Hub-PR mit Eintrag im CHANGELOG (Abschnitt 12). Mit Gate G3 und der Freigabe von SL SEO wird dieser Abschnitt um Hosts mit Index, Sitemap, Titel und Weiterleitungsliste erweitert.
+
+## Abgelöst am 20.12.2026 (E-357, SEO21, 8502)
+Bisher galt, ohne Unterscheidung nach der Zahl der Raten:
+
+- Abschnitt 9, Product-Block der Modellseiten: „`lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite, „ab … netto im Monat“ aus `rateFrom.net` des Shops. Nie ein anderes Minimum, nie von Hand gesetzt (E-029, E-030, E-099). Dazu eine `UnitPriceSpecification` mit Monat und Laufzeit.“
+- Abschnitt „Zubehörseiten“, Product-Block: „`lowPrice` im `AggregateOffer` ist die sichtbare Rate der Seite bei 48 Monaten, „ab … netto im Monat“ (E-099), dazu eine `UnitPriceSpecification` mit Monat und Laufzeit.“
 
 ## Abgelöst am 04.12.2026 (E-287, H1f)
 Bisher galt im Abschnitt „Zubehörseiten“ (H1, H1c): „`fits` ist keine Bedingung.“ ohne Forderung nach einer Passung, und „**Warenkorb:** Zubehör kann ohne Gerät und zu einem gewählten Gerät in den Warenkorb, mit Laufzeit wie im Warenkorb (E-286, Punkt 7).“

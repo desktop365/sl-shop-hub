@@ -280,26 +280,35 @@ Abgleich gegen Shop-`main` `0786e2e` und die Live-Seiten. Behoben werden sie mit
 - Der Master gleicht den Vertrag nach jedem Release mit neuen Adressen gegen die Live-Sitemap ab.
 
 ## 13. Lenovo (E-306, E-308, E-100, E-223, L03, 8409)
-Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 4 (Grundregeln für Adressen), Abschnitt 5 (Kanonik) und Abschnitt 8 (Weiterleitungen) gelten sinngemäß mit der Domain des Storefronts. Nach Regel 4.6 steht jede Seite hier, bevor sie gebaut wird.
+Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c): Seitenkarte, Titelmuster, Indexregeln und Product-Block nach CC-SEO L11 (8407). Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 4 (Grundregeln für Adressen), Abschnitt 5 (Kanonik) und Abschnitt 8 (Weiterleitungen) gelten sinngemäß mit der Domain des Storefronts. Nach Regel 4.6 steht jede Seite hier, bevor sie gebaut wird.
 
 **Hostname bestimmt die Storefront (E-308).** Die App liest den Hostnamen und lädt daraus den Storefront. Ein Build, eine Datenbank, ein Satz Umgebungsvariablen. Ein Host gehört zu genau einem Storefront, nie darf ein Pfad den Storefront wechseln.
 
 | Host | Storefront | Rolle | Index |
 |---|---|---|---|
-| `lenovo.online` | `lenovo` | kanonische Domain, DNS der Produktion erst nach Gate G0 (E-305) | nein bis Gate G3 |
-| `beta.lenovo.online` | `lenovo` | Vorstufe mit Passwort (E-205), `INQUIRY_DRY_RUN` | nein |
+| `lenovo-online.de` | `lenovo` | kanonische Domain, DNS der Produktion erst nach Gate G0 (E-305) | nein bis Gate G3 |
+| `beta.lenovo-online.de` | `lenovo` | Vorstufe mit Passwort (E-205), Anfragen bis G0 immer Prüflauf (ANFRAGE.md Abschnitt 2.2) | nein |
+| `www.lenovo-online.de` | `lenovo` | Alias, 308 auf `https://lenovo-online.de` wie in Abschnitt 1 | nein |
 | jeder andere Host | keiner | wie unbekannter Host in Abschnitt 1 | nein |
 
-**Adressen, Deutsch.** Dieselbe Form wie in Abschnitt 2, die Sprache steht als erstes Segment, aktiv ist nur `de`.
+**Adressen und Seitenkarte, Deutsch.** Dieselbe Form wie in Abschnitt 2, die Sprache steht als erstes Segment, aktiv ist nur `de`. Die Spalte „Index ab G3“ gilt erst nach Gate G3, bis dahin gilt „SEO bis Gate G3“ unten für jede Zeile.
 
-| Pfad | Seitentyp | Grundlage |
-|---|---|---|
-| `/de` | Startseite mit vier Leitreihen und „Alle Reihen“ | E-306 |
-| `/de/geraete` | Geräte nach Reihen, ohne Typ-Ebene, höchstens drei Karten je Zeile, höchstens zwei Filter. Ziel von „Alle Reihen“ | E-100, E-306 |
-| `/de/geraete/{reihe}` | Reihenseite | `key` in `reihen` von `modelle.json` |
-| `/de/geraete/{modell}` | Modellseite | `key` in `modelle.json`, Form `{modellreihe}-{generation}-{plattform}` (MODELLE.md, Abschnitt „Lenovo“) |
-| `/de/geraete/{modell}/konfigurieren` | Zusammenstellung mit Ausführungsliste | E-307 |
+| Pfad | Seitentyp | Index ab G3 | Kanonik | Sitemap | Grundlage |
+|---|---|---|---|---|---|
+| `/de` | Startseite mit vier Leitreihen und „Alle Reihen“ | ja | selbst | ja | E-306 |
+| `/de/geraete` | Geräte nach Reihen, ohne Typ-Ebene, höchstens drei Karten je Zeile, höchstens zwei Filter. Ziel von „Alle Reihen“ | ja | selbst, ohne Parameter | ja | E-100, E-306 |
+| `/de/geraete/{reihe}`, zuerst `/de/geraete/thinkpad-t` | Reihenseite | ja | selbst | ja | `key` in `reihen` von `modelle.json` |
+| `/de/geraete/{modell}`, etwa `/de/geraete/thinkpad-t14-7-intel` | Modellseite | ja | selbst | ja | `key` in `modelle.json`, Form `{modellreihe}-{generation}-{plattform}` (MODELLE.md, Abschnitt „Lenovo“) |
+| `/de/geraete/{modell}/konfigurieren` mit `?v=` | Zusammenstellung mit Ausführungsliste | nein, follow | keine | nein | E-307 |
+| `/de/geraete/vergleich` mit `?m=` | Vergleich | nein, follow | keine | nein | wie Abschnitt 2 |
+| `/de/zubehoer`, `/de/zubehoer/{slug}` | Zubehör, erst mit Lenovo-Zubehör | wie Abschnitt 2, „Zubehörseiten“ | wie dort | wie dort | E-286 |
+| `/de/anfrage` und Folgeschritte | Warenkorb, Bestellanfrage | nein, nofollow | keine | nein | wie Abschnitt 2 |
+| `/de/impressum`, `/de/datenschutz`, `/de/agb`, `/de/widerruf` | Rechtstexte je Storefront | ja | selbst | ja | STOREFRONTS.md Abschnitt 4 |
 
+- **Modelle der Reihe ThinkPad T:** `thinkpad-t14-7-intel`, `thinkpad-t14-7-amd`, `thinkpad-t14s-7-intel`, `thinkpad-t14s-7-amd`, `thinkpad-t16-5-intel`, `thinkpad-t16-5-amd`, dazu als Vorgängermodell `thinkpad-t16-4-intel`. `thinkpad-t14s-7-snapdragon` ist zurückgestellt (MODELLE.md, Abschnitt „Lenovo“, Kuration): Seite, Index und Sitemap erst mit seinen Daten.
+- **Reihenschlüssel der Leitreihen:** `thinkpad-x` (Kachel „ThinkPad X1 und X“), `thinkpad-t`, `thinkpad-p`, `thinkbook`.
+- **404 auf `lenovo`:** `/de/stories`, `/de/lizenzen/…`, `/de/leistungen/…`, `/de/device-as-a-service` und alle Surface-Adressen. Keine Weiterleitung zwischen den Domains.
+- **Wurzel:** `/` leitet mit 308 auf `/de`. Die Altpfade aus Abschnitt 8 gelten auf `lenovo` nicht.
 - **Leitreihen der Startseite (E-306):** ThinkPad X1 und X, ThinkPad T, ThinkPad P, ThinkBook, dazu „Alle Reihen“. Die Kacheln führen auf die Reihenseite. Die Reihenfolge ist Kuration (E-015). Nach Regel 4.5 zeigt eine Kachel erst auf die Reihenseite, wenn sie live ist.
 - **Reihe und Modell teilen sich das Segment `/de/geraete/`.** Ein Reihenschlüssel ist nie zugleich ein Modellschlüssel (Abschnitt 2).
 - **Modellseite:** Pro Modell, also je Plattform eine eigene Seite. `thinkpad-t14-7-intel` und `thinkpad-t14-7-amd` sind zwei Adressen. Die Ausführung (MTM) hat keine eigene Adresse, sie steht in der Ausführungsliste des Konfigurators.
@@ -312,7 +321,21 @@ Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 
 - meta `noindex, nofollow` und `X-Robots-Tag: noindex, nofollow`, keine Kanonik (Abschnitt 5, noindex-Seite),
 - `robots.txt` mit `Disallow: /`, leere Sitemap.
 
-Dieser Abschnitt enthält **nur Regeln**. Titel, Beschreibungen, Überschriften und Suchbegriffe legt SL SEO in L11 (8407) fest, sie kommen nach G3 hierher. Die Wortwahl folgt E-240, E-246 und E-216, die Raten stehen nur als „ab … netto im Monat“ aus den Daten (E-099), nie ein Kaufpreis. Der Name des Storefronts ist ein Arbeitsname, gelesen aus der Config (STOREFRONTS.md Abschnitt 7), und steht in keinem Titel fest.
+**Titelmuster (L11, 8407).** Der Shop setzt den Titel als `{Seitentitel}, {Name aus der Config}`. Die Längen aus Abschnitt 9 gelten. Die Titelmuster „as a Service“ aus Abschnitt 9 gelten für `lenovo` nicht:
+
+| Seite | Seitentitel |
+|---|---|
+| Startseite | „Lenovo Notebooks für Unternehmen zur Monatsrate“ |
+| Geräteübersicht | „Lenovo Geräte für Unternehmen zur Monatsrate“ |
+| Reihenseite | „Lenovo {Reihe} für Unternehmen, Monatsrate“ |
+| Modellseite | „{Modell mit Generation} {Plattform} zur Monatsrate“, etwa „ThinkPad T14 Gen 7 Intel zur Monatsrate“ |
+
+- Intel und AMD stehen immer im Namen, sonst sind zwei Seiten gleich.
+- Kein „as a Service“, kein Wort für eine Vertragsart (auch nicht „mieten“, „Miete“) und keine Rate in Titel, H1 und Beschreibung.
+
+**Product-Block (E-230, E-334, E-352).** Ein `Product` trägt nur die Modellseite, und nur mit sichtbarer Rate. Fehlt die Rate oder steht dort „Platzhalter“, gibt es **kein `Product`**, nie 0 oder einen Ersatzwert. Die `BreadcrumbList` bleibt. Die Reihenseite trägt wie bei Surface kein `Product`.
+
+Dieser Abschnitt enthält **nur Regeln**. Wortlaut von Titeln, Beschreibungen, Überschriften und Suchbegriffen legt SL SEO fest (Grundlage L11, 8407), er kommt nach G3 hierher. Die Wortwahl folgt E-240, E-246 und E-216, die Raten stehen nur als „ab … netto im Monat“ aus den Daten (E-099), nie ein Kaufpreis. Der Name des Storefronts ist ein Arbeitsname, gelesen aus der Config (STOREFRONTS.md Abschnitt 7), und steht in keinem Titel fest.
 
 **Pflege.** Änderungen nur per Hub-PR mit Eintrag im CHANGELOG (Abschnitt 12). Mit Gate G3 und der Freigabe von SL SEO wird dieser Abschnitt um Hosts mit Index, Sitemap, Titel und Weiterleitungsliste erweitert.
 

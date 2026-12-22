@@ -57,6 +57,18 @@ Zubehör bleibt einstufig.
 - Lizenzen, Garantie und Managed Workplace bleiben auf der Ausstattungsseite
   (BAUSTEINE.md).
 
+## Lenovo: Konnektivität und Copilot+ PC (8409)
+Stand 19.12.2026. Gilt nur für die Storefront `lenovo` (STOREFRONTS.md), Surface bleibt unverändert. Die
+Felder stehen in DATA-CONTRACT.md, Abschnitt „Lenovo“.
+
+- Der Filter Konnektivität hat die Werte `4G`, `5G` und `nachrüstbar 4G` aus `specs.wwan_typ`. Im Übrigen
+  gelten die Filterregeln oben, auch „nur bei mehr als einem Wert“.
+- `nachrüstbar 4G` ist ein eigener Wert und zählt nie als `4G`.
+- Eine Ausführung ohne `wwan_typ` passt zu keinem Wert. Sie erscheint, solange kein Wert gewählt ist.
+- Das Kennzeichen „Copilot+ PC“ kommt aus `specs.copilot_pc` (E-355). Wo es steht und was bei gemischten
+  Modellen gilt, regeln die Abschnitte oben und MODELLE.md, für Lenovo mit `copilot_pc` an der Stelle von
+  `copilot_plus`.
+
 ## Herkunft der Struktur
 Der Feed liefert flache Artikel je MSKU. Die Zuordnung MSKU zu Modell und
 Merkmalen macht die Preis-Pipeline: geparst, wo verlässlich, sonst über eine

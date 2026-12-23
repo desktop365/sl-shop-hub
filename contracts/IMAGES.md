@@ -1014,6 +1014,6 @@ Fehlt ein Bild, steht die Karte als Text, wie in den Abschnitten „Wenn etwas f
 ### 9. Bildwelt des Storefronts, feste Ablage (FRAGE 16344320 an 8409)
 Die Bildwelt von `lenovo-online` sind vier Flächenmotive ohne Gerät und ein Film. Sie sind selbst erzeugt, kein Herstellerbild, und fallen deshalb nicht unter Punkt 1 und 3. Sie haben **keinen Katalog**: Der Pfad ist fest, `medien.json` und `images.json` bleiben unberührt.
 - **Motive:** `media/lenovo/bildwelt/{motiv}-{breite}.webp` im Bucket slshopv2-media, Pfad ab der Bucket-Wurzel. Schlüssel `{motiv}`: `koralle` (Bühne der Startseite), `nacht` (Standbild im KI-Abschnitt), `glut`, `lagune`. Breiten genau `640` und `1100`.
-- **Film:** `media/lenovo/film/ki-abschnitt.mp4` mit Poster `media/lenovo/film/ki-abschnitt-poster.webp`. Form nach Punkt 7: stumm, H.264, höchstens 30 Sekunden, unter etwa 8 MB. Geladen wird erst nach der schriftlichen Bestätigung (Punkt 1).
+- **Film:** `media/lenovo/film/lenovo-ai-hub.mp4` mit Poster `media/lenovo/film/lenovo-ai-hub-poster.webp`. Form nach Punkt 7: stumm, H.264, höchstens 30 Sekunden, unter etwa 8 MB. Hochladen erst nach Freigabe durch Sascha (E-318).
 - **Shop:** liest die Dateien über `GCS_BASE_URL` (INFRA.md) und kennt die vier Schlüssel und zwei Breiten aus dem Code. Fehlt ein Motiv, steht die Fläche ohne Bild. Fehlt der Film oder das Poster, entfällt der Film, der Abschnitt bleibt als Text.
 - **Cache:** wie alle Bilder und Filme unter `media/` (Fassung 3, Punkt 6, B-CACHE). Ein geändertes Motiv bekommt einen neuen Dateinamen.

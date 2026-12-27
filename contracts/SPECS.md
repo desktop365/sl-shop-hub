@@ -92,9 +92,12 @@ Stand 10.12.2026. Gilt für die Modelle des Storefronts `lenovo`. Alles oben gil
 - **`datenblatt` und `funktionen`:** Die Gruppen und die Reihenfolge von `datenblatt` bleiben wie im
   Abschnitt „Aufbau“ oben, auch für Lenovo. Die Werte darin sind die Fakten nach dem Punkt davor,
   `funktionen` sind Texte und folgen der Regel zu Fließtexten.
-- **Nicht übernommen** werden Logos, Wortmarken, Siegel und Zertifizierungslogos als Bild, Bewertungen sowie
+- **Nicht übernommen (Logos und Siegel aufgehoben durch E-359, Bewertungen bleiben ausgeschlossen)** werden Logos, Wortmarken, Siegel und Zertifizierungslogos als Bild, Bewertungen sowie
   Fragen und Antworten (E-318 Punkt 3).
-- **Stand der Zusage:** mündlich, die schriftliche Bestätigung steht aus. Bis dahin geht nichts live und
+- **Stand der Zusage (E-359, 27.12.2026):** Die schriftliche Bestätigung von Lenovo Deutschland liegt vor,
+  Kundenbewertungen bleiben ausgeschlossen, alles Übrige steht in IMAGES.md, Nachtrag Lenovo, „Stand der
+  Freigabe“. Die Hinweise zu E-318 Punkt 3 und 5 und E-326 hier sind aufgehoben und bleiben als Verlauf stehen.
+- **Stand der Zusage bis E-359 (aufgehoben):** mündlich, die schriftliche Bestätigung steht aus. Bis dahin geht nichts live und
   `indexable` bleibt `false` (E-305, Gates G0 und G3). Ausnahme nach E-326: Die Daten der Reihe ThinkPad T
   dürfen vor der Bestätigung für das Beweismodell ThinkPad T14 Gen 7 verwendet werden, solange `indexable`
   `false` ist und beta.lenovo-online.de hinter Passwort steht (IMAGES.md, Nachtrag Lenovo, Punkt 1).

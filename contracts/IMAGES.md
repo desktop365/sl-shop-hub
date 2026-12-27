@@ -957,9 +957,16 @@ Gilt für Bilder des Storefronts `lenovo`. Alles oben gilt weiter, soweit es nic
 
 Eine tiefere Quelle ersetzt eine höhere nie still. Welche Quelle ein Bild hat, steht im Abdeckungsbericht und im Download-Protokoll der Bild-Strecke (Fassung 3, Punkt 8), nicht in `medien.json`.
 
-**Stand der Zusage.** Sie ist mündlich, die schriftliche Bestätigung des Herstellers steht aus (E-318 Punkt 5). Bis dahin gilt: Sammeln und Rohmaterial anlegen ist zulässig, **nichts geht live**, kein Lenovo-Bild und kein Lenovo-Film kommt in den öffentlichen Bucket, und `indexable` bleibt `false` (E-305, Gates G0 und G3, STOREFRONTS.md Abschnitt 7). Das Verbot gilt, bis die schriftliche Bestätigung vorliegt.
+**Stand der Freigabe (E-359, Nachtrag 27.12.2026).** Die schriftliche Bestätigung von Lenovo Deutschland liegt vor (E-359). Damit gilt:
+- Erlaubt sind Bilder, Filme, Name und Domain sowie Logos und Siegel von Lenovo, auch Bilder und Filme von Lenovo-Partnerseiten.
+- **Kundenbewertungen sind nicht erlaubt.**
+- Auf `lenovo-online` stehen nur Geräte aus dem Lenovo-Programm. Dienste und Lizenzen (Microsoft 365, Copilot, Managed Workplace) sind erlaubt. Zubehör anderer Hersteller kommt nur nach FRAGE an Sascha.
+- **Aufgehoben durch E-359** sind die Hinweise E-318 Punkt 3 und 5, E-326, E-322 Punkt 3 und E-346 Punkt 3. Sie stehen unten und in SPECS.md unverändert und sind als aufgehoben markiert, nicht gelöscht.
+- Unverändert bleibt E-092: Der Hub ist öffentlich, es liegen keine Lenovo-Bilder, Logos oder Motive im Repo (Punkt 4, Ausnahme nur die PSREF-Datenblätter nach E-323). Bilder und Filme liegen im Bucket und in `sl-bilder`.
 
-**Ausnahme nach E-326 (Beweismodell).** Die Bilder des Beweismodells ThinkPad T14 Gen 7 dürfen vor der schriftlichen Bestätigung nach `slshopv2-media`, solange `indexable` `false` ist und beta.lenovo-online.de hinter Passwort steht. Alle anderen Lenovo-Bilder und alle Filme warten weiter auf die Bestätigung.
+**Stand der Zusage (aufgehoben durch E-359, siehe „Stand der Freigabe“ oben).** Sie ist mündlich, die schriftliche Bestätigung des Herstellers steht aus (E-318 Punkt 5). Bis dahin gilt: Sammeln und Rohmaterial anlegen ist zulässig, **nichts geht live**, kein Lenovo-Bild und kein Lenovo-Film kommt in den öffentlichen Bucket, und `indexable` bleibt `false` (E-305, Gates G0 und G3, STOREFRONTS.md Abschnitt 7). Das Verbot gilt, bis die schriftliche Bestätigung vorliegt.
+
+**Ausnahme nach E-326 (Beweismodell), aufgehoben durch E-359.** Die Bilder des Beweismodells ThinkPad T14 Gen 7 dürfen vor der schriftlichen Bestätigung nach `slshopv2-media`, solange `indexable` `false` ist und beta.lenovo-online.de hinter Passwort steht. Alle anderen Lenovo-Bilder und alle Filme warten weiter auf die Bestätigung.
 
 ### 2. Beschaffung
 - **Partner Hub:** Die Bilder werden im **Fenster-Tab gemeinsam mit Sascha** geholt (E-264). Keine Rolle meldet sich dort mit Zugangsdaten an, niemand tippt Passwörter oder Secrets ein und löst keine CAPTCHAs (Manifest, Abschnitt 11).
@@ -1005,7 +1012,7 @@ Dateiname wie bisher: `{schluessel}-{ansicht}-{breite}.webp`. `map` bleibt die B
 Für Lenovo gilt Fassung 3 für Filme, mit diesen Ergänzungen:
 - **Form wie bei Surface:** eine eigene MP4 im Bucket (`media/reihen/{reihe}/…` oder je Modell), stumm, mit Poster, `prefers-reduced-motion`, Grenzen nach Fassung 3, Punkt 5 (H.264, höchstens 30 Sekunden, ohne Ton, unter etwa 8 MB). Keine YouTube-Einbettung auf der Seite, die Einwilligungsleiste braucht deshalb keine Erweiterung.
 - **Quelle:** nur die offiziellen, öffentlichen Filme von lenovo.com/de, **als Datei**. Nie von YouTube, auch nicht mit Zusatzwerkzeugen (Nutzungsbedingungen von YouTube). Gibt es nur eine YouTube-Einbettung, bleibt es bei der Fundstelle in der Fundliste, und der Film fehlt, bis eine Dateiquelle da ist (`film` ist dann `null`).
-- **Zeitpunkt:** Herunterladen erst nach der **schriftlichen Bestätigung** der Zusage (Punkt 1). Bis dahin werden keine Lenovo-Filme geladen.
+- **Zeitpunkt (aufgehoben durch E-359, die schriftliche Bestätigung liegt vor):** Herunterladen erst nach der **schriftlichen Bestätigung** der Zusage (Punkt 1). Bis dahin werden keine Lenovo-Filme geladen.
 - Ein Lenovo-Film geht nie in einen KI-Generator (Punkt 3).
 
 ### 8. Wenn etwas fehlt

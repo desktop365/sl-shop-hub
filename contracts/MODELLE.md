@@ -558,7 +558,7 @@ Vorgänger, auch wenn er günstiger ist.
   wird nicht auf die Rate eines Vorgängers zurückgefallen.
 
 ## Lenovo (E-307, E-306, L03, 8409)
-Stand 10.12.2026. Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
+Stand 10.12.2026, Nachtrag 30.12.2026 (Reihen und Gruppen, AUFTRAG 16380630). Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
 und bleiben unverändert. Wo dieser Abschnitt abweicht, gilt er für Lenovo. Er löst für Lenovo die Stufen
 aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos,
 Bestands- oder Artikelzahlen und keine Preise (E-092). Ausnahme sind allein die PSREF-Datenblätter (E-323,
@@ -612,10 +612,63 @@ HubSpot (HUBSPOT.md). Die MTM ist der Schlüssel der Ausführung im Konfigurator
   Lenovo-Besucher nie eine Surface-Reihe (STOREFRONTS.md Abschnitt 5). Wie der Storefront am Eintrag
   geführt wird, legt L05 (8410) mit dem Filter fest.
 
+### Reihen und Gruppen (AUFTRAG 16380630, Grundgerüst 16375473 Abschnitt 3.1, 30.12.2026)
+Eine Reihe ist wie bei Surface ein Eintrag im Block `reihen` (Abschnitt Reihen oben). Der Code kennt keine
+einzelne Reihe: Eine neue Reihe ist nur Daten, Bilder und Texte. Für Lenovo gelten die Regeln des Abschnitts
+Reihen mit diesen Festlegungen:
+- **Zehn Reihen**, Reihenschlüssel und Adressen in ROUTEN-UND-SEO.md, Abschnitt 13. Ein Reihenschlüssel ist nie ein
+  Modellschlüssel. Die Nummer der Tabelle ist `reihenfolge` (E-015).
+- **Jede Reihe hat `gruppen`** mit `key` und `titel`, jedes Modell in `aktuell` trägt ein Feld `gruppe` mit einem
+  `key` daraus (Abschnitt Reihen, „Gruppe am Modell“). `vorgaenger` hat keine Gruppe, die Modelle stehen dort
+  unter „Weiterhin erhältlich“. Der `titel` einer Gruppe ist Text, nie ein Bild.
+- **Vorgänger:** Eine ältere Generation ist Vorgänger, wenn es dasselbe Modell in neuerer Generation **und gleicher
+  Plattform** gibt. Sie steht in `vorgaenger`, trägt am Modell `vorgaenger: true` und zählt nicht für die ab-Rate
+  (E-347). Gibt es die neuere Generation nur auf einer anderen Plattform, ist die ältere kein Vorgänger.
+- **`rampenlicht`:** genau ein Modell aus `aktuell`. Die Tabelle unten nennt es je Reihe als Vorschlag
+  des Hubs, die Kuration (E-015) darf ein anderes wählen.
+- **`leitreihen`:** unverändert die vier Reihen 1 bis 4 (E-306). Die übrigen sechs Reihen erscheinen nur unter
+  „Alle Reihen“.
+- **Ein Modell steht in genau einer Reihe.** Anders als bei Surface Laptop Ultra (E-254) gibt es für Lenovo keine
+  Ausnahme. Die Pipeline lehnt jede doppelte Zuordnung ab.
+- **Arbeitsnamen:** „2-in-1“, „Detachable“ und „Mit Grafikkarte“ sind Arbeitsnamen (E-355 Frage 3). `titel` ist
+  Text aus den Daten, ein späterer Name ändert nur ihn.
+- **Live** ist eine Reihe wie bei Surface: Sie steht in `reihen`, hat Texte (`reihen/{reihe}.json`) und mindestens
+  ein gelistetes aktuelles Modell. Eine Reihe ohne Daten erscheint nicht (E-065), das gilt für die Kachel der Startseite wie der
+  Geräteübersicht.
+- **Zurückgestellt:** `thinkpad-t14s-7-snapdragon` bleibt in `zurueckgestellt` und steht in keiner Reihe.
+
+Die Tabelle zeigt, was CC-Pricing in `modelle-tabelle.json` pflegt. Gruppen mit ihrem `key` stehen in Klammern,
+Modelle in der Reihenfolge von `aktuell`. Die Zuordnung zu Gruppen mit Zollangabe folgt der Bildschirmgröße der
+Modellreihe laut PSREF, CC-Pricing prüft sie beim Pflegen.
+
+| Nr | Reihe (`key`) | Gruppen und aktuelle Modelle | Vorgänger | Rampenlicht |
+|---|---|---|---|---|
+| 1 | ThinkPad X1 und X (`thinkpad-x`) | je Modell eine Gruppe: ThinkPad X1 Carbon (`x1-carbon`) `thinkpad-x1-carbon-14-intel`; ThinkPad X13 (`x13`) `thinkpad-x13-7-intel`; ThinkPad X9 15p (`x9-15p`) `thinkpad-x9-15p-1-intel` | keine | `thinkpad-x1-carbon-14-intel` |
+| 2 | ThinkPad T (`thinkpad-t`) | 14 Zoll (`14-zoll`): `thinkpad-t14-7-intel`, `thinkpad-t14-7-amd`, `thinkpad-t14s-7-intel`, `thinkpad-t14s-7-amd`; 16 Zoll (`16-zoll`): `thinkpad-t16-5-intel`, `thinkpad-t16-5-amd` | `thinkpad-t16-4-intel` | `thinkpad-t14-7-intel` |
+| 3 | ThinkPad P (`thinkpad-p`) | 14 Zoll: `thinkpad-p14s-7-amd`, `thinkpad-p14s-7-intel`; 16 Zoll: `thinkpad-p1-9-intel`, `thinkpad-p16-3-intel`, `thinkpad-p16s-5-amd`, `thinkpad-p16s-5-intel` | `thinkpad-p1-8-intel` | `thinkpad-p1-9-intel` |
+| 4 | ThinkBook (`thinkbook`) | 14 Zoll: `thinkbook-14-10-intel`, `thinkbook-14-9-amd`, `thinkbook-14x-1-intel`; 16 Zoll: `thinkbook-16-10-intel`, `thinkbook-16-9-amd` | `thinkbook-14-9-intel`, `thinkbook-16-9-intel` | `thinkbook-14-10-intel` |
+| 5 | ThinkPad L (`thinkpad-l`) | 13 Zoll (`13-zoll`): `thinkpad-l13-6-intel`; 14 Zoll: `thinkpad-l14-7-amd`, `thinkpad-l14-7-intel`; 16 Zoll: `thinkpad-l16-3-amd`, `thinkpad-l16-3-intel` | keine | `thinkpad-l14-7-intel` |
+| 6 | ThinkPad E (`thinkpad-e`) | 14 Zoll: `thinkpad-e14-8-amd`, `thinkpad-e14-8-intel`; 16 Zoll: `thinkpad-e16-4-amd`, `thinkpad-e16-4-intel` | `thinkpad-e14-7-intel` | `thinkpad-e14-8-intel` |
+| 7 | 2-in-1 (`2-in-1`) | ThinkPad (`thinkpad`): `thinkpad-x1-2-in-1-11-intel`, `thinkpad-t14s-2-in-1-2-intel`, `thinkpad-l13-2-in-1-6-intel`; ThinkBook (`thinkbook`): `thinkbook-14-2-in-1-6-intel`, `thinkbook-plus-autotwist-7-intel` | `thinkpad-x1-2-in-1-10-intel` | `thinkpad-x1-2-in-1-11-intel` |
+| 8 | Detachable (`detachable`) | eine Gruppe, ThinkPad (`thinkpad`): `thinkpad-x13-detachable-1-intel` | keine | `thinkpad-x13-detachable-1-intel` |
+| 9 | Mit Grafikkarte (`mit-grafikkarte`) | ThinkPad (`thinkpad`): `thinkpad-t1g-9-intel`, `thinkpad-t16g-3-intel`; ThinkBook (`thinkbook`): `thinkbook-16p-6-intel` | keine | `thinkpad-t1g-9-intel` |
+| 10 | Lenovo V (`lenovo-v`) | 15 Zoll (`15-zoll`): `lenovo-v15-7-intel`, `lenovo-v15-6-amd`; 17 Zoll (`17-zoll`): `lenovo-v17-7-intel` | keine | `lenovo-v15-7-intel` |
+
+- **Modellstand** nach E-316, nur Windows 11 Pro. Die Tabelle nennt keine Maschinentypen und keine Zahlen. Die MTM je
+  Ausführung kommen aus den Daten (Abschnitt Ausführung).
+- **Die Modellschlüssel der Reihen 1 und 2** gleichen denen von `data/kuration/lenovo.json` im Shop. Die übrigen
+  folgen der Form `{modellreihe}-{generation}-{plattform}` (Abschnitt Modellschlüssel) und sind gesetzt, sobald
+  CC-Pricing sie mit L04 (8401, L22 8456) pflegt. Stimmt ein Schlüssel nach den PSREF-Daten nicht, ändert CC-Pricing
+  ihn per FRAGE an CC-Hub vor dem Upload, danach gilt Regel 4.1.
+- **Modellreihen der 2-in-1-Geräte:** `thinkpad-x1-2-in-1`, `thinkpad-t14s-2-in-1` und `thinkpad-l13-2-in-1`
+  sind eigene Modellreihen und stehen deshalb in `2-in-1`, nicht in `thinkpad-x`, `thinkpad-t` oder `thinkpad-l`.
+
 ### Kuration (E-352, L13 8402, Nachtrag 18.12.2026)
 Die Lenovo-Kuration kommt wie bei Surface aus `data/modelle-tabelle.json` der Preis-Pipeline
 (`surface-love-pricing`), CC-Pricing pflegt sie mit L04 (8401). Die Datei `data/kuration/lenovo.json` im Shop
-ist nur der Arbeitsstand bis dahin und entfällt danach. Neben `items` und `reihen` gibt es zwei Felder:
+ist nur der Arbeitsstand bis dahin und **gilt nur als Übergang bis L04, danach entfällt sie**. Liegt `reihen` für
+`lenovo` in `modelle.json` noch nicht vor, gilt `data/kuration/lenovo.json`, sobald es sie liefert, nur noch
+`modelle.json`. Neben `items` und `reihen` gibt es zwei Felder:
 - `zurueckgestellt`: Liste von Modellschlüsseln, die noch nicht gezeigt werden. Ein solches Modell steht in
   keiner Liste `aktuell` oder `vorgaenger` und erscheint auf keiner Seite.
 - `leitreihen`: die Leitreihen der Startseite (E-306) in der Reihenfolge der Kacheln, je Eintrag `key`

@@ -280,7 +280,7 @@ Abgleich gegen Shop-`main` `0786e2e` und die Live-Seiten. Behoben werden sie mit
 - Der Master gleicht den Vertrag nach jedem Release mit neuen Adressen gegen die Live-Sitemap ab.
 
 ## 13. Lenovo (E-306, E-308, E-100, E-223, L03, 8409)
-Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c): Seitenkarte, Titelmuster, Indexregeln und Product-Block nach CC-SEO L11 (8407). Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 4 (Grundregeln für Adressen), Abschnitt 5 (Kanonik) und Abschnitt 8 (Weiterleitungen) gelten sinngemäß mit der Domain des Storefronts. Nach Regel 4.6 steht jede Seite hier, bevor sie gebaut wird.
+Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c), Nachtrag 30.12.2026 (Phase 2 des Grundgerüsts 16375473, AUFTRAG 16380630, 8409): die zehn Reihenschlüssel, Brotkrumen und Sitemap je Reihe. Seitenkarte, Titelmuster, Indexregeln und Product-Block nach CC-SEO L11 (8407). Gilt für den Storefront `lenovo` (STOREFRONTS.md). Abschnitt 4 (Grundregeln für Adressen), Abschnitt 5 (Kanonik) und Abschnitt 8 (Weiterleitungen) gelten sinngemäß mit der Domain des Storefronts. Nach Regel 4.6 steht jede Seite hier, bevor sie gebaut wird.
 
 **Hostname bestimmt die Storefront (E-308).** Die App liest den Hostnamen und lädt daraus den Storefront. Ein Build, eine Datenbank, ein Satz Umgebungsvariablen. Ein Host gehört zu genau einem Storefront, nie darf ein Pfad den Storefront wechseln.
 
@@ -307,6 +307,27 @@ Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c): Seitenkarte, Titelmuster, I
 
 - **Modelle der Reihe ThinkPad T:** `thinkpad-t14-7-intel`, `thinkpad-t14-7-amd`, `thinkpad-t14s-7-intel`, `thinkpad-t14s-7-amd`, `thinkpad-t16-5-intel`, `thinkpad-t16-5-amd`, dazu als Vorgängermodell `thinkpad-t16-4-intel`. `thinkpad-t14s-7-snapdragon` ist zurückgestellt (MODELLE.md, Abschnitt „Lenovo“, Kuration): Seite, Index und Sitemap erst mit seinen Daten.
 - **Reihenschlüssel der Leitreihen:** `thinkpad-x` (Kachel „ThinkPad X1 und X“), `thinkpad-t`, `thinkpad-p`, `thinkbook`.
+- **Reihenschlüssel aller zehn Reihen (AUFTRAG 16380630, Grundgerüst 16375473 Abschnitt 3.1).** Die Nummer ist die Reihenfolge der Kuration (E-015), sie steht in `reihenfolge` (MODELLE.md, Abschnitt „Lenovo“, „Reihen und Gruppen“). Jede Reihe hat genau eine Reihenseite `/de/geraete/{schlüssel}`:
+
+| Nr | Reihe | Reihenschlüssel | Adresse der Reihenseite | Stand |
+|---|---|---|---|---|
+| 1 | ThinkPad X1 und X | `thinkpad-x` | `/de/geraete/thinkpad-x` | Leitreihe, festgelegt |
+| 2 | ThinkPad T | `thinkpad-t` | `/de/geraete/thinkpad-t` | Leitreihe, festgelegt |
+| 3 | ThinkPad P | `thinkpad-p` | `/de/geraete/thinkpad-p` | Leitreihe, festgelegt |
+| 4 | ThinkBook | `thinkbook` | `/de/geraete/thinkbook` | Leitreihe, festgelegt |
+| 5 | ThinkPad L | `thinkpad-l` | `/de/geraete/thinkpad-l` | neu festgelegt |
+| 6 | ThinkPad E | `thinkpad-e` | `/de/geraete/thinkpad-e` | neu festgelegt |
+| 7 | 2-in-1 | `2-in-1` | `/de/geraete/2-in-1` | neu festgelegt, Arbeitsname |
+| 8 | Detachable | `detachable` | `/de/geraete/detachable` | neu festgelegt, Arbeitsname |
+| 9 | Mit Grafikkarte | `mit-grafikkarte` | `/de/geraete/mit-grafikkarte` | neu festgelegt, Arbeitsname |
+| 10 | Lenovo V | `lenovo-v` | `/de/geraete/lenovo-v` | neu festgelegt |
+
+- **Arbeitsnamen (E-355 Frage 3):** „2-in-1“, „Detachable“ und „Mit Grafikkarte“ bleiben Arbeitsnamen. Die drei Schlüssel können sich noch ändern, solange keine der Seiten auf `lenovo-online.de` erreichbar ist, dann nur per Vertragsänderung. Danach gilt Regel 4.1. Der Titel einer Reihe kommt aus den Daten (`titel` in `reihen`) und steht in keinem Code fest.
+- **Ein Reihenschlüssel ist nie ein Modellschlüssel (Abschnitt 2).** Modellschlüssel haben immer Generation und Plattform am Ende (`{modellreihe}-{generation}-{plattform}`, MODELLE.md), Reihenschlüssel nie. Die sechs neuen Schlüssel erfüllen das: `thinkpad-l` ist kein Modellschlüssel, `thinkpad-l13-6-intel` ist keiner Reihe gleich. Die Pipeline prüft es vor dem Upload.
+- **Brotkrumen je Reihe:** Start › Geräte › {Reihe} auf der Reihenseite, Start › Geräte › {Reihe} › {Modell} auf der Modellseite, jeweils mit dem `titel` der Reihe aus den Daten. Die Stufe Reihe verlinkt nur eine Reihenseite, die live ist (Regel 4.5). Ein Modell, das in keiner Reihe steht, gibt es nicht (ein Modell steht in genau einer Reihe).
+- **Sitemap je Reihe:** Die Adresse einer Reihenseite steht in der Sitemap, wenn die Reihe live ist, also ein gelistetes aktuelles Modell und ihre Texte hat (MODELLE.md, Abschnitt „Reihen und Gruppen“), und erst nach Gate G3. Vorher leitet die Adresse einer Reihe ohne aktuelles Modell oder ohne Texte nach Abschnitt 8 mit 301 auf `/de/geraete`, und die Sitemap bleibt leer (siehe „SEO bis Gate G3“).
+- **Kachel und Verweis:** Die Kachel der Geräteübersicht und der Leitreihen der Startseite zeigt erst auf die Reihenseite, wenn sie live ist (Regel 4.5). Eine Reihe ohne Daten hat keine Kachel (E-065).
+- **`indexable` bleibt `false` bis Gate G3** für alle zehn Reihen, wie für jede Seite des Storefronts.
 - **404 auf `lenovo`:** `/de/stories`, `/de/lizenzen/…`, `/de/leistungen/…`, `/de/device-as-a-service` und alle Surface-Adressen. Keine Weiterleitung zwischen den Domains.
 - **Wurzel:** `/` leitet mit 308 auf `/de`. Die Altpfade aus Abschnitt 8 gelten auf `lenovo` nicht.
 - **Leitreihen der Startseite (E-306):** ThinkPad X1 und X, ThinkPad T, ThinkPad P, ThinkBook, dazu „Alle Reihen“. Die Kacheln führen auf die Reihenseite. Die Reihenfolge ist Kuration (E-015). Nach Regel 4.5 zeigt eine Kachel erst auf die Reihenseite, wenn sie live ist.

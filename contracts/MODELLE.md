@@ -672,7 +672,9 @@ ist nur der Arbeitsstand bis dahin und **gilt nur als Übergang bis L04, danach 
 - `zurueckgestellt`: Liste von Modellschlüsseln, die noch nicht gezeigt werden. Ein solches Modell steht in
   keiner Liste `aktuell` oder `vorgaenger` und erscheint auf keiner Seite.
 - `leitreihen`: die Leitreihen der Startseite (E-306) in der Reihenfolge der Kacheln, je Eintrag `key`
-  (Reihenschlüssel, ROUTEN-UND-SEO.md Abschnitt „Lenovo“), `titel` und `reihenfolge`.
+  (Reihenschlüssel, ROUTEN-UND-SEO.md Abschnitt „Lenovo“), `titel` und `reihenfolge`. Optional ist `start`: das Modell, dessen Karte die Bühne der Startseite zeigt
+  (Modellschlüssel aus `aktuell` dieser Reihe). Fehlt `start`, gilt `rampenlicht` der Reihe. Für `thinkpad-t` ist
+  `start` heute `thinkpad-t14-7-intel`.
 
 ### Spezifikationen
 Die Spezifikationen je MTM kommen aus der Spezifikationsdatenbank des Herstellers (PSREF) in der

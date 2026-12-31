@@ -963,6 +963,7 @@ Eine tiefere Quelle ersetzt eine höhere nie still. Welche Quelle ein Bild hat, 
 - Auf `lenovo-online` stehen nur Geräte aus dem Lenovo-Programm. Dienste und Lizenzen (Microsoft 365, Copilot, Managed Workplace) sind erlaubt. Zubehör anderer Hersteller kommt nur nach FRAGE an Sascha.
 - **Aufgehoben durch E-359** sind die Hinweise E-318 Punkt 3 und 5, E-326, E-322 Punkt 3 und E-346 Punkt 3. Sie stehen unten und in SPECS.md unverändert und sind als aufgehoben markiert, nicht gelöscht.
 - Unverändert bleibt E-092: Der Hub ist öffentlich, es liegen keine Lenovo-Bilder, Logos oder Motive im Repo (Punkt 4, Ausnahme nur die PSREF-Datenblätter nach E-323). Bilder und Filme liegen im Bucket und in `sl-bilder`.
+- `indexable` bleibt `false` bis Gate G3 (ROUTEN-UND-SEO.md).
 
 **Stand der Zusage (aufgehoben durch E-359, siehe „Stand der Freigabe“ oben).** Sie ist mündlich, die schriftliche Bestätigung des Herstellers steht aus (E-318 Punkt 5). Bis dahin gilt: Sammeln und Rohmaterial anlegen ist zulässig, **nichts geht live**, kein Lenovo-Bild und kein Lenovo-Film kommt in den öffentlichen Bucket, und `indexable` bleibt `false` (E-305, Gates G0 und G3, STOREFRONTS.md Abschnitt 7). Das Verbot gilt, bis die schriftliche Bestätigung vorliegt.
 
@@ -1024,3 +1025,9 @@ Die Bildwelt von `lenovo-online` sind vier Flächenmotive ohne Gerät und ein Fi
 - **Film:** `media/lenovo/film/lenovo-ai-hub.mp4` mit Poster `media/lenovo/film/lenovo-ai-hub-poster.webp`. Form nach Punkt 7: stumm, H.264, höchstens 30 Sekunden, unter etwa 8 MB. Hochladen erst nach Freigabe durch Sascha (E-318).
 - **Shop:** liest die Dateien über `GCS_BASE_URL` (INFRA.md) und kennt die vier Schlüssel und zwei Breiten aus dem Code. Fehlt ein Motiv, steht die Fläche ohne Bild. Fehlt der Film oder das Poster, entfällt der Film, der Abschnitt bleibt als Text.
 - **Cache:** wie alle Bilder und Filme unter `media/` (Fassung 3, Punkt 6, B-CACHE). Ein geändertes Motiv bekommt einen neuen Dateinamen.
+
+### 10. Merkmalbilder je Reihe in medien.json (ANTWORT 16380714 an 8409)
+CC-Bilder schreibt für jede Lenovo-Reihe `data/kataloge/reihen/{reihe}/medien.json`, `{reihe}` ist der Reihenschlüssel (ROUTEN-UND-SEO.md, Abschnitt „Lenovo“). Der Shop liest heute daraus `sicherheit` und `ki`. Neu ist das Feld `kapitel` für die Merkmalbilder der Reihenseite:
+- **`kapitel`:** Liste, je Merkmal ein Eintrag mit genau zwei Feldern: `id` und `datei`. `id` ist die `id` des Kapitels in `content/de/reihen/{reihe}.json`, `datei` der Dateiname des Bilds unter dem Pfad der Reihe im Bucket.
+- **Fehlt ein Eintrag oder die Liste,** steht das Kapitel als Text, wie in Punkt 8. `kapitel` ist optional, `sicherheit` und `ki` bleiben unverändert.
+- Die Schreibweise der Surface-Reihen (Punkt 2 oben, Schema mit `quer`, `hochkant` und `film`) gilt für Lenovo nicht. Breiten und Formate der Dateien stehen in Punkt 6.

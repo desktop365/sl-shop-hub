@@ -1027,7 +1027,11 @@ Die Bildwelt von `lenovo-online` sind vier Flächenmotive ohne Gerät und ein Fi
 - **Cache:** wie alle Bilder und Filme unter `media/` (Fassung 3, Punkt 6, B-CACHE). Ein geändertes Motiv bekommt einen neuen Dateinamen.
 
 ### 10. Merkmalbilder je Reihe in medien.json (ANTWORT 16380714 an 8409)
-CC-Bilder schreibt für jede Lenovo-Reihe `data/kataloge/reihen/{reihe}/medien.json`, `{reihe}` ist der Reihenschlüssel (ROUTEN-UND-SEO.md, Abschnitt „Lenovo“). Der Shop liest heute daraus `sicherheit` und `ki`. Neu ist das Feld `kapitel` für die Merkmalbilder der Reihenseite:
+CC-Bilder schreibt für jede Lenovo-Reihe eine `medien.json`, `{reihe}` ist der Reihenschlüssel (ROUTEN-UND-SEO.md, Abschnitt „Lenovo“). Der Shop liest heute daraus `sicherheit` und `ki`. Neu ist das Feld `kapitel` für die Merkmalbilder der Reihenseite. Pfade (ANTWORT 16381108):
+- **Quelle in sl-bilder:** `data/kataloge/reihen/{reihe}/medien.json`. Von dort lädt CC-Bilder hoch.
+- **Ziel im Bucket:** `media/reihen/{reihe}/medien.json`, wie bei Surface. Die Merkmalbilder liegen daneben unter `media/reihen/{reihe}/`. Diesen Pfad liest der Shop über `GCS_BASE_URL` (INFRA.md).
+
+Felder:
 - **`kapitel`:** Liste, je Merkmal ein Eintrag mit genau zwei Feldern: `id` und `datei`. `id` ist die `id` des Kapitels in `content/de/reihen/{reihe}.json`, `datei` der Dateiname des Bilds unter dem Pfad der Reihe im Bucket.
 - **Fehlt ein Eintrag oder die Liste,** steht das Kapitel als Text, wie in Punkt 8. `kapitel` ist optional, `sicherheit` und `ki` bleiben unverändert.
 - Die Schreibweise der Surface-Reihen (Punkt 2 oben, Schema mit `quer`, `hochkant` und `film`) gilt für Lenovo nicht. Breiten und Formate der Dateien stehen in Punkt 6.

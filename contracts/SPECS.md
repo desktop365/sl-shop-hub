@@ -97,6 +97,7 @@ Stand 10.12.2026. Gilt für die Modelle des Storefronts `lenovo`. Alles oben gil
 - **Stand der Zusage (E-359, 27.12.2026):** Die schriftliche Bestätigung von Lenovo Deutschland liegt vor,
   Kundenbewertungen bleiben ausgeschlossen, alles Übrige steht in IMAGES.md, Nachtrag Lenovo, „Stand der
   Freigabe“. Die Hinweise zu E-318 Punkt 3 und 5 und E-326 hier sind aufgehoben und bleiben als Verlauf stehen.
+  `indexable` bleibt `false` bis Gate G3 (ROUTEN-UND-SEO.md).
 - **Stand der Zusage bis E-359 (aufgehoben):** mündlich, die schriftliche Bestätigung steht aus. Bis dahin geht nichts live und
   `indexable` bleibt `false` (E-305, Gates G0 und G3). Ausnahme nach E-326: Die Daten der Reihe ThinkPad T
   dürfen vor der Bestätigung für das Beweismodell ThinkPad T14 Gen 7 verwendet werden, solange `indexable`

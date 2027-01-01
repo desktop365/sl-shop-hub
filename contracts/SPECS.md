@@ -117,9 +117,7 @@ und andere Motive bleiben draußen.
   etwa `thinkpad-t14-7-amd-datenblatt.pdf`. Kleinbuchstaben, Ziffern und Bindestriche.
 - **Ablage im Hub:** `datenblaetter/lenovo/`. Die Dateien selbst legt CC-Bilder oder CC-Hub nach der
   Lieferung des LO Shop Master ab (Quelle `source\lenovo\`), nie in dem PR, der diesen Vertrag ändert.
-- **Hinweis, keine Bedingung:** Der Hub ist öffentlich, jeder kann die Dateien lesen und kopieren. Die Zusage
-  ist mündlich, die schriftliche Bestätigung steht aus. Empfohlen ist, dass sie die Weitergabe der
-  Datenblätter ausdrücklich nennt (E-323 Punkt 3). Ob Dateien schon vor der Bestätigung im Hub liegen,
-  entscheidet der LO Shop Master mit der Lieferung (E-318 Punkt 5).
+- **Hinweis:** Der Hub ist öffentlich, jeder kann die Dateien lesen und kopieren. Die Zusage von Lenovo liegt
+  schriftlich vor (E-359, 24.12.2026).
 - **Anzeige:** Unter dem Download steht der Quellenhinweis (STOREFRONTS.md Abschnitt 7, Schlüssel `quelle`).
   Wie der Shop die Datei ausliefert, legt der Auftrag an CC-Shop fest.

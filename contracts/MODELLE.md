@@ -76,6 +76,10 @@ Der Shop bildet ihn nie selbst, er liest ihn aus `specs.model`.
 - Ein Modell ohne gelistete Ausführung (`listed`) erscheint nicht.
 - `prozessoren` (E-297): optional, die technischen Angaben je Prozessor des
   Modells, siehe unten.
+- **Immer vorhanden (E-364):** Die Pipeline löscht `modelle.json` nie. Kann der Shop sie nicht lesen,
+  behält er den zuletzt gelesenen Stand, und die Health wird sofort rot. Keine Reihen- oder Modellseite
+  antwortet deshalb mit 301 oder 404 (ROUTEN-UND-SEO.md, Regel 4.7). Den Fall „noch kein Stand
+  gelesen“ legt dieser Vertrag nicht fest (E-364).
 
 ## Prozessoren je Modell (E-297)
 Jedes Modell in `items` bekommt eine Liste `prozessoren`. Der Shop zeigt damit
@@ -695,8 +699,13 @@ Datei im Bucket neben ihr.
 - **Eigenes Tor:** Fällt die Prüfung der Lenovo-Daten durch, wird nur `modelle-lenovo.json` nicht
   geschrieben. `modelle.json`, `products.json` und der Lauf für Surface sind davon nicht betroffen
   (DATA-CONTRACT.md, Abschnitt „Lenovo“).
-- **Health:** Die Seitenprüfung liest für `lenovo` aus `modelle-lenovo.json`. Fehlt die Datei, bleibt die
-  Seitenprüfung für `lenovo` rot, mit dem bekannten Hinweis.
+- **Immer vorhanden (E-364):** Die Pipeline löscht `modelle-lenovo.json` nie. Kann der Shop sie nicht
+  lesen, behält er den zuletzt gelesenen Stand. Keine Reihen- oder Modellseite antwortet deshalb mit 301
+  oder 404 (ROUTEN-UND-SEO.md, Abschnitt 13). Den Fall „noch kein Stand gelesen“ legt dieser Vertrag nicht
+  fest (E-364).
+- **Health:** Die Seitenprüfung liest für `lenovo` aus `modelle-lenovo.json`. Ist die Datei nicht lesbar,
+  wird die Seitenprüfung für `lenovo` sofort rot, mit dem bekannten Hinweis, auch wenn der Shop den
+  zuletzt gelesenen Stand zeigt. Für `surface` gilt dasselbe mit `modelle.json`.
 - **Nicht Teil dieses Vertrags:** Daten, Code und Reihentexte.
 
 ### Spezifikationen

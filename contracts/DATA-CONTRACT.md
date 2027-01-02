@@ -5,7 +5,7 @@ Stand 04.12.2026, angeglichen nach B2 (Board 7875) und P08, Begleitdateien der R
 Die Laufzeiten 24, 36 und 48 sowie `rate_from` über 48 Monate gelten ab dem ersten Pipeline-Lauf nach P08, also ab dem Nachtlauf am 25.11.2026. Bis dahin trägt die Datei noch 60 und 72 Monate und `rate_from` über 36 Monate.
 
 ## Grundsätze
-- Öffentlich sind nur fertige Monatsraten. Keine EK-, VK- oder Faktorwerte, weder in `meta` noch in den Produkten. Die Pipeline prüft das vor jedem Upload. Schlägt die Prüfung fehl, lädt sie nicht hoch, und die letzte gute Version bleibt live.
+- Öffentlich sind nur fertige Monatsraten. Keine EK-, VK- oder Faktorwerte, weder in `meta` noch in den Produkten. Die Pipeline prüft das vor jedem Upload. Schlägt die Prüfung fehl, lädt sie nicht hoch, und die letzte gute Version bleibt live. Die Modelldateien `modelle.json` und `modelle-lenovo.json` löscht die Pipeline nie (E-364, MODELLE.md).
 - `net` ist der B2B-Standard, `gross` (net mal 1,19, kaufmännisch gerundet) liegt als Komfortfeld dabei.
 - Nie raten: Was die Pipeline nicht sicher erkennt, fehlt als Feld. Es wird nicht mit null oder einem Schätzwert gefüllt.
 - Defensiv bauen, optionale Felder können fehlen.

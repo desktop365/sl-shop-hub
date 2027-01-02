@@ -297,8 +297,8 @@ Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c), Nachtrag 30.12.2026 (Phase 
 |---|---|---|---|---|---|
 | `/de` | Startseite mit vier Leitreihen und „Alle Reihen“ | ja | selbst | ja | E-306 |
 | `/de/geraete` | Geräte nach Reihen, ohne Typ-Ebene, höchstens drei Karten je Zeile, höchstens zwei Filter. Ziel von „Alle Reihen“ | ja | selbst, ohne Parameter | ja | E-100, E-306 |
-| `/de/geraete/{reihe}`, zuerst `/de/geraete/thinkpad-t` | Reihenseite | ja | selbst | ja | `key` in `reihen` von `modelle.json` |
-| `/de/geraete/{modell}`, etwa `/de/geraete/thinkpad-t14-7-intel` | Modellseite | ja | selbst | ja | `key` in `modelle.json`, Form `{modellreihe}-{generation}-{plattform}` (MODELLE.md, Abschnitt „Lenovo“) |
+| `/de/geraete/{reihe}`, zuerst `/de/geraete/thinkpad-t` | Reihenseite | ja | selbst | ja | `key` in `reihen` von `modelle-lenovo.json` |
+| `/de/geraete/{modell}`, etwa `/de/geraete/thinkpad-t14-7-intel` | Modellseite | ja | selbst | ja | `key` in `modelle-lenovo.json`, Form `{modellreihe}-{generation}-{plattform}` (MODELLE.md, Abschnitt „Lenovo“) |
 | `/de/geraete/{modell}/konfigurieren` mit `?v=` | Zusammenstellung mit Ausführungsliste | nein, follow | keine | nein | E-307 |
 | `/de/geraete/vergleich` mit `?m=` | Vergleich | nein, follow | keine | nein | wie Abschnitt 2 |
 | `/de/zubehoer`, `/de/zubehoer/{slug}` | Zubehör, erst mit Lenovo-Zubehör | wie Abschnitt 2, „Zubehörseiten“ | wie dort | wie dort | E-286 |

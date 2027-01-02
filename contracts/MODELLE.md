@@ -3,6 +3,9 @@
 Stand 28.11.2026, E-161, E-162 und mit den Reihenseiten E-217 (R1, 8152), E-238 (R1b, 8163), E-244 (R8, 8170) und E-254 (R13, 8183), `prozessoren` seit E-297 (08.12.2026, 8364), angebotene Prozessoren und „Passt für“ seit E-298 (08.12.2026, 8367), Surface RTX Spark Dev Box und Einstiegskarten seit E-328 (12.12.2026, 8443), Einzelkarte quer, Rückfall ohne Rate und Textpaare seit E-334 (13.12.2026, 8443), vier Kacheln der Geräteübersicht seit E-340 (16.12.2026, 8484), ab-Raten der Startseite ohne Vorgänger seit E-347 (17.12.2026, 8490). Erzeugt von der Preis-Pipeline aus einer
 gepflegten Tabelle, liegt im Bucket neben products.json, jede Nacht neu geschrieben.
 
+**Nur Surface (E-363).** surface.love liest nur `modelle.json`, und diese Datei enthält nur Surface. Die
+Modelle des Storefronts `lenovo` stehen in `modelle-lenovo.json` (Abschnitt „Lenovo“).
+
 ## Begriffe
 - **Reihe** heißt in den Verträgen nur noch die Reihe der Reihenseiten: ein
   Eintrag im Block `reihen`, heute `surface-pro`, `surface-laptop`,
@@ -558,7 +561,7 @@ Vorgänger, auch wenn er günstiger ist.
   wird nicht auf die Rate eines Vorgängers zurückgefallen.
 
 ## Lenovo (E-307, E-306, L03, 8409)
-Stand 10.12.2026, Nachtrag 30.12.2026 (Reihen und Gruppen, AUFTRAG 16380630). Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
+Stand 10.12.2026, Nachtrag 30.12.2026 (Reihen und Gruppen, AUFTRAG 16380630), Nachtrag 02.01.2027 (eigene Datei `modelle-lenovo.json`, E-363, 8525). Gilt für den Storefront `lenovo` (STOREFRONTS.md). Die Abschnitte oben beschreiben Surface
 und bleiben unverändert. Wo dieser Abschnitt abweicht, gilt er für Lenovo. Er löst für Lenovo die Stufen
 aus E-015 und die Stufen aus E-100 ab (E-307). Keine Logos, Motive, Herstellerfotos,
 Bestands- oder Artikelzahlen und keine Preise (E-092). Ausnahme sind allein die PSREF-Datenblätter (E-323,
@@ -609,8 +612,8 @@ HubSpot (HUBSPOT.md). Die MTM ist der Schlüssel der Ausführung im Konfigurator
   Zeile und höchstens zwei Filter.
 - E-306 löst E-100 nur für die Startseite ab.
 - Die Reihen sind je Storefront getrennt. Ein Surface-Besucher sieht nie eine Lenovo-Reihe, ein
-  Lenovo-Besucher nie eine Surface-Reihe (STOREFRONTS.md Abschnitt 5). Wie der Storefront am Eintrag
-  geführt wird, legt L05 (8410) mit dem Filter fest.
+  Lenovo-Besucher nie eine Surface-Reihe (STOREFRONTS.md Abschnitt 5). Die Trennung ergibt sich aus der
+  Datei (Abschnitt „Eigene Datei `modelle-lenovo.json`“), am Eintrag gibt es dafür kein Feld.
 
 ### Reihen und Gruppen (AUFTRAG 16380630, Grundgerüst 16375473 Abschnitt 3.1, 30.12.2026)
 Eine Reihe ist wie bei Surface ein Eintrag im Block `reihen` (Abschnitt Reihen oben). Der Code kennt keine
@@ -656,6 +659,8 @@ Modellreihe laut PSREF, CC-Pricing prüft sie beim Pflegen.
 
 - **Modellstand** nach E-316, nur Windows 11 Pro. Die Tabelle nennt keine Maschinentypen und keine Zahlen. Die MTM je
   Ausführung kommen aus den Daten (Abschnitt Ausführung).
+- **`reihenfolge`** zählt in der Lenovo-Datei nach der Nummer der Tabelle von 1 bis 10, ohne den Versatz ab 1000
+  (E-363).
 - **Die Modellschlüssel der Reihen 1 und 2** gleichen denen von `data/kuration/lenovo.json` im Shop. Die übrigen
   folgen der Form `{modellreihe}-{generation}-{plattform}` (Abschnitt Modellschlüssel) und sind gesetzt, sobald
   CC-Pricing sie mit L04 (8401, L22 8456) pflegt. Stimmt ein Schlüssel nach den PSREF-Daten nicht, ändert CC-Pricing
@@ -667,14 +672,32 @@ Modellreihe laut PSREF, CC-Pricing prüft sie beim Pflegen.
 Die Lenovo-Kuration kommt wie bei Surface aus `data/modelle-tabelle.json` der Preis-Pipeline
 (`surface-love-pricing`), CC-Pricing pflegt sie mit L04 (8401). Die Datei `data/kuration/lenovo.json` im Shop
 ist nur der Arbeitsstand bis dahin und **gilt nur als Übergang bis L04, danach entfällt sie**. Liegt `reihen` für
-`lenovo` in `modelle.json` noch nicht vor, gilt `data/kuration/lenovo.json`, sobald es sie liefert, nur noch
-`modelle.json`. Neben `items` und `reihen` gibt es zwei Felder:
+`lenovo` in `modelle-lenovo.json` noch nicht vor, gilt `data/kuration/lenovo.json`, sobald es sie liefert, nur noch
+`modelle-lenovo.json` (E-363). Neben `items` und `reihen` gibt es zwei Felder:
 - `zurueckgestellt`: Liste von Modellschlüsseln, die noch nicht gezeigt werden. Ein solches Modell steht in
   keiner Liste `aktuell` oder `vorgaenger` und erscheint auf keiner Seite.
 - `leitreihen`: die Leitreihen der Startseite (E-306) in der Reihenfolge der Kacheln, je Eintrag `key`
   (Reihenschlüssel, ROUTEN-UND-SEO.md Abschnitt „Lenovo“), `titel` und `reihenfolge`. Optional ist `start`: das Modell, dessen Karte die Bühne der Startseite zeigt
   (Modellschlüssel aus `aktuell` dieser Reihe). Fehlt `start`, gilt `rampenlicht` der Reihe. Für `thinkpad-t` ist
   `start` heute `thinkpad-t14-7-intel`.
+
+### Eigene Datei `modelle-lenovo.json` (E-363, 8525, 02.01.2027)
+Die Modelle und Reihen des Storefronts `lenovo` stehen **nicht** in `modelle.json`, sondern in einer eigenen
+Datei im Bucket neben ihr.
+- **Name und Ort:** `modelle-lenovo.json`, im Bucket neben `modelle.json` und `products.json`, jede Nacht von
+  der Preis-Pipeline neu geschrieben.
+- **Aufbau:** wie `modelle.json` (`meta`, `reihen`, `items`, Abschnitt „Aufbau modelle.json“ und „Reihen“),
+  dazu die Felder `zurueckgestellt` und `leitreihen` (Abschnitt Kuration). Alle Regeln dieses Abschnitts
+  „Lenovo“ gelten für die Einträge.
+- **Der Storefront ergibt sich aus der Datei.** Es gibt kein Feld am Eintrag, weder an Modell noch an Reihe.
+  Der Shop liest für `lenovo` nur `modelle-lenovo.json`, für `surface` nur `modelle.json`.
+- **`reihenfolge`** zählt von 1 bis 10 nach der Tabelle oben, ohne den Versatz ab 1000.
+- **Eigenes Tor:** Fällt die Prüfung der Lenovo-Daten durch, wird nur `modelle-lenovo.json` nicht
+  geschrieben. `modelle.json`, `products.json` und der Lauf für Surface sind davon nicht betroffen
+  (DATA-CONTRACT.md, Abschnitt „Lenovo“).
+- **Health:** Die Seitenprüfung liest für `lenovo` aus `modelle-lenovo.json`. Fehlt die Datei, bleibt die
+  Seitenprüfung für `lenovo` rot, mit dem bekannten Hinweis.
+- **Nicht Teil dieses Vertrags:** Daten, Code und Reihentexte.
 
 ### Spezifikationen
 Die Spezifikationen je MTM kommen aus der Spezifikationsdatenbank des Herstellers (PSREF) in der

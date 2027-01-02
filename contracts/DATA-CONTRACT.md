@@ -111,7 +111,8 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 - product-overrides.json  handgepflegt: featured, badge, priority, marketing je MSKU
 - images.json             version 2, maßgebliche Bildschicht (models plus map), siehe IMAGES.md
 - bausteine.json          Lizenzen, Garantie und Managed Workplace mit Raten, siehe BAUSTEINE.md
-- modelle.json            Modelle mit Schlüssel, Titel, Edition, Plattform, Größen, Gruppe und Prozessorangaben, dazu die Reihen der Reihenseiten mit den Gruppen der Modellwahl, siehe MODELLE.md
+- modelle.json            Modelle mit Schlüssel, Titel, Edition, Plattform, Größen, Gruppe und Prozessorangaben, dazu die Reihen der Reihenseiten mit den Gruppen der Modellwahl, siehe MODELLE.md. Nur Surface
+- modelle-lenovo.json     wie modelle.json, nur für den Storefront `lenovo`, dazu `zurueckgestellt` und `leitreihen`, siehe MODELLE.md, Abschnitt „Lenovo“ (E-363)
 - specs.json              Datenblatt und Funktionen je Modellschlüssel, siehe SPECS.md. Für Lenovo dazu das Feld `datenblatt_pdf`, siehe Abschnitt „Lenovo“
 - media/reihen/{reihe}/medien.json  Medien der Reihenseite mit Feld `box` je Medium und dem Medium der Lizenzkarte, siehe IMAGES.md, Nachtrag Reihenseiten
 - media/geraete/kacheln.json        Bilder der Kacheln der Geräteübersicht, siehe IMAGES.md, Nachtrag Reihenseiten, Punkt 7
@@ -119,7 +120,7 @@ Eigene Datei im Bucket neben products.json, erzeugt vom Lauf der Preis-Pipeline 
 Die Texte der Reihenseite (`content/de/reihen/{reihe}.json`, MODELLE.md) und der Kacheln (`content/de/devices.json`, MODELLE.md, Kacheln) liegen im Shop, nicht im Bucket. Keine dieser Dateien trägt eine Rate, die ab-Rate der Reihe kommt aus products.json (E-099). Ebenso liegen die Zubehörtexte (`content/de/zubehoer.json`) und die Slugs (`data/zubehoer-slugs.json`) im Shop.
 
 ## Lenovo (E-307, E-099, L03, 8409)
-Stand 19.12.2026 (`wwan_typ`, `copilot_pc`). Gilt für Artikel des Herstellers Lenovo in `products.json` und `modelle.json`, die der
+Stand 19.12.2026 (`wwan_typ`, `copilot_pc`). Gilt für Artikel des Herstellers Lenovo in `products.json` und für `modelle-lenovo.json`, die der
 Storefront `lenovo` zeigt (STOREFRONTS.md). Alles oben gilt weiter, auch die Grundsätze: nur fertige
 Monatsraten, keine EK-, VK- oder Faktorwerte, nie raten. Keine Bestands- oder Artikelzahlen im Hub (E-092).
 
@@ -150,9 +151,16 @@ kommt aus `rates` und `rate_from` des Artikels. `modelle.json` und die Texte tra
   Herstellers je MTM (SPECS.md, Abschnitt „Lenovo“), nicht aus dem Feedtitel.
 - Weitere Lenovo-Felder legen die Nachbarn fest: L04 (8401), L05 (8410), L06 (8411).
 
-**Felder in `modelle.json`.** Die Modelle des Storefronts `lenovo` stehen in `items` mit dem Schlüssel nach
-MODELLE.md, Abschnitt „Lenovo“, und den Feldern `generation`, `platform`, `vorgaenger` und `reihenfolge`
-wie bei Surface. Die Reihen für die Startseite und die Reihenseiten stehen im Block `reihen`.
+**Felder in `modelle-lenovo.json` (E-363).** Die Modelle des Storefronts `lenovo` stehen in `items` der eigenen
+Datei `modelle-lenovo.json`, nicht in `modelle.json`, mit dem Schlüssel nach MODELLE.md, Abschnitt „Lenovo“, und
+den Feldern `generation`, `platform`, `vorgaenger` und `reihenfolge` wie bei Surface. Die Reihen für die
+Startseite und die Reihenseiten stehen im Block `reihen`, dazu kommen `zurueckgestellt` und `leitreihen`. Der
+Storefront ergibt sich aus der Datei, kein Feld am Eintrag. `reihenfolge` zählt von 1 bis 10, ohne den Versatz
+ab 1000.
+
+**Eigenes Tor für Lenovo (E-363).** Die Pipeline prüft die Lenovo-Daten für sich. Fällt die Prüfung durch, wird
+nur `modelle-lenovo.json` nicht geschrieben. `modelle.json`, `products.json` und der Lauf für Surface laufen
+weiter, ein Fehler in den Lenovo-Daten sperrt den Upload für surface.love nie.
 
 **Datenblatt-PDF je Modell (E-323).** Das PSREF-Datenblatt eines Modells ist die einzige Datei des
 Herstellers, die im Hub liegen darf (Ausnahme von E-092, Regeln in SPECS.md, Abschnitt „Lenovo“).

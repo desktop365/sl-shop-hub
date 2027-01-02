@@ -146,6 +146,8 @@ eigenes Feld für den Storefront gibt es nicht.
 - Der Hersteller-Filter aus Abschnitt 5 gilt auch hier. Auf `lenovo` ist nie ein Surface-Gerät zu sehen.
 - Modellschlüssel und Ausführungen nach MODELLE.md, Abschnitt „Lenovo“. Zählung und Filter des Katalogs
   nach DATA-CONTRACT.md, Abschnitt „Lenovo“.
+- **Modelldatei je Storefront (E-363):** `surface` liest nur `modelle.json`, `lenovo` nur `modelle-lenovo.json`.
+  Der Storefront ergibt sich aus der Datei, am Eintrag gibt es kein Feld dafür.
 - Release: Die erste Lenovo-Woche läuft unter den Regeln von E-253, ein Konto, nur der SL Shop Master V3
   mergt und bringt einen Stand auf den Weg nach `release` (E-309). Der Umbau des GitHub-Zugangs ist eine
   Story in LO-E8 und ist erledigt, bevor Stufe 2 (alle Reihen) beginnt. Der LO Shop Master mergt nie und

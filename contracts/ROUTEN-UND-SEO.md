@@ -128,6 +128,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 4. **Parameter tragen Zustand, nie eigenen Inhalt.** Bekannt sind `reihe`, `m`, `pos`, mit F-43 `v` und, mit den Zubehörseiten, `dazu` am Konfigurator. Eine Seite mit Parametern kanonisiert auf die Adresse ohne Parameter oder ist noindex.
 5. **Interne Links zeigen nie auf eine Adresse, die weiterleitet.** Navigation, Kopf, Fuß und Stories verlinken das Ziel selbst.
 6. **Eine neue Seite steht hier, bevor sie gebaut wird** (E-180). Der Shop-PR nennt den Abschnitt dieses Vertrags.
+7. **Ist `modelle.json` nicht lesbar, antwortet keine Reihen- oder Modellseite deshalb mit 301 oder 404.** Der Shop zeigt den zuletzt gelesenen Stand (E-364, MODELLE.md, Abschnitt „Aufbau modelle.json“).
 
 ## 5. Kanonik und hreflang
 - **Indexierte Seite:** absolute, selbstbezogene Kanonik auf `https://surface.love` plus Pfad, ohne Parameter. Ausnahme sind die weiteren Farben eines Zubehörmodells, ihre Kanonik zeigt auf die Hauptfarbe (Abschnitt 2, „Zubehörseiten“).
@@ -335,6 +336,7 @@ Stand 10.12.2026, Nachtrag 18.12.2026 (E-352, L03c), Nachtrag 30.12.2026 (Phase 
 - **Modellseite:** Pro Modell, also je Plattform eine eigene Seite. `thinkpad-t14-7-intel` und `thinkpad-t14-7-amd` sind zwei Adressen. Die Ausführung (MTM) hat keine eigene Adresse, sie steht in der Ausführungsliste des Konfigurators.
 - **Vorgängermodelle:** Ein Modell mit dem Etikett „Vorgängermodell“ behält seine Adresse, solange Artikel lieferbar sind. Fällt es aus dem Angebot, gilt Regel 4.1: Die Adresse leitet dauerhaft auf die Reihenseite, nie 404.
 - **Kanonik und Index:** Eine indexierbare Seite hat die absolute, selbstbezogene Kanonik auf `https://` plus kanonischer Domain des Storefronts plus Pfad, ohne Parameter. Konfigurator, Vergleich und Anfrage-Schritte sind wie bei Surface `noindex, follow` oder `nofollow` ohne Kanonik (Abschnitt 2).
+- **Modelldatei nicht lesbar (E-364):** Ist `modelle-lenovo.json` nicht lesbar, antwortet keine Reihen- oder Modellseite deshalb mit 301 oder 404. Der Shop zeigt den zuletzt gelesenen Stand. Die Regeln für 301 aus einzelnen Daten (Vorgängermodell fällt aus dem Angebot, Reihe ohne aktuelles Modell oder ohne Texte) bleiben unverändert.
 - **Parameter** tragen Zustand, nie eigenen Inhalt (Regel 4.4).
 - **Kein Querverkauf:** Eine Lenovo-Seite verlinkt nie auf `surface.love` und umgekehrt (STOREFRONTS.md Abschnitt 5). Keine Kanonik und keine Weiterleitung zwischen den Domains.
 

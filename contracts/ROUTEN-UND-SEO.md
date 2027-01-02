@@ -123,7 +123,7 @@ Entschieden von Sascha am 25.11.2026. Es gibt zwei Segmente, die Slugs tragen de
 
 ## 4. Grundregeln für Adressen
 1. **Eine veröffentlichte Adresse ändert sich nie ohne 301** und einen Eintrag in der Weiterleitungsliste (Abschnitt 8). Veröffentlicht ist eine Adresse, sobald sie auf `surface.love` erreichbar ist.
-2. **Slugs kommen aus den Daten.** Modellseiten aus `modelle.json`, Produktseiten aus `seiten` in `bausteine.json`, Zubehör aus `data/zubehoer-slugs.json` im Shop-Repo, Stories aus Sanity. Jede Änderung eines Slugs dort ist eine Adressänderung und braucht Regel 4.1.
+2. **Slugs kommen aus den Daten.** Modellseiten aus `modelle.json`, für `lenovo` aus `modelle-lenovo.json`, Produktseiten aus `seiten` in `bausteine.json`, Zubehör aus `data/zubehoer-slugs.json` im Shop-Repo, Stories aus Sanity. Jede Änderung eines Slugs dort ist eine Adressänderung und braucht Regel 4.1.
 3. **Form:** Kleinbuchstaben, Ziffern und Bindestrich, höchstens 96 Zeichen, Umlaute als ae, oe, ue und ss.
 4. **Parameter tragen Zustand, nie eigenen Inhalt.** Bekannt sind `reihe`, `m`, `pos`, mit F-43 `v` und, mit den Zubehörseiten, `dazu` am Konfigurator. Eine Seite mit Parametern kanonisiert auf die Adresse ohne Parameter oder ist noindex.
 5. **Interne Links zeigen nie auf eine Adresse, die weiterleitet.** Navigation, Kopf, Fuß und Stories verlinken das Ziel selbst.
@@ -238,7 +238,7 @@ Die Liste ist damit fertig. Die Zeilen der Fassung 1 mit „seit“ stehen in de
 | Startseite | `content/de/common.json`, `meta.defaultTitle` | `meta.description` |
 | Geräteübersicht | `content/de/devices.json`, `modelle.uebersicht.title` | eigener Schlüssel in `devices.json` |
 | Reihenseite | `meta.titel` in `content/de/reihen/{reihe}.json` | `meta.beschreibung` dort |
-| Modellseite | `meta.titel` in `content/de/modelle/{key}.json`, fehlt er, `title` aus `modelle.json` | `meta.beschreibung` dort, fehlt sie, die Einleitung ohne Fußnoten, gekürzt auf 155 Zeichen am Wortende |
+| Modellseite | `meta.titel` in `content/de/modelle/{key}.json`, fehlt er, `title` aus `modelle.json`, für `lenovo` aus `modelle-lenovo.json` | `meta.beschreibung` dort, fehlt sie, die Einleitung ohne Fußnoten, gekürzt auf 155 Zeichen am Wortende |
 | Produktseite, außer Managed Workplace | `meta.titel` in `content/de/bausteine/{seite}.json` | `meta.beschreibung` dort |
 | Produktseite Managed Workplace (`managed`) | `meta.titel` in `content/de/leistungen/managed-workplace.json`, siehe „Textquelle“ unten | `meta.beschreibung` dort |
 | Zubehör-Übersicht | `uebersicht.meta.titel` in `content/de/zubehoer.json` | `uebersicht.meta.beschreibung` dort |

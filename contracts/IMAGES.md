@@ -546,7 +546,8 @@ Aufbau der Seite folgt der Bauvorgabe v2.1 von Claude Design (R2, 8153).
 
 ### 1. Datei und Pfade
 - Katalog: `media/reihen/{reihe}/medien.json` im Bucket slshopv2-media, eine
-  Datei je Reihenschlüssel aus `reihen` in `modelle.json` (MODELLE.md).
+  Datei je Reihenschlüssel aus `reihen` in `modelle.json`, für `lenovo` aus `reihen` in
+  `modelle-lenovo.json` (MODELLE.md).
 - Jede Datei, auf die der Katalog zeigt, liegt unter `media/reihen/{reihe}/`.
 - CC-Bilder liefert (R4, 8155). Upload-Folge, Cache-Control und Lesen zur
   Laufzeit wie im Nachtrag Startseite, Punkt 1.
@@ -992,7 +993,7 @@ Dateiname wie bisher: `{schluessel}-{ansicht}-{breite}.webp`. `map` bleibt die B
 3. Kein Treffer: Die Karte steht als Text (Punkt 8). Kein Bild eines anderen Modells oder einer anderen Plattform, auch nicht über die Familie, und kein `_fallback`-Bild.
 
 **Begründung.**
-- Der Schlüssel ist dann derselbe wie die Adresse der Modellseite und der Schlüssel in `modelle.json` und `specs.json`. Wer ein Modell kennt, kennt sein Bildmodell, ohne eine zweite Regel zu lernen.
+- Der Schlüssel ist dann derselbe wie die Adresse der Modellseite und der Schlüssel in `modelle.json` (für `lenovo` in `modelle-lenovo.json`) und `specs.json`. Wer ein Modell kennt, kennt sein Bildmodell, ohne eine zweite Regel zu lernen.
 - E-320 macht alle Lenovo-Farben sichtbar (SICHTBARKEIT.md). Würde die Farbe immer im Schlüssel stehen, entstünden bei einem Modell in vier Farben vier Bildmodelle, auch wenn der Hersteller für die Farben dieselben Aufnahmen zeigt. Das erzeugt Dubletten und Lücken im Abdeckungsbericht, die keine sind.
 - Die Farbe im Schlüssel wird so zur Ausnahme, die ein sichtbarer Unterschied der Bilder auslöst, nicht zur Regel, die jedes Modell aufbläht.
 

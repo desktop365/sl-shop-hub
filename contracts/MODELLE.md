@@ -684,8 +684,8 @@ ist nur der Arbeitsstand bis dahin und **gilt nur als Übergang bis L04, danach 
 ### Eigene Datei `modelle-lenovo.json` (E-363, 8525, 02.01.2027)
 Die Modelle und Reihen des Storefronts `lenovo` stehen **nicht** in `modelle.json`, sondern in einer eigenen
 Datei im Bucket neben ihr.
-- **Name und Ort:** `modelle-lenovo.json`, im Bucket neben `modelle.json` und `products.json`, jede Nacht von
-  der Preis-Pipeline neu geschrieben.
+- **Name und Ort:** `modelle-lenovo.json`, im Bucket neben `modelle.json` und `products.json`, in jedem Lauf
+  der Preis-Pipeline neu geschrieben, also alle 20 Minuten (AUFTRAG 16416067).
 - **Aufbau:** wie `modelle.json` (`meta`, `reihen`, `items`, Abschnitt „Aufbau modelle.json“ und „Reihen“),
   dazu die Felder `zurueckgestellt` und `leitreihen` (Abschnitt Kuration). Alle Regeln dieses Abschnitts
   „Lenovo“ gelten für die Einträge.
